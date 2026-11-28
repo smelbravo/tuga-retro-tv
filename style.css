@@ -4,7 +4,8 @@
   --muted: #b7b5a5;
   --green: #b9ff91;
   --amber: #f0c987;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --mono: 'Courier New', ui-monospace, monospace;
+  --crt: 'VT323', 'Courier New', monospace;
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
@@ -84,24 +85,27 @@ a { color: inherit; }
   border-radius: 17px;
 }
 .glass {
+  --tube-inset: 11px;
+  --volume-height: 39px;
   width: 100%;
   min-width: 0;
   aspect-ratio: 4 / 3;
   position: relative;
-  padding: 11px;
+  padding: var(--tube-inset);
   display: grid;
-  border: 1px solid #262823;
-  border-radius: 30px;
-  background: linear-gradient(161deg, #191c17 0%, #30352c 33%, #10150f 68%, #33372e 100%);
-  box-shadow: inset 0 8px 11px 2px #070a06, inset 0 -2px 3px #b0b1a373, 0 1px 3px #b8b9a8a0;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border: 1px solid #21241e;
+  border-radius: 39px / 32px;
+  background: #0c100b;
+  box-shadow: inset 0 3px 5px #050704, inset 0 -2px 4px #565d4c96, 0 1px 3px #b8b9a8a0;
 }
-.screen-art, .player-slot, .tv-menu { grid-area: 1 / 1; position: relative; min-width: 0; min-height: 0; }
+.screen-art, .tv-menu { grid-area: 1 / 1 / -1; position: relative; min-width: 0; min-height: 0; }
 .screen-art {
   display: grid;
   place-items: center;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 14% 13% 13% 14% / 13% 12% 12% 13%;
+  border-radius: 27px / 22px;
   background: radial-gradient(ellipse at 54% 48%, #242e1b, #141914 64%, #080c07);
   box-shadow: inset 0 0 28px #000a;
 }
@@ -117,7 +121,6 @@ a { color: inherit; }
   background: repeating-linear-gradient(0deg, #01060255 0 1px, transparent 1px 3px), linear-gradient(155deg, #d9f5d51a 0%, #e6e9d507 25%, transparent 29%);
 }
 .retro-off .screen-art::after, .retro-off .tv-menu::after { opacity: 0; }
-.retro-off .glass[data-state='player'] { background: #111410; }
 .test-pattern {
   position: absolute;
   inset: 8%;
@@ -145,16 +148,16 @@ a { color: inherit; }
   background: linear-gradient(90deg, #a1a487 0 14.3%, #b9ad66 14.3% 28.6%, #6eaaa3 28.6% 42.9%, #779a5f 42.9% 57.2%, #996e97 57.2% 71.5%, #aa605e 71.5% 85.8%, #637591 85.8% 100%);
   box-shadow: 0 2px 9px #060d075c;
 }
-.screen-message { z-index: 3; max-width: 86%; padding-bottom: 12%; color: var(--green); text-align: center; font-family: var(--mono); }
+.screen-message { z-index: 3; max-width: 86%; padding-bottom: 12%; color: var(--green); text-align: center; font-family: var(--crt); }
 .screen-message p { margin: 0; }
-#screen-kicker { margin-bottom: 8px; color: #d7e4bd; font-size: clamp(.57rem, 1.4vw, .75rem); font-weight: 500; letter-spacing: .12em; }
+#screen-kicker { margin-bottom: 8px; color: #d7e4bd; font-size: clamp(.9rem, 2.2vw, 1.3rem); letter-spacing: .10em; }
 #screen-title {
-  font: 800 clamp(2rem, 7vw, 4.65rem)/.95 var(--display);
+  font: 400 clamp(2.55rem, 8vw, 5.35rem)/.81 var(--crt);
   text-transform: uppercase;
   letter-spacing: .05em;
   text-shadow: 0 0 12px #9afb8167, 2px 3px #152b14;
 }
-#screen-copy:not(:empty) { margin: 10px auto 0; color: #d8e8cd; font-size: clamp(.72rem, 2vw, .88rem); text-shadow: 0 1px 4px #070906; }
+#screen-copy:not(:empty) { margin: 10px auto 0; color: #d8e8cd; font-size: clamp(.92rem, 2.3vw, 1.22rem); text-shadow: 0 1px 4px #070906; }
 .screen-button {
   min-height: 41px;
   margin-top: clamp(13px, 3vw, 23px);
@@ -164,7 +167,7 @@ a { color: inherit; }
   background: #233920;
   box-shadow: 0 0 14px #72a45d35;
   color: #ddffc9;
-  font: 600 clamp(.76rem, 2.1vw, .87rem) var(--mono);
+  font: 400 clamp(1rem, 2.55vw, 1.27rem) var(--crt);
 }
 .screen-button:hover { background: #3f5b35; }
 
@@ -201,10 +204,15 @@ a { color: inherit; }
 }
 .glass[data-state='power-off'] .power-flash { animation: crt-shut 250ms ease-out both; }
 
-/* The bezel and status displays sit around the embedded player. */
-.glass[data-state='player'] { min-height: 224px; background: repeating-linear-gradient(0deg, #141913 0 2px, #242d22 2px 3px); }
-.player-slot { width: 100%; min-height: 200px; background: #000; }
-.player-slot iframe, .player-slot > div { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+/* Keep the phosphor OSD inside the glass, in a separate row below the iframe. */
+.glass:has(.player-slot:not([hidden])) {
+  grid-template-rows: minmax(0, 1fr) var(--volume-height);
+  min-height: calc(200px + var(--tube-inset) + var(--volume-height) + 10px);
+  padding: calc(var(--tube-inset) + 4px) max(4px, calc(var(--tube-inset) - 5px)) 4px;
+  background: #000;
+}
+.player-slot { position: relative; grid-area: 1 / 1; min-width: 0; min-height: 200px; background: #000; }
+.player-slot iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 
 .tv-panel { min-width: 0; display: grid; grid-template-rows: auto 1fr; align-self: stretch; gap: 10px; padding: 8px 0 7px; }
 .tuner {
@@ -221,7 +229,7 @@ a { color: inherit; }
   box-shadow: inset 0 2px 7px #080c06, 0 1px 1px #b8baaa64;
   font: 500 .65rem var(--mono);
 }
-#tuner-number { color: #c4d5a6; font: 700 1.5rem/1 var(--display); letter-spacing: .08em; }
+#tuner-number { color: #c4d5a6; font: 400 1.95rem/.85 var(--crt); letter-spacing: .06em; }
 .tv.is-on #tuner-number { color: var(--green); text-shadow: 0 0 8px #a0f57390; }
 .speaker {
   border: 1px solid #4f554b;
@@ -237,54 +245,79 @@ a { color: inherit; }
   min-height: 45px;
   padding: 3px 1px;
   color: #e3ead2;
-  font: 500 .7rem/1.25 var(--mono);
+  font: 400 1.06rem/1.1 var(--crt);
 }
 .tv-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
   margin: 0;
+  padding: 5px 8px;
+  border: 1px solid #b7b9a662;
+  border-radius: 5px;
+  background: linear-gradient(155deg, #333831, #252b24);
+  box-shadow: inset 0 1px #baccad30, 0 1px 2px #1e241ecc;
   white-space: nowrap;
   color: #f0f1db;
-  font: 800 clamp(.97rem, 3vw, 1.4rem)/1 var(--display);
+  font: 800 clamp(.91rem, 3vw, 1.24rem)/1 var(--display);
   text-transform: uppercase;
   letter-spacing: .085em;
   text-shadow: 0 1px #1c2219;
 }
 .tv-signature b { color: var(--green); font-weight: inherit; }
+.brand-mark {
+  display: inline-block;
+  width: .93em;
+  height: .72em;
+  flex-shrink: 0;
+  border: 1px solid #dee4be;
+  border-radius: 25% / 30%;
+  background:
+    repeating-linear-gradient(0deg, #202a2070 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #e68260 0 25%, #f4d879 25% 50%, #b9dd77 50% 75%, #72c6be 75%);
+  box-shadow: 0 0 5px #ccd8a838;
+}
 .tuning-status { min-width: 0; min-height: 30px; display: flex; align-items: center; justify-content: center; gap: 7px; position: relative; }
 #screen-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
-#playback-toggle {
-  width: 30px;
-  height: 26px;
-  flex: 0 0 30px;
-  padding: 0;
+#autoplay-retry {
+  min-height: 28px;
+  padding: 1px 5px;
   border: 1px solid #99ad83;
   border-radius: 3px;
   background: #303b2b;
   color: #dbf6bd;
-  font-size: .75rem;
+  font: inherit;
 }
 .tv-time { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .tv-time time { color: #def8bf; }
 .tv-time output { color: var(--amber); }
 .volume-osd {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: min(100%, 300px);
+  z-index: 4;
+  inset: auto 0 var(--tube-inset);
+  width: min(64%, 330px);
+  margin-inline: auto;
   display: grid;
-  align-content: center;
-  gap: 3px;
-  padding: 2px 8px 3px;
-  background: #151f13;
+  gap: 2px;
+  padding: 3px 7px;
+  background: #071007ed;
   color: #a9ff74;
-  border: 1px solid #78a660;
-  border-radius: 3px;
   text-align: center;
-  font: 600 .71rem/1 var(--mono);
-  letter-spacing: .11em;
-  text-shadow: 0 0 6px #81ff5eaa;
+  font: 400 clamp(.94rem, 2.9vw, 1.42rem)/.83 var(--crt);
+  letter-spacing: .09em;
+  text-shadow: 0 0 9px #81ff5eb8;
   pointer-events: none;
 }
-.volume-bar { position: relative; height: 7px; background: #425e38; mask-image: repeating-linear-gradient(90deg, #000 0 calc(6.25% - 2px), transparent calc(6.25% - 2px) 6.25%); }
-.volume-bar::before { content: ''; display: block; width: var(--volume, 0%); height: 100%; background: #a7ff6f; }
+.glass:has(.player-slot:not([hidden])) .volume-osd {
+  position: static;
+  z-index: auto;
+  grid-area: 2 / 1;
+  align-self: center;
+  background: transparent;
+}
+.volume-bar { position: relative; height: clamp(5px, 1.4vw, 10px); background: #34522d; mask-image: repeating-linear-gradient(90deg, #000 0 calc(6.25% - 2px), transparent calc(6.25% - 2px) 6.25%); }
+.volume-bar::before { content: ''; display: block; width: var(--volume, 0%); height: 100%; background: #a7ff6f; box-shadow: 0 0 6px #81ff5e; }
 
 .tv-controls { display: flex; align-items: end; justify-content: center; gap: clamp(9px, 3vw, 25px); padding: 4px 0 13px; }
 .tv-switch { display: flex; align-items: center; gap: 8px; }
@@ -318,14 +351,14 @@ a { color: inherit; }
   overflow: auto;
   scrollbar-color: #526b43 #142415;
   border: 1px solid #587947;
-  border-radius: 8% / 9%;
+  border-radius: 27px / 22px;
   background: radial-gradient(ellipse at 45% 22%, #234029, #142b20 73%, #0e1c15);
   color: #d9ffc2;
-  font-family: var(--mono);
+  font-family: var(--crt);
 }
 .tv-menu::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(0deg, #071a1433 0 1px, transparent 1px 4px); }
 .menu-head { display: grid; grid-template-columns: 32px minmax(0, 1fr) 32px; align-items: center; gap: 3px; margin-bottom: clamp(8px, 2.1vw, 21px); }
-.menu-head h2 { grid-column: 2; margin: 0; text-align: center; font: 700 clamp(1.25rem, 5vw, 2.3rem)/1 var(--display); text-transform: uppercase; letter-spacing: .13em; }
+.menu-head h2 { grid-column: 2; margin: 0; text-align: center; font: 400 clamp(1.6rem, 6vw, 2.6rem)/.85 var(--crt); text-transform: uppercase; letter-spacing: .1em; }
 .menu-head button { min-height: 32px; padding: 0; border: 1px solid #74985e; background: #1c3625; border-radius: 4px; color: var(--green); font: 600 1.17rem var(--mono); }
 .menu-head button:last-child { grid-column: 3; }
 .menu-grid { min-height: 82px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(5px, 1.2vw, 10px); flex: 1; }
@@ -343,13 +376,13 @@ a { color: inherit; }
   color: inherit;
   text-decoration: none;
   text-align: center;
-  font: 500 clamp(.72rem, 2.1vw, .92rem)/1.15 var(--mono);
+  font: 400 clamp(1rem, 3vw, 1.34rem)/.95 var(--crt);
 }
-.menu-grid button { flex-direction: column; font-weight: 600; }
+.menu-grid button { flex-direction: column; }
 .menu-grid button span { color: var(--green); font: 600 clamp(1.25rem, 4.5vw, 2.25rem)/1 var(--mono); }
 .tv-menu :is(button, a):hover, .mode-options label:hover span { background: #34543a; }
 .menu-body { min-width: 0; }
-.menu-status { margin-bottom: 8px; color: #c9deb4; font-size: .73rem; }
+.menu-status { margin-bottom: 8px; color: #c9deb4; font-size: 1rem; }
 .channel-list, .mode-options, .options, .about-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .channel-list .channel { justify-content: start; gap: 6px; text-align: left; }
 .channel-number { min-width: 2ch; color: #b6d6a2; font-size: .8em; }
@@ -383,7 +416,7 @@ a { color: inherit; }
 .tv.is-expanded::before, .tv.is-expanded :is(.antenna, .tv-panel, .tv-signature, .tv-controls) { display: none; }
 .tv.is-expanded .cinema-heading { display: flex; grid-area: 1 / 1 / 2 / 3; align-items: center; gap: 10px; padding: 1px 0; z-index: 1; pointer-events: none; }
 .cinema-heading strong { font: 700 1.04rem var(--display); letter-spacing: .12em; text-transform: uppercase; }
-.cinema-heading span { color: #b9caaf; font: .65rem var(--mono); }
+.cinema-heading #cinema-mode { color: #b9caaf; font: 1rem var(--crt); }
 .tv.is-expanded .cinema-close { display: block; grid-area: 1 / 3; justify-self: end; height: 36px; width: 36px; padding: 0; font-size: 1.25rem; }
 .cinema-close, .cinema-channels button {
   border: 1px solid #59675a;
@@ -397,7 +430,6 @@ a { color: inherit; }
 .tv.is-expanded .glass { max-width: max(200px, calc((100dvh - 79px) * 4 / 3)); max-height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #000; box-shadow: none; }
 .tv.is-expanded .screen-art { border-radius: 0; }
 .tv.is-expanded .tv-bottom { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr) auto; min-height: 37px; }
-.tv.is-expanded .volume-osd { inset-inline: 50% auto; transform: translateX(-50%); }
 .tv.is-expanded .cinema-channels { display: contents; }
 .cinema-channels button { align-self: end; justify-self: center; grid-row: 2; min-width: 41px; min-height: 40px; margin: 0 3px 10px; padding: 4px; white-space: nowrap; }
 .cinema-channels button:first-child { grid-column: 1; }
@@ -422,29 +454,28 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
   .room { padding: clamp(64px, 19vh, 148px) 14px clamp(18px, 3vh, 28px); background-position: 39% center; }
   .tv { padding: 13px 13px 0; border-radius: 17px 17px 13px 13px; }
   .tv-inset { grid-template-columns: minmax(0, 1fr) clamp(30px, 9%, 54px); gap: 7px; }
-  .glass { padding: 6px; border-radius: 21px; }
-  .glass[data-state='player'] { min-height: 214px; }
+  .glass { --tube-inset: 7px; --volume-height: 29px; border-radius: 21px / 18px; }
+  .screen-art { border-radius: 14px / 12px; }
   .tv-panel { gap: 5px; padding: 6px 0 4px; }
   .tuner { flex-direction: column; gap: 1px; min-height: 32px; padding: 2px; font-size: .5rem; }
-  #tuner-number { font-size: 1.09rem; }
-  .tv-bottom { gap: 6px; min-height: 37px; font-size: .59rem; }
+  #tuner-number { font-size: 1.4rem; }
+  .tv-bottom { gap: 6px; min-height: 37px; font-size: .93rem; }
   .tv-controls { gap: clamp(7px, 2.6vw, 14px); padding: 3px 0 12px; }
   .tv-controls button { min-width: 34px; min-height: 35px; padding-inline: 4px; }
   .tv-controls .menu-button { min-width: 48px; min-height: 40px; }
   .tv-controls .expand-button { min-width: 29px; }
   .tv-switch { gap: 4px; }
   .tuner-led { width: 5px; height: 5px; flex-basis: 5px; }
-  .tv-menu { border-radius: 6% / 7%; }
+  .tv-menu { border-radius: 14px / 12px; }
   .menu-grid { min-height: 0; }
 }
 @media (max-width: 360px) {
   .room { padding-inline: 8px; }
   .tv { padding-inline: 9px; }
   .tv-inset { grid-template-columns: minmax(0, 1fr) 28px; gap: 6px; }
-  .tv-signature { font-size: .86rem; letter-spacing: .04em; }
+  .tv-signature { gap: 4px; padding-inline: 5px; font-size: .83rem; letter-spacing: .04em; }
   .tv-time { gap: 3px; }
   .tv-bottom { gap: 4px; }
-  .volume-osd { font-size: .62rem; }
 }
 @media (max-width: 570px) and (orientation: portrait) {
   .tv.is-expanded { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1fr); }

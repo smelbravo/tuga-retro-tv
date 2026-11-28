@@ -6,7 +6,7 @@ const slot = $('#player-slot');
 const screenAction = $('#screen-action');
 const menu = $('#tv-menu');
 const menuButton = $('#menu-button');
-const playbackButton = $('#playback-toggle');
+const autoplayRetry = $('#autoplay-retry');
 const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
 const weekdays = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
@@ -30,7 +30,7 @@ const state = {
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, player: null, timer: 0, lastSchedule: '',
-  menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false,
+  menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, autoplayBlocked: false,
 };
 let powerTimer = 0;
 let volumeTimer = 0;
@@ -165,11 +165,7 @@ function syncScreen() {
   menu.hidden = !state.menuOpen;
   slot.hidden = !showPlayer;
   $('#screen-art').hidden = state.menuOpen || showPlayer;
-  playbackButton.hidden = !showPlayer || !state.playerReady;
-  const label = state.playing ? 'Pausa' : 'Reproduzir';
-  playbackButton.setAttribute('aria-label', label);
-  playbackButton.title = label;
-  playbackButton.textContent = state.playing ? 'Ⅱ' : '▶';
+  autoplayRetry.hidden = !showPlayer || !state.autoplayBlocked;
 }
 
 function setMenu(open, resume = true) {
@@ -418,6 +414,7 @@ function clearPlayer() {
   state.player = null;
   state.playerReady = false;
   state.playing = false;
+  state.autoplayBlocked = false;
   player?.destroy();
   slot.replaceChildren();
 }
@@ -462,8 +459,16 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   const video = queue[index];
   state.video = video;
   updateFeedbackLinks();
-  const host = document.createElement('div');
-  slot.append(host);
+  const iframe = document.createElement('iframe');
+  const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
+  embedUrl.search = new URLSearchParams({
+    enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
+    controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
+  });
+  iframe.title = `${video.title} — YouTube`;
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.src = embedUrl.href;
+  slot.append(iframe);
   showScreen('player', '', '', `${state.channel.name} · A carregar`);
 
   let player;
@@ -486,19 +491,13 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   };
   const stopWaiting = () => clearTimeout(state.timer);
   let seekPending = offset;
-  player = new api.Player(host, {
-    videoId: video.id,
-    playerVars: {
-      origin: location.origin, hl: 'pt-PT', playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
-    },
+  player = new api.Player(iframe, {
     events: {
       onReady: ({ target }) => {
         if (!current()) return;
         stopWaiting();
-        target.getIframe().title = `${video.title} — YouTube`;
         state.playerReady = true;
         syncPlayerSound();
-        syncScreen();
         if (state.menuOpen) state.resumeAfterMenu = true;
         else target.playVideo();
       },
@@ -513,6 +512,7 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
             return;
           }
           state.playing = true;
+          state.autoplayBlocked = false;
           syncPlayerSound();
           syncScreen();
           stopWaiting();
@@ -525,15 +525,15 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
           $('#screen-status').textContent = `${state.channel.name} · ${video.title} (${video.year})`;
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
-          syncScreen();
         }
       },
       onAutoplayBlocked: () => {
         if (!current()) return;
         stopWaiting();
         state.playing = false;
+        state.autoplayBlocked = true;
         syncScreen();
-        $('#screen-status').textContent = `${state.channel.name} · Carrega em Reproduzir`;
+        $('#screen-status').textContent = state.channel.name;
       },
       onError: ({ data }) => {
         if (!current()) return;
@@ -660,10 +660,8 @@ $('#menu-back').addEventListener('click', () => showMenuPage('home'));
 for (const button of menu.querySelectorAll('[data-menu-target]')) {
   button.addEventListener('click', () => showMenuPage(button.dataset.menuTarget));
 }
-playbackButton.addEventListener('click', () => {
-  if (!state.playerReady) return;
-  if (state.playing) state.player.pauseVideo();
-  else state.player.playVideo();
+autoplayRetry.addEventListener('click', () => {
+  if (state.playerReady && state.autoplayBlocked) state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
   trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog).showModal());
