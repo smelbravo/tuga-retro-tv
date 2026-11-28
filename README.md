@@ -4,12 +4,13 @@
 
 # Tuga Retro TV
 
-Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. An interactive CRT set and remote let viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. A replaceable sample catalogue covers RTP1, RTP2, SIC, TVI, Canal Panda and Portuguese music.
+Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. A CRT set with physical-style buttons and an on-screen menu lets viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. A replaceable sample catalogue covers RTP1, RTP2, SIC, TVI, Canal Panda and Portuguese music.
 
 ### Features
 
-- CRT frame, curved glass, scanlines, static between channels and a no-signal screen.
-- Power, channel and volume controls, mute, fullscreen, an optional Lisbon clock and a sleep timer.
+- 4:3 CRT frame with curved glass, power animations, scanlines, static between channels and a no-signal screen.
+- Cabinet buttons and an on-screen menu for channels, modes and settings. The volume has a green segmented display.
+- Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
 - Four viewing modes. **Clássico** (Classic) shuffles the catalogue. **Ao Vivo** (Live) uses a simulated weekly schedule in mainland Portuguese time. **Kids** filters for cartoons and children's programmes. **Música** filters for music videos.
 - Tuning starts partway through a video. If an embed fails, the player tries the next available video.
 - European Portuguese interface, responsive layout, keyboard shortcuts and swipe-to-zap on the TV frame or status strip.
@@ -84,12 +85,13 @@ Tuga Retro TV is an independent project with no affiliation with the broadcaster
 
 # Tuga Retro TV
 
-A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT interativa e um comando permitem fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo de exemplo, que pode ser substituído, inclui RTP1, RTP2, SIC, TVI, Canal Panda e música portuguesa.
+A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT com botões na caixa e um menu no ecrã permite fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo de exemplo, que pode ser substituído, inclui RTP1, RTP2, SIC, TVI, Canal Panda e música portuguesa.
 
 ### Funcionalidades
 
-- Moldura CRT, vidro curvo, linhas de varrimento, estática entre canais e ecrã sem sinal.
-- Controlos de energia, canal e volume, opção de silenciar, ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
+- Moldura CRT 4:3 com vidro curvo, animações de ligar e desligar, linhas de varrimento, estática entre canais e ecrã sem sinal.
+- Botões na caixa e menu no ecrã para canais, modos e definições. O volume tem um indicador verde segmentado.
+- Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O **Ao Vivo** usa uma grelha semanal simulada, à hora de Portugal continental. O **Kids** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - Ao sintonizar, a reprodução começa a meio de um vídeo. Se uma incorporação falhar, o leitor tenta o vídeo disponível seguinte.
 - Interface em português de Portugal, disposição responsiva, atalhos de teclado e gesto de zapping na moldura ou na faixa de estado da televisão.

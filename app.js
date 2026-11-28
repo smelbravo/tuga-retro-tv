@@ -4,6 +4,10 @@ const $ = (selector) => document.querySelector(selector);
 const tv = $('#tv');
 const slot = $('#player-slot');
 const screenAction = $('#screen-action');
+const menu = $('#tv-menu');
+const menuButton = $('#menu-button');
+const playbackButton = $('#playback-toggle');
+const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
 const weekdays = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
 const lisbon = new Intl.DateTimeFormat('en-GB', {
@@ -26,7 +30,11 @@ const state = {
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, player: null, timer: 0, lastSchedule: '',
+  menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false,
 };
+let powerTimer = 0;
+let volumeTimer = 0;
+let noiseTimer = 0;
 
 function rememberPreferences() {
   const { volume, muted, retro, clock } = state;
@@ -87,6 +95,7 @@ function renderModes() {
     radio.className = 'sr-only';
     radio.addEventListener('change', () => {
       state.mode = mode;
+      $('#cinema-mode').textContent = mode.label;
       renderChannels();
       tune();
     });
@@ -116,7 +125,10 @@ function renderChannels() {
     dot.setAttribute('aria-hidden', 'true');
     button.append(position, name, dot);
     button.addEventListener('click', () => {
-      if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') return;
+      if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') {
+        setMenu(false);
+        return;
+      }
       state.channel = channel;
       tune();
     });
@@ -132,11 +144,82 @@ function showChannel() {
   }
 }
 
+const menuTitles = {
+  home: 'Menu', channels: 'Canais', modes: 'Modos de emissão',
+  settings: 'Imagem e som', about: 'Informações',
+};
+
+function showMenuPage(page) {
+  $('#menu-title').textContent = menuTitles[page];
+  for (const panel of menu.querySelectorAll('[data-menu-page]')) {
+    panel.hidden = panel.dataset.menuPage !== page;
+  }
+  const back = $('#menu-back');
+  back.hidden = page === 'home';
+  menu.scrollTop = 0;
+  (back.hidden ? $('[data-menu-close]') : back).focus({ preventScroll: true });
+}
+
+function syncScreen() {
+  const showPlayer = $('#glass').dataset.state === 'player' && !state.menuOpen;
+  menu.hidden = !state.menuOpen;
+  slot.hidden = !showPlayer;
+  $('#screen-art').hidden = state.menuOpen || showPlayer;
+  playbackButton.hidden = !showPlayer || !state.playerReady;
+  const label = state.playing ? 'Pausa' : 'Reproduzir';
+  playbackButton.setAttribute('aria-label', label);
+  playbackButton.title = label;
+  playbackButton.textContent = state.playing ? 'Ⅱ' : '▶';
+}
+
+function setMenu(open, resume = true) {
+  if (state.menuOpen === open) return;
+  state.menuOpen = open;
+  if (open) {
+    state.resumeAfterMenu = state.playing;
+    state.player?.pauseVideo?.();
+  }
+  menuButton.setAttribute('aria-expanded', open);
+  syncScreen();
+  if (open) {
+    showMenuPage('home');
+  } else {
+    if (document.activeElement && menu.contains(document.activeElement)) {
+      (tv.classList.contains('is-expanded') ? $('.cinema-close') : menuButton).focus({ preventScroll: true });
+    }
+    if (resume && state.resumeAfterMenu) state.player?.playVideo?.();
+    state.resumeAfterMenu = false;
+  }
+}
+
+function renderNoise(type) {
+  clearInterval(noiseTimer);
+  if (!state.retro || (type !== 'tuning' && type !== 'no-signal')) return;
+  const canvas = $('#static-noise');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const frame = context.createImageData(canvas.width, canvas.height);
+  const paint = () => {
+    for (let i = 0; i < frame.data.length; i += 4) {
+      const shade = Math.random() * 255;
+      frame.data[i] = shade;
+      frame.data[i + 1] = shade;
+      frame.data[i + 2] = shade;
+      frame.data[i + 3] = 255;
+    }
+    context.putImageData(frame, 0, 0);
+  };
+  paint();
+  if (type === 'tuning' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    noiseTimer = setInterval(paint, 105);
+  }
+}
+
 function showScreen(type, title, copy, status, action = '') {
   $('#glass').dataset.state = type;
-  $('#screen-art').hidden = type === 'player';
-  slot.hidden = type !== 'player';
-  $('#screen-kicker').textContent = type === 'off' ? 'TUGA RETRO TV' : (state.channel?.name ?? 'TUGA RETRO TV');
+  syncScreen();
+  renderNoise(type);
+  $('#screen-kicker').textContent = type === 'off' ? 'PORTUGAL · ANOS 90 E 2000' : (state.channel?.name ?? 'TUGA RETRO TV');
   $('#screen-title').textContent = title;
   $('#screen-copy').textContent = copy;
   screenAction.hidden = !action;
@@ -154,16 +237,31 @@ function showNoSignal(copy, retry = true) {
 }
 
 function setPower(power) {
+  clearTimeout(powerTimer);
+  state.generation++;
+  setMenu(false, false);
+  clearPlayer();
   state.power = power;
   tv.classList.toggle('is-on', power);
   for (const button of document.querySelectorAll('[data-command="power"]')) {
     button.setAttribute('aria-pressed', power);
     button.setAttribute('aria-label', power ? 'Desligar televisão' : 'Ligar televisão');
   }
-  $('.power-label').textContent = power ? 'Desligar' : 'Ligar';
-  if (!power) setSleep(0);
-  else prepareStaticSound();
-  tune();
+  if (power) prepareStaticSound();
+  else {
+    stopStaticSound();
+    setSleep(0);
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    powerTimer = 0;
+    tune();
+    return;
+  }
+  showScreen(power ? 'power-on' : 'power-off', '', '', power ? 'A ligar' : 'A desligar');
+  powerTimer = setTimeout(() => {
+    powerTimer = 0;
+    tune();
+  }, 255);
 }
 
 function changeChannel(step) {
@@ -175,23 +273,37 @@ function changeChannel(step) {
   tune();
 }
 
-function updateSound() {
-  const player = state.player;
-  if (player?.setVolume) {
-    player.setVolume(state.volume);
-    if (state.muted) player.mute();
-    else player.unMute();
+function syncPlayerSound() {
+  if (!state.playerReady) return;
+  const { player, muted, volume } = state;
+  if (muted || volume === 0) {
+    player.mute();
+    player.setVolume(0);
+  } else {
+    // Repor o som pode restaurar o volume anterior guardado pelo leitor.
+    player.unMute();
+    player.setVolume(volume);
   }
+}
+
+function updateSound(showVolume = false) {
+  syncPlayerSound();
+  const volume = state.muted ? 0 : state.volume;
+  if (!volume) stopStaticSound();
   $('#mute').setAttribute('aria-pressed', state.muted);
   $('#mute').textContent = state.muted ? 'Repor som' : 'Silenciar';
-  $('#volume-value').textContent = state.muted ? 'SEM SOM' : `VOL ${state.volume}%`;
-  $('#volume-mobile').textContent = state.muted ? ' 0' : ` ${state.volume}`;
+  if (!showVolume) return;
+  $('#volume-osd-label').textContent = state.muted ? 'SEM SOM' : `VOLUME ${number(volume)}`;
+  volumeDisplay.style.setProperty('--volume', `${volume}%`);
+  volumeDisplay.hidden = false;
+  clearTimeout(volumeTimer);
+  volumeTimer = setTimeout(() => { volumeDisplay.hidden = true; }, 1450);
 }
 
 function changeVolume(step) {
   state.volume = Math.min(100, Math.max(0, state.volume + step));
   if (step > 0) state.muted = false;
-  updateSound();
+  updateSound(true);
   rememberPreferences();
 }
 
@@ -200,6 +312,7 @@ function updateOptions() {
   $('#retro').setAttribute('aria-pressed', state.retro);
   $('#clock-toggle').setAttribute('aria-pressed', state.clock);
   $('#clock').hidden = !state.clock;
+  renderNoise($('#glass').dataset.state);
 }
 
 function setSleep(minutes) {
@@ -230,6 +343,13 @@ function tick() {
 }
 
 let audio;
+let staticSource;
+
+function stopStaticSound() {
+  if (!staticSource) return;
+  staticSource.stop();
+  staticSource = null;
+}
 
 function prepareStaticSound() {
   const Audio = window.AudioContext ?? window.webkitAudioContext;
@@ -255,6 +375,11 @@ function playStatic() {
   gain.gain.linearRampToValueAtTime(state.volume * .00055, now + .02);
   gain.gain.linearRampToValueAtTime(0, now + .16);
   noise.connect(gain).connect(audio.destination);
+  stopStaticSound();
+  staticSource = noise;
+  noise.onended = () => {
+    if (staticSource === noise) staticSource = null;
+  };
   noise.start(now);
 }
 
@@ -289,20 +414,25 @@ function loadYouTube() {
 
 function clearPlayer() {
   clearTimeout(state.timer);
-  state.player?.destroy();
+  const player = state.player;
   state.player = null;
+  state.playerReady = false;
+  state.playing = false;
+  player?.destroy();
   slot.replaceChildren();
 }
 
 async function tune() {
+  showChannel();
+  if (powerTimer) return;
   const generation = ++state.generation;
   const previous = state.video?.id;
+  setMenu(false, false);
   clearPlayer();
-  showChannel();
   state.video = null;
   updateFeedbackLinks();
   if (!state.power) {
-    showScreen('off', 'Fora de emissão', 'Carrega em ligar para começar.', 'Em espera', 'power');
+    showScreen('off', 'Em espera', '', 'Em espera', 'power');
     return;
   }
   if (!state.mode) {
@@ -359,21 +489,32 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   player = new api.Player(host, {
     videoId: video.id,
     playerVars: {
-      origin: location.origin, hl: 'pt-PT', playsinline: 1, rel: 0,
+      origin: location.origin, hl: 'pt-PT', playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
     },
     events: {
       onReady: ({ target }) => {
         if (!current()) return;
         stopWaiting();
         target.getIframe().title = `${video.title} — YouTube`;
-        updateSound();
-        target.playVideo();
+        state.playerReady = true;
+        syncPlayerSound();
+        syncScreen();
+        if (state.menuOpen) state.resumeAfterMenu = true;
+        else target.playVideo();
       },
       onStateChange: ({ data, target }) => {
         if (!current()) return;
         if (data === api.PlayerState.ENDED) {
           next();
         } else if (data === api.PlayerState.PLAYING) {
+          if (state.menuOpen) {
+            state.resumeAfterMenu = true;
+            target.pauseVideo();
+            return;
+          }
+          state.playing = true;
+          syncPlayerSound();
+          syncScreen();
           stopWaiting();
           // A duração só é fiável após o YouTube carregar os metadados do vídeo.
           const duration = target.getDuration();
@@ -382,12 +523,17 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
             if (duration > 4) target.seekTo(duration * (.12 + Math.random() * .66), true);
           }
           $('#screen-status').textContent = `${state.channel.name} · ${video.title} (${video.year})`;
+        } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
+          state.playing = false;
+          syncScreen();
         }
       },
       onAutoplayBlocked: () => {
         if (!current()) return;
         stopWaiting();
-        $('#screen-status').textContent = `${state.channel.name} · Carrega em Reproduzir no leitor`;
+        state.playing = false;
+        syncScreen();
+        $('#screen-status').textContent = `${state.channel.name} · Carrega em Reproduzir`;
       },
       onError: ({ data }) => {
         if (!current()) return;
@@ -437,25 +583,19 @@ function renderCredits() {
   }
 }
 
-const exitButton = document.createElement('button');
-exitButton.type = 'button';
-exitButton.className = 'exit-fullscreen';
-exitButton.textContent = 'Sair';
-exitButton.setAttribute('aria-label', 'Sair do ecrã inteiro');
-exitButton.hidden = true;
-$('.tv-bottom > div:last-child').append(exitButton);
+const exitButton = $('.cinema-close');
 
 function syncFullscreen() {
   const active = document.fullscreenElement === tv || tv.classList.contains('is-fullscreen');
-  const wasActive = $('#fullscreen').getAttribute('aria-pressed') === 'true';
-  $('#fullscreen').setAttribute('aria-pressed', active);
+  const wasActive = tv.classList.contains('is-expanded');
+  tv.classList.toggle('is-expanded', active);
   $('#fullscreen-label').textContent = active ? 'Sair do ecrã inteiro' : 'Ecrã inteiro';
-  exitButton.hidden = !active;
   document.body.classList.toggle('expanded', active);
-  if (active !== wasActive) (active ? exitButton : $('#fullscreen')).focus({ preventScroll: true });
+  if (active !== wasActive) (active ? exitButton : $('#expand-button')).focus({ preventScroll: true });
 }
 
 async function toggleFullscreen() {
+  setMenu(false);
   if (document.fullscreenElement === tv) {
     await document.exitFullscreen();
     syncFullscreen();
@@ -481,7 +621,7 @@ const commands = {
   'volume-down': () => changeVolume(-5),
   mute: () => {
     state.muted = !state.muted;
-    updateSound();
+    updateSound(true);
     rememberPreferences();
   },
   fullscreen: toggleFullscreen,
@@ -509,9 +649,21 @@ $('#clock-toggle').addEventListener('click', () => {
 });
 $('#sleep').addEventListener('change', (event) => setSleep(Number(event.target.value)));
 $('#fullscreen').addEventListener('click', toggleFullscreen);
+$('#expand-button').addEventListener('click', toggleFullscreen);
 exitButton.addEventListener('click', toggleFullscreen);
 document.addEventListener('fullscreenchange', () => {
-  if (document.fullscreenElement === tv || $('#fullscreen').getAttribute('aria-pressed') === 'true') syncFullscreen();
+  if (document.fullscreenElement === tv || tv.classList.contains('is-expanded')) syncFullscreen();
+});
+menuButton.addEventListener('click', () => setMenu(!state.menuOpen));
+$('[data-menu-close]').addEventListener('click', () => setMenu(false));
+$('#menu-back').addEventListener('click', () => showMenuPage('home'));
+for (const button of menu.querySelectorAll('[data-menu-target]')) {
+  button.addEventListener('click', () => showMenuPage(button.dataset.menuTarget));
+}
+playbackButton.addEventListener('click', () => {
+  if (!state.playerReady) return;
+  if (state.playing) state.player.pauseVideo();
+  else state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
   trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog).showModal());
@@ -523,12 +675,22 @@ const shortcuts = {
 };
 document.addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]')) return;
+  if (event.key === 'Escape' && state.menuOpen) {
+    event.preventDefault();
+    setMenu(false);
+    return;
+  }
   if (event.key === 'Escape' && tv.classList.contains('is-fullscreen')) {
     void toggleFullscreen();
     return;
   }
   if (event.target.closest('input, select, textarea, [contenteditable]') ||
-      (event.key === ' ' && event.target.closest('button, a'))) return;
+      ([' ', 'Enter'].includes(event.key) && event.target.closest('button, a'))) return;
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    if (!event.repeat) setMenu(!state.menuOpen);
+    return;
+  }
   const command = shortcuts[event.key] ?? shortcuts[event.key.toLowerCase()];
   if (!command) return;
   event.preventDefault();
@@ -537,8 +699,16 @@ document.addEventListener('keydown', (event) => {
 });
 
 let swipe;
+let lastTap;
+let lastTouchFullscreen = -Infinity;
+const isTvSurface = (target) => !target.closest('button, a, #tv-menu');
+tv.addEventListener('dblclick', (event) => {
+  if (isTvSurface(event.target) && performance.now() - lastTouchFullscreen > 500) {
+    void toggleFullscreen();
+  }
+});
 tv.addEventListener('pointerdown', (event) => {
-  if (event.pointerType !== 'touch' || !event.isPrimary || event.target.closest('button')) return;
+  if (event.pointerType !== 'touch' || !event.isPrimary || !isTvSurface(event.target)) return;
   swipe = { x: event.clientX, y: event.clientY, pointer: event.pointerId };
   event.target.setPointerCapture(event.pointerId);
 });
@@ -548,7 +718,19 @@ tv.addEventListener('pointerup', (event) => {
   const x = event.clientX - swipe.x;
   const y = event.clientY - swipe.y;
   swipe = null;
-  if (Math.abs(x) >= 42 && Math.abs(x) >= Math.abs(y) * 1.25) changeChannel(x < 0 ? 1 : -1);
+  if (Math.abs(x) >= 42 && Math.abs(x) >= Math.abs(y) * 1.25) {
+    lastTap = null;
+    changeChannel(x < 0 ? 1 : -1);
+  } else if (Math.hypot(x, y) < 12) {
+    const now = performance.now();
+    if (lastTap && now - lastTap.time <= 330 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 32) {
+      lastTap = null;
+      lastTouchFullscreen = now;
+      void toggleFullscreen();
+    } else {
+      lastTap = { x: event.clientX, y: event.clientY, time: now };
+    }
+  }
 });
 
 let catalogRequest;
@@ -562,6 +744,7 @@ function loadCatalog() {
       if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
       state.catalog = catalog;
       state.mode = catalog.modes[0];
+      $('#cinema-mode').textContent = state.mode.label;
       renderModes();
       renderChannels();
       renderCredits();
