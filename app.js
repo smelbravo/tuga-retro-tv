@@ -6,6 +6,8 @@ const slot = $('#player-slot');
 const screenAction = $('#screen-action');
 const menu = $('#tv-menu');
 const menuButton = $('#menu-button');
+const remotePanel = $('#remote-panel');
+const remoteMenuButton = $('#remote-menu-button');
 const autoplayRetry = $('#autoplay-retry');
 const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
@@ -85,24 +87,29 @@ function shuffled(items) {
 }
 
 function renderModes() {
-  for (const mode of state.catalog.modes) {
-    const label = document.createElement('label');
-    const radio = document.createElement('input');
-    radio.type = 'radio';
-    radio.name = 'mode';
-    radio.value = mode.id;
-    radio.checked = mode === state.mode;
-    radio.className = 'sr-only';
-    radio.addEventListener('change', () => {
-      state.mode = mode;
-      $('#cinema-mode').textContent = mode.label;
-      renderChannels();
-      tune();
-    });
-    const text = document.createElement('span');
-    text.textContent = mode.label;
-    label.append(radio, text);
-    $('#modes').append(label);
+  for (const container of document.querySelectorAll('[data-modes]')) {
+    container.replaceChildren(...state.catalog.modes.map((mode) => {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = container.id;
+      radio.value = mode.id;
+      radio.checked = mode === state.mode;
+      radio.className = 'sr-only';
+      radio.addEventListener('change', () => {
+        state.mode = mode;
+        for (const input of document.querySelectorAll('[data-modes] input')) {
+          input.checked = input.value === mode.id;
+        }
+        $('#cinema-mode').textContent = mode.label;
+        renderChannels();
+        tune();
+      });
+      const text = document.createElement('span');
+      text.textContent = mode.label;
+      label.append(radio, text);
+      return label;
+    }));
   }
 }
 
@@ -110,31 +117,35 @@ function renderChannels() {
   state.channels = state.catalog.channels.filter((channel) => matchingVideos(channel).length);
   if (!state.channels.includes(state.channel)) state.channel = state.channels[0] ?? null;
   $('#channel-count').textContent = `${number(state.channels.length)} disponíveis`;
-  $('#channels').replaceChildren(...state.channels.map((channel) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'channel';
-    button.dataset.channel = channel.id;
-    const position = document.createElement('span');
-    position.className = 'channel-number';
-    position.textContent = number(channel.number);
-    const name = document.createElement('span');
-    name.textContent = channel.name;
-    const dot = document.createElement('span');
-    dot.className = 'channel-led';
-    dot.setAttribute('aria-hidden', 'true');
-    button.append(position, name, dot);
-    button.addEventListener('click', () => {
-      if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') {
-        setMenu(false);
-        return;
-      }
-      state.channel = channel;
-      tune();
-    });
-    return button;
-  }));
+  for (const list of [$('#channels'), $('#remote-channels')]) {
+    list.replaceChildren(...state.channels.map(makeChannelButton));
+  }
   showChannel();
+}
+
+function makeChannelButton(channel) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'channel';
+  button.dataset.channel = channel.id;
+  const position = document.createElement('span');
+  position.className = 'channel-number';
+  position.textContent = number(channel.number);
+  const name = document.createElement('span');
+  name.textContent = channel.name;
+  const dot = document.createElement('span');
+  dot.className = 'channel-led';
+  dot.setAttribute('aria-hidden', 'true');
+  button.append(position, name, dot);
+  button.addEventListener('click', () => {
+    if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') {
+      setMenu(false);
+      return;
+    }
+    state.channel = channel;
+    tune();
+  });
+  return button;
 }
 
 function showChannel() {
@@ -148,6 +159,19 @@ const menuTitles = {
   home: 'Menu', channels: 'Canais', modes: 'Modos de emissão',
   settings: 'Imagem e som', about: 'Informações',
 };
+
+function setView(withRemote, updateAddress = false) {
+  const focusInRemote = remotePanel.contains(document.activeElement);
+  $('.room').classList.toggle('with-remote', withRemote);
+  remotePanel.hidden = !withRemote;
+  $('#view-switch').setAttribute('aria-pressed', withRemote);
+  if (!withRemote && focusInRemote) menuButton.focus({ preventScroll: true });
+  if (!updateAddress) return;
+  const nextUrl = new URL(location.href);
+  if (withRemote) nextUrl.searchParams.set('vista', 'comando');
+  else nextUrl.searchParams.delete('vista');
+  history.replaceState(history.state, '', nextUrl);
+}
 
 function showMenuPage(page) {
   $('#menu-title').textContent = menuTitles[page];
@@ -176,6 +200,7 @@ function setMenu(open, resume = true) {
     state.player?.pauseVideo?.();
   }
   menuButton.setAttribute('aria-expanded', open);
+  remoteMenuButton.setAttribute('aria-expanded', open);
   syncScreen();
   if (open) {
     showMenuPage('home');
@@ -243,6 +268,7 @@ function setPower(power) {
     button.setAttribute('aria-pressed', power);
     button.setAttribute('aria-label', power ? 'Desligar televisão' : 'Ligar televisão');
   }
+  $('.remote-power [data-power-label]').textContent = power ? 'Desligar' : 'Ligar';
   if (power) prepareStaticSound();
   else {
     stopStaticSound();
@@ -286,8 +312,11 @@ function updateSound(showVolume = false) {
   syncPlayerSound();
   const volume = state.muted ? 0 : state.volume;
   if (!volume) stopStaticSound();
-  $('#mute').setAttribute('aria-pressed', state.muted);
-  $('#mute').textContent = state.muted ? 'Repor som' : 'Silenciar';
+  for (const button of document.querySelectorAll('[data-command="mute"]')) {
+    button.setAttribute('aria-pressed', state.muted);
+    button.textContent = state.muted ? 'Repor som' : 'Silenciar';
+  }
+  $('#remote-volume').textContent = state.muted ? 'SEM SOM' : `VOL ${number(volume)}`;
   if (!showVolume) return;
   $('#volume-osd-label').textContent = state.muted ? 'SEM SOM' : `VOLUME ${number(volume)}`;
   volumeDisplay.style.setProperty('--volume', `${volume}%`);
@@ -625,6 +654,14 @@ const commands = {
   'channel-down': () => changeChannel(-1),
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
+  menu: () => {
+    setMenu(!state.menuOpen);
+    if (state.menuOpen) menu.scrollIntoView({ block: 'nearest' });
+  },
+  view: () => {
+    setMenu(false);
+    setView(remotePanel.hidden, true);
+  },
   mute: () => {
     state.muted = !state.muted;
     updateSound(true);
@@ -675,7 +712,7 @@ for (const trigger of document.querySelectorAll('[data-dialog]')) {
 
 const shortcuts = {
   ' ': 'power', ArrowUp: 'channel-up', ArrowDown: 'channel-down', ArrowLeft: 'volume-down',
-  ArrowRight: 'volume-up', m: 'mute', f: 'fullscreen', r: 'retro',
+  ArrowRight: 'volume-up', m: 'mute', f: 'fullscreen', r: 'retro', i: 'view',
 };
 document.addEventListener('keydown', (event) => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]')) return;
@@ -768,6 +805,7 @@ function loadCatalog() {
   return catalogRequest;
 }
 
+setView(new URLSearchParams(location.search).get('vista') === 'comando');
 updateOptions();
 updateSound();
 tick();

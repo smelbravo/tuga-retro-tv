@@ -10,6 +10,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 
 - 4:3 CRT frame with curved glass, power animations, scanlines, static between channels and a no-signal screen.
 - Cabinet buttons and an on-screen menu for channels, modes and settings. The volume has a green segmented display.
+- A landing page with a guide and two viewing layouts. **Só TV** shows the set and its cabinet buttons. **Com comando** adds a remote, direct channel selection and viewing modes. Press **I** to switch layouts during playback.
 - Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
 - Four viewing modes. **Clássico** (Classic) shuffles the catalogue. **Ao Vivo** (Live) uses a simulated weekly schedule in mainland Portuguese time. **Kids** filters for cartoons and children's programmes. **Música** filters for music videos.
 - Tuning starts partway through a video. If an embed fails, the player tries the next available video.
@@ -62,7 +63,7 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
    ```console
    git init -b main
-   git add index.html style.css app.js videos.json README.md .nojekyll
+   git add index.html tv.html home.css style.css app.js videos.json sala-retro.webp README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -91,6 +92,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 
 - Moldura CRT 4:3 com vidro curvo, animações de ligar e desligar, linhas de varrimento, estática entre canais e ecrã sem sinal.
 - Botões na caixa e menu no ecrã para canais, modos e definições. O volume tem um indicador verde segmentado.
+- Página de entrada com um guia e duas vistas. **Só TV** mostra o televisor e os botões da caixa. **Com comando** acrescenta um comando, seleção direta de canais e modos de emissão. Carrega em **I** para mudar de vista durante a emissão.
 - Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O **Ao Vivo** usa uma grelha semanal simulada, à hora de Portugal continental. O **Kids** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - Ao sintonizar, a reprodução começa a meio de um vídeo. Se uma incorporação falhar, o leitor tenta o vídeo disponível seguinte.
@@ -143,7 +145,7 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo A
 
    ```console
    git init -b main
-   git add index.html style.css app.js videos.json README.md .nojekyll
+   git add index.html tv.html home.css style.css app.js videos.json sala-retro.webp README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main

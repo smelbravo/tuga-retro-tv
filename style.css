@@ -28,6 +28,75 @@ a { color: inherit; }
   background: linear-gradient(180deg, #110f0c35, #17130c09 75%, #110e0c81), #211910 url('./sala-retro.webp') center 66% / cover no-repeat;
 }
 
+.viewing-layout { width: min(100%, 754px); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.room.with-remote .viewing-layout {
+  width: min(100%, 1030px);
+  grid-template-columns: minmax(0, 1fr) clamp(202px, 27vw, 253px);
+  align-items: center;
+  gap: clamp(14px, 3vw, 27px);
+}
+.remote-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #686e5c;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #31372d, #20251e 70%, #242720);
+  box-shadow: inset 0 1px #cbd5b544, 0 8px 22px #0d0e09c7;
+  color: #f0f0db;
+}
+.remote-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px; margin-bottom: 10px; }
+.remote-header h2 { margin: 0; font: 700 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .08em; }
+.remote-header nav { display: flex; gap: 8px; }
+.remote-header nav :is(button, a) {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #c6e7a9;
+  font: 1.03rem/1 var(--crt);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.remote-header nav :is(button, a):hover { color: #f2ffdc; }
+.remote { padding: 9px; border: 1px solid #4f5449; border-radius: 7px; background: #191e17; }
+.remote-switches, .remote-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.remote-switches { margin-bottom: 7px; }
+.remote button {
+  min-height: 34px;
+  padding: 4px;
+  border: 1px solid #666d5c;
+  border-radius: 5px;
+  background: linear-gradient(#41493b, #2f382b);
+  box-shadow: inset 0 1px #a5b08e35, 0 2px #11150f;
+  color: #f1f4df;
+  font: 1.04rem/1 var(--crt);
+}
+.remote button:hover { background: #515d46; }
+.remote button:active { transform: translateY(1px); }
+.remote .remote-power[aria-pressed='true'] { border-color: #9fca77; color: #c9ff9c; }
+.remote-power span { margin-right: 1px; }
+.remote-key-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; margin-bottom: 8px; }
+.remote-key-group span { grid-column: 1 / -1; text-align: center; color: #a9ba9b; font: .95rem/1 var(--crt); }
+.remote-key-group button { font-size: 1.3rem; }
+#remote-volume { display: block; padding: 4px 6px 3px; border-radius: 3px; color: var(--green); background: #0e180d; font: 1.12rem/1 var(--crt); letter-spacing: .13em; text-align: center; }
+.remote-modes, .remote-channels { margin-top: 11px; padding: 0; border: 0; }
+.remote-modes legend, .remote-channels h3 { margin: 0 0 5px; padding: 0; color: #cadab7; font: 1.23rem/1 var(--crt); }
+.remote-panel :is(.mode-options, .channel-list) { gap: 4px; }
+.remote-panel :is(.mode-options span, .channel) { min-height: 32px; padding: 4px 6px; background: #222f22; font-size: clamp(.99rem, 2vw, 1.12rem); }
+.remote-panel .channel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #678957;
+  border-radius: 3px;
+  color: #d9ffc2;
+  font-family: var(--crt);
+  line-height: .94;
+  text-align: left;
+}
+.remote-panel .channel:hover { background: #34543a; }
+.remote-panel .channel[aria-pressed='true'] { border-color: #b4e58f; background: #456342; }
+
 .tv {
   width: min(100%, 754px);
   padding: 22px 23px 0;
@@ -450,6 +519,17 @@ dialog a { color: var(--green); }
 .shortcut-list dd { margin: 0; }
 kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: var(--green); font: .75rem var(--mono); }
 .noscript { margin: 1rem; }
+
+@media (max-width: 760px) {
+  .room.with-remote { padding-block: 77px 29px; align-items: start; }
+  .room.with-remote .viewing-layout { max-width: 560px; grid-template-columns: minmax(0, 1fr); gap: 21px; }
+}
+@media (min-width: 441px) and (max-width: 760px) {
+  .remote-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 13px; }
+  .remote-header { grid-column: 1 / -1; margin-bottom: 0; }
+  .remote { grid-row: 2 / 4; }
+  .remote-modes, .remote-channels { margin-top: 0; }
+}
 
 @media (max-width: 640px) {
   .room { padding: clamp(64px, 19vh, 148px) 14px clamp(18px, 3vh, 28px); background-position: 39% center; }
