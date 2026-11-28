@@ -1,0 +1,159 @@
+[🇬🇧 English](#english) | [🇵🇹 Português](#português)
+
+## English
+
+# Tuga Retro TV
+
+Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. An interactive CRT set and remote let viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. A replaceable sample catalogue covers RTP1, RTP2, SIC, TVI, Canal Panda and Portuguese music.
+
+### Features
+
+- CRT frame, curved glass, scanlines, static between channels and a no-signal screen.
+- Power, channel and volume controls, mute, fullscreen, an optional Lisbon clock and a sleep timer.
+- Four viewing modes. **Clássico** (Classic) shuffles the catalogue. **Ao Vivo** (Live) uses a simulated weekly schedule in mainland Portuguese time. **Kids** filters for cartoons and children's programmes. **Música** filters for music videos.
+- Tuning starts partway through a video. If an embed fails, the player tries the next available video.
+- European Portuguese interface, responsive layout, keyboard shortcuts and swipe-to-zap on the TV frame or status strip.
+- Video suggestions and fault reports open pre-filled drafts in GitHub Issues.
+
+### Technology
+
+HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame Player API. Runs on a static host with no build step or application server. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference)
+
+### Screenshots
+
+<!-- Add desktop and mobile screenshots here. -->
+
+### Online demo
+
+[Open Tuga Retro TV on GitHub Pages](https://smelbravo.github.io/tuga-retro-tv/)
+
+### Run locally
+
+1. Open the project directory in a terminal. To obtain a copy from GitHub, run `git clone https://github.com/smelbravo/tuga-retro-tv.git` and then `cd tuga-retro-tv`.
+2. Start a local HTTP server with `python -m http.server 8000`. If your Python command is `python3` or `py`, use that in place of `python`.
+3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for YouTube playback.
+
+### Add videos, channels and modes
+
+Edit [videos.json](videos.json). The catalogue order sets the zapping order.
+
+- **Channel.** Add an object to `channels` with a unique `id`, a display `number`, a `name` and a `videos` array.
+- **Video.** Add an object to the channel's `videos` array with the 11-character YouTube `id`, `title`, original `year` and `category`. The enclosing channel identifies the station. Add `publisher.name` and `publisher.url` to list the uploader in the credits.
+- **Schedule.** Add one or more `schedule` entries with a `period` defined in `periods` and `days` chosen from `seg`, `ter`, `qua`, `qui`, `sex`, `sab` and `dom` (Monday to Sunday). Periods are pairs of minutes since midnight, with an inclusive start and an exclusive end. For example, `[360, 720]` means 06:00–12:00. A period that crosses midnight belongs to the day it starts. Videos without a schedule can play in the other modes.
+- **Mode.** Add an object to `modes` with a unique `id` and a Portuguese `label`. Set `categories` to filter the catalogue and `schedule: true` to apply the timetable. The first entry is the default mode.
+
+For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
+
+```json
+{
+  "id": "squdOvGrx-I",
+  "title": "Telejornal — Genérico e tema",
+  "year": 1990,
+  "category": "generico",
+  "schedule": [{ "days": ["seg", "ter"], "period": "manha" }]
+}
+```
+
+### Publish for free on GitHub Pages
+
+1. Create an empty public repository named `tuga-retro-tv` on GitHub. Leave the README, licence and gitignore options unselected. [Create a repository](https://github.com/new)
+2. From the project folder, run the commands below and replace `YOUR-USERNAME` with your GitHub username. If a command says your repository already has an `origin`, use `git remote set-url origin <new-url>` instead of adding it again. If the files are already committed, skip the commit step.
+
+   ```console
+   git init -b main
+   git add index.html style.css app.js videos.json README.md .nojekyll
+   git commit -m "Build Tuga Retro TV"
+   git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
+   git push -u origin main
+   ```
+
+3. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, and click **Save**. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. Once the deployment succeeds, open the URL shown in **Settings → Pages**. Update the demo and clone links in both README sections and the `repository` URL in `videos.json` if you publish under another account. Ensure **Issues** is enabled in the repository settings for the two feedback links.
+
+### Credits
+
+Tuga Retro TV draws inspiration from MyRetroTVs and TV90. Thanks to the artists, archives and YouTube channels that make the featured material available. The site lists uploaders from the catalogue in its **Créditos** section. [MyRetroTVs](https://www.myretrotvs.com/) · [TV90](https://tv90.com.br/)
+
+### Legal notice
+
+Tuga Retro TV is an independent project with no affiliation with the broadcasters or YouTube. Videos are embedded using the official YouTube player. This project does not host, download or re-upload them. Rights to the videos, programmes and trademarks belong to their respective owners. Availability depends on the uploader's settings and YouTube. Use **Reportar vídeo** on the site to flag a problem. [YouTube Terms of Service](https://www.youtube.com/t/terms)
+
+---
+
+## Português
+
+# Tuga Retro TV
+
+A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT interativa e um comando permitem fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo de exemplo, que pode ser substituído, inclui RTP1, RTP2, SIC, TVI, Canal Panda e música portuguesa.
+
+### Funcionalidades
+
+- Moldura CRT, vidro curvo, linhas de varrimento, estática entre canais e ecrã sem sinal.
+- Controlos de energia, canal e volume, opção de silenciar, ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
+- Quatro modos de emissão. O **Clássico** baralha o catálogo. O **Ao Vivo** usa uma grelha semanal simulada, à hora de Portugal continental. O **Kids** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
+- Ao sintonizar, a reprodução começa a meio de um vídeo. Se uma incorporação falhar, o leitor tenta o vídeo disponível seguinte.
+- Interface em português de Portugal, disposição responsiva, atalhos de teclado e gesto de zapping na moldura ou na faixa de estado da televisão.
+- As sugestões de vídeos e os relatos de problemas abrem rascunhos pré-preenchidos no GitHub Issues.
+
+### Tecnologias
+
+HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame Player. Funciona em alojamento estático, sem compilação nem servidor de aplicação. [API YouTube IFrame](https://developers.google.com/youtube/iframe_api_reference)
+
+### Capturas de ecrã
+
+<!-- Adicionar aqui capturas das versões para computador e telemóvel. -->
+
+### Demo online
+
+[Abrir a Tuga Retro TV no GitHub Pages](https://smelbravo.github.io/tuga-retro-tv/)
+
+### Correr localmente
+
+1. Abre a pasta do projeto num terminal. Para obteres uma cópia a partir do GitHub, corre `git clone https://github.com/smelbravo/tuga-retro-tv.git` e depois `cd tuga-retro-tv`.
+2. Inicia um servidor HTTP local com `python -m http.server 8000`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
+3. Abre [http://localhost:8000](http://localhost:8000). A reprodução do YouTube precisa de uma ligação à Internet.
+
+### Adicionar vídeos, canais e modos
+
+Edita o ficheiro [videos.json](videos.json). A ordem do catálogo define a ordem do zapping.
+
+- **Canal.** Acrescenta um objeto a `channels` com um `id` único, um número de apresentação em `number`, um nome em `name` e uma lista `videos`.
+- **Vídeo.** Acrescenta um objeto à lista `videos` do canal com o `id` de 11 caracteres do YouTube, o título em `title`, o ano original em `year` e a categoria em `category`. O canal em que está inserido identifica a emissora. Preenche `publisher.name` e `publisher.url` para identificar nos créditos o canal que publicou o vídeo.
+- **Grelha.** Acrescenta uma ou mais entradas a `schedule` com um `period` definido em `periods` e escolhe os `days` entre `seg`, `ter`, `qua`, `qui`, `sex`, `sab` e `dom`. Cada período é um par de valores em minutos desde a meia-noite, com início incluído e fim excluído. Por exemplo, `[360, 720]` corresponde a 06:00–12:00. Um período que atravessa a meia-noite pertence ao dia em que começa. Os vídeos sem grelha podem ser reproduzidos nos outros modos.
+- **Modo.** Acrescenta um objeto a `modes` com um `id` único e um nome em português em `label`. Preenche `categories` para filtrar o catálogo e usa `schedule: true` para aplicar a grelha. A primeira entrada é o modo predefinido.
+
+Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo Ao Vivo.
+
+```json
+{
+  "id": "squdOvGrx-I",
+  "title": "Telejornal — Genérico e tema",
+  "year": 1990,
+  "category": "generico",
+  "schedule": [{ "days": ["seg", "ter"], "period": "manha" }]
+}
+```
+
+### Publicar gratuitamente no GitHub Pages
+
+1. Cria no GitHub um repositório público vazio com o nome `tuga-retro-tv`. Deixa por selecionar as opções de README, licença e gitignore. [Criar um repositório](https://github.com/new)
+2. Na pasta do projeto, corre os comandos abaixo e substitui `YOUR-USERNAME` pelo teu nome de utilizador do GitHub. Se um comando indicar que já existe um `origin`, usa `git remote set-url origin <novo-url>` em vez de o adicionar novamente. Se os ficheiros já estiverem num commit, salta esse passo.
+
+   ```console
+   git init -b main
+   git add index.html style.css app.js videos.json README.md .nojekyll
+   git commit -m "Build Tuga Retro TV"
+   git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
+   git push -u origin main
+   ```
+
+3. Abre **Settings → Pages**. Em **Build and deployment**, escolhe **Deploy from a branch**, seleciona **main** e **/(root)** e clica em **Save**. [Guia de publicação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. Quando a publicação terminar, abre o endereço indicado em **Settings → Pages**. Se publicares noutra conta, atualiza as ligações da demo e do clone nas duas versões deste README e o endereço `repository` em `videos.json`. Confirma que **Issues** está ativo nas definições do repositório para que as duas ligações de contacto funcionem.
+
+### Créditos
+
+A Tuga Retro TV inspira-se no MyRetroTVs e no TV90. Obrigado aos artistas, arquivos e canais do YouTube que disponibilizam estes conteúdos. A secção **Créditos** do site lista os canais identificados no catálogo. [MyRetroTVs](https://www.myretrotvs.com/) · [TV90](https://tv90.com.br/)
+
+### Aviso legal
+
+A Tuga Retro TV é um projeto independente, sem afiliação às emissoras ou ao YouTube. Os vídeos são incorporados através do leitor oficial do YouTube. O projeto não aloja, descarrega nem republica vídeos. Os direitos sobre os vídeos, programas e marcas pertencem aos respetivos titulares. A disponibilidade depende das definições de quem publicou o vídeo e do YouTube. Usa **Reportar vídeo** no site para assinalar um problema. [Termos de Serviço do YouTube](https://www.youtube.com/t/terms)

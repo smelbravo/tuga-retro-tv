@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Faz zapping pela televisão portuguesa dos anos 90 e 2000. Liga a Tuga Retro TV e sintoniza os teus canais de outros tempos.">
+  <meta name="theme-color" content="#17141b">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tuga Retro TV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Tuga Retro TV, início"><span class="brand-icon" aria-hidden="true"><i></i></span><span>Tuga<span class="brand-accent"> Retro</span> TV</span></a>
+      <nav class="header-links" aria-label="Informações">
+        <button type="button" data-dialog="help-dialog">Como funciona</button>
+        <button type="button" data-dialog="credits-dialog">Créditos</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> PORTUGAL <b>·</b> ANOS 90 &amp; 2000</p>
+        <h1 id="intro-title">A televisão de<br class="intro-break"> outros tempos<span>.</span></h1>
+        <p class="intro-copy">Liga a televisão e faz zapping pelas memórias da televisão portuguesa.</p>
+      </div>
+      <fieldset class="mode-picker">
+        <legend>Modo de emissão</legend>
+        <div id="modes" class="mode-options"></div>
+      </fieldset>
+    </section>
+
+    <section class="setup" aria-label="Televisão e comando">
+      <div class="tv-column">
+        <div class="tv" id="tv">
+          <div class="tv-inset">
+            <div class="glass" id="glass" data-state="off">
+              <div class="screen-art" id="screen-art">
+                <div class="test-pattern" aria-hidden="true"><div class="test-circle"></div><div class="test-lines"></div></div>
+                <div class="screen-message">
+                  <p id="screen-kicker">TUGA RETRO TV</p>
+                  <p id="screen-title">Fora de emissão</p>
+                  <p id="screen-copy">Carrega em ligar para começar.</p>
+                  <button id="screen-action" class="screen-button" type="button" data-action="power"><span aria-hidden="true">⏻</span> Ligar televisão</button>
+                </div>
+              </div>
+              <div class="player-slot" id="player-slot" hidden></div>
+            </div>
+            <div class="tv-panel">
+              <div class="tv-signature" aria-hidden="true">TUGA <b>RETRO</b> TV</div>
+              <div class="tuner" title="Canal selecionado"><span class="tuner-led" aria-hidden="true"></span><span id="tuner-number">01</span></div>
+              <div class="speaker" aria-hidden="true"></div>
+              <button class="tv-power power-button" type="button" data-command="power" aria-label="Ligar televisão" aria-pressed="false"><span aria-hidden="true">⏻</span></button>
+            </div>
+          </div>
+          <div class="tv-bottom"><div id="screen-status" role="status">Em espera</div><div><output id="sleep-countdown" hidden></output><time id="clock" aria-label="Hora de Portugal continental">--:--</time></div></div>
+        </div>
+        <div class="options" aria-label="Opções da televisão">
+          <button id="retro" type="button" aria-pressed="true"><span class="switch" aria-hidden="true"></span> Filtro retro</button>
+          <button id="clock-toggle" type="button" aria-pressed="true"><span class="tiny-clock" aria-hidden="true"></span> Relógio</button>
+          <button id="fullscreen" type="button" aria-pressed="false"><span class="full-icon" aria-hidden="true">⛶</span> <span id="fullscreen-label">Ecrã inteiro</span></button>
+          <label class="sleep-control"><span class="moon" aria-hidden="true">☾</span><span class="sr-only">Temporizador de sono</span><select id="sleep"><option value="0">Sono</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select></label>
+        </div>
+      </div>
+
+      <aside class="remote" aria-label="Comando remoto">
+        <div class="remote-top"><span aria-hidden="true">TUGA</span><span class="remote-led" aria-hidden="true"></span></div>
+        <button class="remote-power power-button" type="button" data-command="power" aria-label="Ligar televisão" aria-pressed="false"><span aria-hidden="true">⏻</span><span class="power-label">Ligar</span></button>
+        <div class="rockers">
+          <div class="rocker-group"><div class="rocker"><button type="button" data-command="channel-up" aria-label="Canal seguinte">+</button><button type="button" data-command="channel-down" aria-label="Canal anterior">−</button></div><span>CANAL</span></div>
+          <div class="rocker-group"><div class="rocker"><button type="button" data-command="volume-up" aria-label="Aumentar volume">+</button><button type="button" data-command="volume-down" aria-label="Diminuir volume">−</button></div><span>VOL<span id="volume-mobile" aria-hidden="true"> 65</span></span></div>
+        </div>
+        <button id="mute" class="mute" type="button" data-command="mute" aria-pressed="false">Silenciar</button>
+        <div class="remote-bottom"><span id="volume-value">VOL 65%</span><span class="remote-grip" aria-hidden="true"></span></div>
+      </aside>
+    </section>
+
+    <section class="channels" aria-labelledby="channels-title">
+      <div class="section-head"><h2 id="channels-title">Canais</h2><span id="channel-count"></span></div>
+      <div class="channel-list" id="channels"></div>
+      <p class="catalog-error" id="catalog-error" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tuga Retro TV</span>
+      <div><a id="suggest" target="_blank" rel="noopener">Sugerir vídeo ↗</a><a id="report" target="_blank" rel="noopener">Reportar vídeo ↗</a></div>
+    </div>
+  </footer>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">Como funciona</h2><form method="dialog"><button type="submit" aria-label="Fechar">×</button></form></div>
+    <p>Liga a televisão, escolhe um modo de emissão e muda de canal com o comando. No telemóvel, também podes deslizar na moldura ou na faixa de estado por baixo do ecrã.</p>
+    <dl class="shortcut-list">
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Mudar de canal</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Ajustar volume</dd></div>
+      <div><dt><kbd>Espaço</kbd></dt><dd>Ligar ou desligar</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Silenciar ou repor o som</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd>Alternar ecrã inteiro</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Alternar filtro retro</dd></div>
+    </dl>
+    <p>O modo Ao Vivo simula uma grelha com a hora de Portugal continental. Se o navegador bloquear a reprodução automática, carrega em Reproduzir no leitor.</p>
+  </dialog>
+
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <div class="dialog-head"><h2 id="credits-title">Créditos</h2><form method="dialog"><button type="submit" aria-label="Fechar">×</button></form></div>
+    <p><strong>Tuga Retro TV</strong> é um projeto independente inspirado em <a href="https://www.myretrotvs.com/" target="_blank" rel="noopener noreferrer">MyRetroTVs</a> e <a href="https://tv90.com.br/" target="_blank" rel="noopener noreferrer">TV90</a>.</p>
+    <p>Obrigado aos canais do YouTube que partilham estes vídeos de arquivo e videoclipes.</p>
+    <ul class="credit-list" id="credit-list"></ul>
+    <p>Os vídeos são reproduzidos através do leitor oficial do YouTube. Este projeto não aloja nem descarrega vídeos. Os direitos sobre os conteúdos e as marcas pertencem aos respetivos titulares. Tuga Retro TV não é afiliada às emissoras nem ao YouTube.</p>
+  </dialog>
+  <noscript><p class="noscript">Ativa o JavaScript para sintonizar a Tuga Retro TV.</p></noscript>
+</body>
+</html>

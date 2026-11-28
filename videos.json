@@ -1,0 +1,226 @@
+{
+  "repository": "https://github.com/smelbravo/tuga-retro-tv",
+  "periods": {
+    "manha": [360, 720],
+    "tarde": [720, 1200],
+    "noite": [1200, 360]
+  },
+  "modes": [
+    { "id": "classico", "label": "Clássico" },
+    { "id": "ao-vivo", "label": "Ao Vivo", "schedule": true },
+    { "id": "kids", "label": "Kids", "categories": ["desenhos", "infantil"] },
+    { "id": "musica", "label": "Música", "categories": ["musica"] }
+  ],
+  "channels": [
+    {
+      "id": "rtp1",
+      "number": 1,
+      "name": "RTP1",
+      "videos": [
+        {
+          "id": "squdOvGrx-I",
+          "title": "Telejornal — Genérico e tema",
+          "year": 1990,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "gdzFW5PM1p0",
+          "title": "rtp.pt — Anúncio",
+          "year": 2002,
+          "category": "anuncio",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "WopWAMgUZ38",
+          "title": "Contra Informação",
+          "year": 1996,
+          "category": "programa",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Vua5IuKaw7M",
+          "title": "Rua Sésamo — Egas e Becas: Água",
+          "year": 1990,
+          "category": "infantil",
+          "publisher": { "name": "Nostalgia Lusa", "url": "https://www.youtube.com/@NostalgiaLusa" },
+          "schedule": [{ "days": ["sab", "dom"], "period": "manha" }]
+        }
+      ]
+    },
+    {
+      "id": "rtp2",
+      "number": 2,
+      "name": "RTP2",
+      "videos": [
+        {
+          "id": "ErFRSZNZW0s",
+          "title": "Zig Zag — Genérico",
+          "year": 2004,
+          "category": "infantil",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "7wvMd-yk_w0",
+          "title": "Agora Escolha — Genéricos",
+          "year": 1990,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Pc_-jtoKSR0",
+          "title": "Noite de Cinema — Genérico",
+          "year": 1998,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        }
+      ]
+    },
+    {
+      "id": "sic",
+      "number": 3,
+      "name": "SIC",
+      "videos": [
+        {
+          "id": "Ydtl63MzAqs",
+          "title": "Intervalo da SIC — Dezembro",
+          "year": 1998,
+          "category": "anuncio",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "cgFAJDBpbRI",
+          "title": "Big Show SIC",
+          "year": 1995,
+          "category": "programa",
+          "publisher": { "name": "Memória", "url": "https://www.youtube.com/@MemoriaPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "OUeEecXmH9U",
+          "title": "Chuva de Estrelas — Genérico",
+          "year": 1994,
+          "category": "generico",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "SukkcWOwFss",
+          "title": "Dragon Ball — Genérico",
+          "year": 1995,
+          "category": "desenhos",
+          "publisher": { "name": "De Génio", "url": "https://www.youtube.com/@degenio9043" },
+          "schedule": [{ "days": ["sab", "dom"], "period": "manha" }]
+        }
+      ]
+    },
+    {
+      "id": "tvi",
+      "number": 4,
+      "name": "TVI",
+      "videos": [
+        {
+          "id": "78rVVbMEgs8",
+          "title": "Intervalo da TVI — 1 de fevereiro",
+          "year": 2001,
+          "category": "anuncio",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "IHUDd68Vqqg",
+          "title": "Morangos com Açúcar — Memória da estreia",
+          "year": 2003,
+          "category": "programa",
+          "publisher": { "name": "TVI", "url": "https://www.youtube.com/@tvi" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "D1na1hPN6p8",
+          "title": "Jornal Nacional — Genérico",
+          "year": 2000,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        }
+      ]
+    },
+    {
+      "id": "panda",
+      "number": 5,
+      "name": "Canal Panda",
+      "videos": [
+        {
+          "id": "ttuxqk3hSYU",
+          "title": "Ruca — Genérico de abertura",
+          "year": 2000,
+          "category": "desenhos",
+          "publisher": { "name": "É BOM RECORDAR", "url": "https://www.youtube.com/@EBOMRECORDAR-oq1zt" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "uxvNqyMXNw8",
+          "title": "Canal Panda — Separadores de continuidade",
+          "year": 2001,
+          "category": "generico",
+          "publisher": { "name": "O Tal Antiquado", "url": "https://www.youtube.com/@OTalAntiquado" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Ygvj5td-LU0",
+          "title": "Canal Panda — Separadores",
+          "year": 2000,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        }
+      ]
+    },
+    {
+      "id": "musica-pt",
+      "number": 6,
+      "name": "Música PT",
+      "videos": [
+        {
+          "id": "oBNhhzcaDKA",
+          "title": "Clã — Problema de Expressão",
+          "year": 1997,
+          "category": "musica",
+          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "kfGjElgd1_g",
+          "title": "Da Weasel — Dialectos de Ternura",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "d_uIe7S0T4k",
+          "title": "Ornatos Violeta — Ouvi Dizer",
+          "year": 1999,
+          "category": "musica",
+          "publisher": { "name": "OrnatosVioletaVEVO", "url": "https://www.youtube.com/@OrnatosVioletaVEVO" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "GKl6hK2IzbY",
+          "title": "Toranja — Carta",
+          "year": 2003,
+          "category": "musica",
+          "publisher": { "name": "ToranjaVEVO", "url": "https://www.youtube.com/@ToranjaVEVO" },
+          "schedule": [{ "days": ["sab", "dom"], "period": "tarde" }]
+        }
+      ]
+    }
+  ]
+}
