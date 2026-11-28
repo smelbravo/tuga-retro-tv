@@ -22,6 +22,7 @@ a { color: inherit; }
 .room {
   min-height: 100svh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: clamp(68px, 9vh, 104px) 24px clamp(36px, 9vh, 94px);
   background: linear-gradient(180deg, #110f0c35, #17130c09 75%, #110e0c81), #211910 url('./sala-retro.webp') center 66% / cover no-repeat;
@@ -476,6 +477,11 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
   .tv-signature { gap: 4px; padding-inline: 5px; font-size: .83rem; letter-spacing: .04em; }
   .tv-time { gap: 3px; }
   .tv-bottom { gap: 4px; }
+  .tv-controls { gap: 5px; }
+  .tv-controls button { min-width: 30px; }
+  .tv-controls .menu-button { min-width: 42px; }
+  .tv-controls .expand-button { min-width: 27px; }
+  .control-pair > div { gap: 2px; }
 }
 @media (max-width: 570px) and (orientation: portrait) {
   .tv.is-expanded { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1fr); }
