@@ -459,12 +459,16 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   const video = queue[index];
   state.video = video;
   updateFeedbackLinks();
+  const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
+    ? video.durationSeconds : null;
+  const randomPosition = (seconds) => Math.floor(seconds * (.12 + Math.random() * .66));
   const iframe = document.createElement('iframe');
   const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
   embedUrl.search = new URLSearchParams({
     enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
-    controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
+    controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
   });
+  if (offset && duration > 4) embedUrl.searchParams.set('start', randomPosition(duration));
   iframe.title = `${video.title} — YouTube`;
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.src = embedUrl.href;
@@ -490,7 +494,7 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
     }, 350);
   };
   const stopWaiting = () => clearTimeout(state.timer);
-  let seekPending = offset;
+  let seekPending = offset && duration === null;
   player = new api.Player(iframe, {
     events: {
       onReady: ({ target }) => {
@@ -516,11 +520,13 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
           syncPlayerSound();
           syncScreen();
           stopWaiting();
-          // A duração só é fiável após o YouTube carregar os metadados do vídeo.
-          const duration = target.getDuration();
-          if (seekPending && duration > 0) {
-            seekPending = false;
-            if (duration > 4) target.seekTo(duration * (.12 + Math.random() * .66), true);
+          // Apenas os vídeos sem duração no catálogo precisam de um salto após o arranque.
+          if (seekPending) {
+            const loadedDuration = target.getDuration();
+            if (loadedDuration > 0) {
+              seekPending = false;
+              if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
+            }
           }
           $('#screen-status').textContent = `${state.channel.name} · ${video.title} (${video.year})`;
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {

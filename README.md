@@ -39,7 +39,7 @@ HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame 
 Edit [videos.json](videos.json). The catalogue order sets the zapping order.
 
 - **Channel.** Add an object to `channels` with a unique `id`, a display `number`, a `name` and a `videos` array.
-- **Video.** Add an object to the channel's `videos` array with the 11-character YouTube `id`, `title`, original `year` and `category`. The enclosing channel identifies the station. Add `publisher.name` and `publisher.url` to list the uploader in the credits.
+- **Video.** Add an object to the channel's `videos` array with the 11-character YouTube `id`, `title`, original `year` and `category`. The enclosing channel identifies the station. Add `publisher.name` and `publisher.url` to list the uploader in the credits. The optional `durationSeconds` field lets the TV start at the tuning point immediately.
 - **Schedule.** Add one or more `schedule` entries with a `period` defined in `periods` and `days` chosen from `seg`, `ter`, `qua`, `qui`, `sex`, `sab` and `dom` (Monday to Sunday). Periods are pairs of minutes since midnight, with an inclusive start and an exclusive end. For example, `[360, 720]` means 06:00–12:00. A period that crosses midnight belongs to the day it starts. Videos without a schedule can play in the other modes.
 - **Mode.** Add an object to `modes` with a unique `id` and a Portuguese `label`. Set `categories` to filter the catalogue and `schedule: true` to apply the timetable. The first entry is the default mode.
 
@@ -120,7 +120,7 @@ HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame 
 Edita o ficheiro [videos.json](videos.json). A ordem do catálogo define a ordem do zapping.
 
 - **Canal.** Acrescenta um objeto a `channels` com um `id` único, um número de apresentação em `number`, um nome em `name` e uma lista `videos`.
-- **Vídeo.** Acrescenta um objeto à lista `videos` do canal com o `id` de 11 caracteres do YouTube, o título em `title`, o ano original em `year` e a categoria em `category`. O canal em que está inserido identifica a emissora. Preenche `publisher.name` e `publisher.url` para identificar nos créditos o canal que publicou o vídeo.
+- **Vídeo.** Acrescenta um objeto à lista `videos` do canal com o `id` de 11 caracteres do YouTube, o título em `title`, o ano original em `year` e a categoria em `category`. O canal em que está inserido identifica a emissora. Preenche `publisher.name` e `publisher.url` para identificar nos créditos o canal que publicou o vídeo. O campo opcional `durationSeconds` permite arrancar logo no ponto de sintonização.
 - **Grelha.** Acrescenta uma ou mais entradas a `schedule` com um `period` definido em `periods` e escolhe os `days` entre `seg`, `ter`, `qua`, `qui`, `sex`, `sab` e `dom`. Cada período é um par de valores em minutos desde a meia-noite, com início incluído e fim excluído. Por exemplo, `[360, 720]` corresponde a 06:00–12:00. Um período que atravessa a meia-noite pertence ao dia em que começa. Os vídeos sem grelha podem ser reproduzidos nos outros modos.
 - **Modo.** Acrescenta um objeto a `modes` com um `id` único e um nome em português em `label`. Preenche `categories` para filtrar o catálogo e usa `schedule: true` para aplicar a grelha. A primeira entrada é o modo predefinido.
 
