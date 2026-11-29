@@ -313,7 +313,7 @@
 @media (max-width: 560px) {
   .guide-link { display: none; }
   .home-nav { min-height: 59px; padding-block: 8px 11px; gap: 8px; flex-wrap: wrap; }
-  .home-nav nav { gap: 6px; margin-left: auto; }
+  .home-nav nav { gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
   .home-nav .language-select { min-height: 38px; }
   .home-brand { gap: 4px; font-size: 1.08rem; }
   .support-button { gap: 4px; padding-inline: 6px; font-size: 1.01rem; white-space: normal; }

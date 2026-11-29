@@ -10,9 +10,13 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preload" href="./fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=6">
-  <script src="./i18n.js?v=8" defer></script>
+  <link rel="stylesheet" href="./tv-remote.css?v=2">
+  <script src="./i18n.js?v=10" defer></script>
   <script src="./schedule.js?v=4" defer></script>
-  <script src="./app.js?v=10" defer></script>
+  <script src="./app.js?v=11" defer></script>
+  <script src="./watch-tv.js?v=2" defer></script>
+  <script src="./tv-link.js?v=1" defer></script>
+  <script src="./tv-pairing.js?v=2" defer></script>
 </head>
 <body>
   <main class="room">
@@ -20,6 +24,7 @@
       <div class="tv" id="tv">
         <div class="antenna" aria-hidden="true"></div>
         <div class="cinema-heading" aria-hidden="true"><span class="brand-mark"></span><strong>Tuga Retro TV</strong><span id="cinema-mode">Clássico</span></div>
+        <a class="watch-tv-trigger player-watch-tv" href="./tv/" data-watch-tv><span class="cast-icon" aria-hidden="true"></span><span data-watch-tv-label data-i18n="watchOnTV">Ver na TV</span></a>
         <button class="cinema-close" type="button" aria-label="Sair do ecrã inteiro" data-i18n-label="exitFullscreen">×</button>
 
         <div class="tv-inset">
@@ -125,6 +130,28 @@
           <button type="button" data-command="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">CH −</button>
           <button type="button" data-command="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">CH +</button>
         </div>
+        <dialog class="tv-pair-dialog" id="tv-pair-dialog" aria-labelledby="tv-pair-title">
+          <div class="dialog-head">
+            <h2 id="tv-pair-title" data-i18n="phoneRemote">Comando no telemóvel</h2>
+            <button type="button" data-tv-pair-close aria-label="Fechar" data-i18n-label="close">×</button>
+          </div>
+          <div class="tv-pair-code" id="tv-pair-code" hidden>
+            <canvas id="tv-pair-qr" role="img" aria-label="Código QR para abrir o comando" data-i18n-label="pairQR"></canvas>
+            <div>
+              <p data-i18n="pairScan">Aponta a câmara do telemóvel para o código QR e abre a ligação.</p>
+              <p class="tv-pair-note" data-i18n="pairNetwork">Liga a TV e o telemóvel à mesma rede Wi-Fi.</p>
+              <button class="tv-text-button" id="copy-remote-link" type="button" data-i18n="copyRemoteLink">Copiar ligação do comando</button>
+              <a class="tv-text-button" id="open-remote-link" target="_blank" rel="noopener" data-i18n="openRemote">Abrir comando ↗</a>
+              <input id="remote-link" type="url" readonly aria-label="Ligação do comando" data-i18n-label="remoteLink" hidden>
+            </div>
+          </div>
+          <p class="tv-link-status" id="tv-pair-status" role="status"></p>
+          <div class="tv-link-actions">
+            <button class="tv-link-button" type="button" data-tv-pair-close data-i18n="continueWatching">Continuar a ver</button>
+            <button class="tv-link-button secondary" id="tv-pair-retry" type="button" data-i18n="retry" hidden>Tentar novamente</button>
+            <button class="tv-link-button secondary" id="tv-pair-reset" type="button" data-i18n="disconnectRemote" hidden>Desligar comando</button>
+          </div>
+        </dialog>
       </div>
       <aside class="remote-panel" id="remote-panel" aria-labelledby="remote-heading" hidden>
         <header class="remote-header">

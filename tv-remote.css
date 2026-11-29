@@ -1,0 +1,87 @@
+.watch-tv-trigger, .tv-link-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #7fa464;
+  border-radius: 5px;
+  background: #253b2a;
+  color: #d9f7c2;
+  font: 1.14rem/1 var(--crt);
+  text-decoration: none;
+}
+.watch-tv-trigger { white-space: nowrap; }
+.watch-tv-trigger:hover, .tv-link-button:hover { background: #354e35; color: #f0ffdc; }
+.cast-icon { position: relative; width: 19px; height: 14px; flex: none; }
+.cast-icon::before, .cast-icon::after { content: ''; position: absolute; inset: 0; }
+.cast-icon::before { border: 1.5px solid currentColor; border-radius: 2px; clip-path: polygon(0 0, 100% 0, 100% 100%, 67% 100%, 58% 47%, 0 23%); }
+.cast-icon::after { top: 3px; right: 8px; background: radial-gradient(circle at left bottom, currentColor 0 2px, transparent 2.5px 4.5px, currentColor 5px 6px, transparent 6.5px 8.5px, currentColor 9px 10px, transparent 10.5px); }
+.player-watch-tv { position: absolute; top: -48px; right: 0; z-index: 2; }
+.tv.is-expanded .player-watch-tv { position: static; grid-area: 1 / 2 / 2 / -1; justify-self: end; align-self: center; margin-right: 44px; min-height: 32px; font-size: 1.02rem; }
+.tv.is-expanded .cinema-heading { padding-right: 182px; }
+
+.tv-link-dialog, .tv-pair-dialog {
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  max-height: 90vh;
+  margin: auto;
+  overflow: auto;
+  z-index: 12;
+}
+.tv-link-dialog:not([open]), .tv-pair-dialog:not([open]) { display: none; }
+.tv-link-dialog[open], .tv-pair-dialog[open] { box-shadow: 0 0 0 100vmax #0b0e0a99, 0 16px 65px #090d07ad; }
+.tv-link-dialog .dialog-head, .tv-pair-dialog .dialog-head { margin-bottom: 13px; }
+.tv-link-option { margin-block: 10px; padding: 12px 14px; border: 1px solid #4a6047; border-radius: 5px; background: #18251a; }
+.tv-link-option h3 { margin: 0 0 5px; color: #dcebcf; font: 700 1.25rem/1.1 var(--display); }
+.tv-link-option p { margin: 0 0 7px; }
+.tv-mode-address { overflow-wrap: anywhere; font: 1.15rem var(--crt); }
+.tv-link-button.secondary { border-color: #626f58; background: #292f26; color: var(--text); }
+.tv-link-button.secondary:hover { background: #424d3b; }
+.tv-link-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.tv-pair-code { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.tv-pair-code canvas { display: block; width: min(43vw, 208px); height: auto; background: white; image-rendering: pixelated; }
+.tv-pair-code p { margin: 0 0 8px; }
+.tv-pair-note { color: var(--muted); }
+.tv-text-button { display: block; border: 0; padding: 4px 0; background: transparent; color: var(--green); font: 1.08rem var(--crt); text-decoration: underline; text-align: left; }
+#remote-link { width: 100%; min-height: 32px; padding: 2px 6px; border: 1px solid #678957; border-radius: 4px; background: #151e12; color: var(--text); font-size: .85rem; }
+.tv-link-status { margin: 12px 0 0; color: var(--green); font: 1.12rem/1.1 var(--crt); }
+.tv-link-status[data-state='error'] { color: var(--amber); }
+
+.phone-remote-page { min-height: 100vh; background: radial-gradient(ellipse at top, #283429, #14140f 76%); }
+.phone-remote-shell { width: min(440px, calc(100% - 26px)); margin-inline: auto; padding: 16px 0 30px; }
+.phone-remote-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.phone-remote-header a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font: 800 1.3rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.phone-remote-header b { color: var(--green); }
+.phone-remote-panel { padding: 15px; border: 1px solid #686e5c; border-radius: 10px; background: linear-gradient(145deg, #31372d, #20251e 70%); box-shadow: 0 8px 22px #0d0e0988; }
+.phone-remote-panel h1 { margin: 0; font: 800 1.55rem/1 var(--display); }
+.phone-remote-panel .tv-link-status { margin: 7px 0 13px; }
+.phone-display { margin-bottom: 12px; padding: 9px 11px; border: 1px solid #4c6950; border-radius: 5px; background: #101b12; color: #e1f8d7; }
+.phone-display p { margin: 0; overflow-wrap: anywhere; }
+.phone-display-channel { font: 1.45rem/1.1 var(--crt); }
+.phone-display-programme { color: #b9d3b2; font-size: .86rem; }
+.phone-display .phone-display-volume { margin-top: 6px; color: var(--green); font: 1.11rem/1 var(--crt); }
+.phone-display .phone-playback-help { margin-top: 6px; color: var(--amber); font-size: .85rem; }
+.phone-remote-panel .remote { padding: 9px; }
+.phone-remote-panel .remote button { min-height: 48px; font-size: 1.23rem; touch-action: manipulation; }
+.phone-remote-panel .remote button:disabled { cursor: default; opacity: .5; }
+.phone-remote-panel .remote-key-group button { font-size: 1.55rem; }
+.phone-remote-panel .remote-key-group { margin-bottom: 0; }
+.phone-remote-panel .remote-key-group span { font-size: 1.15rem; }
+.phone-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.phone-choices button { justify-content: flex-start; min-width: 0; min-height: 42px; padding: 6px 8px; text-align: left; }
+.phone-choices button[aria-pressed='true'] { border-color: #b4e58f; background: #415c39; color: #eaffd6; }
+.phone-choices .channel-number { min-width: 1.5em; }
+.phone-remote-panel h2 { margin: 13px 0 6px; color: #cadab7; font: 1.25rem/1 var(--crt); }
+
+@media (max-width: 560px) {
+  .home-nav .watch-tv-trigger { min-height: 38px; padding-inline: 6px; font-size: 1.02rem; }
+  .tv.is-expanded .player-watch-tv .cast-icon { display: none; }
+  .tv.is-expanded .cinema-heading #cinema-mode { display: none; }
+}
+@media (max-width: 390px) {
+  .tv-pair-code { grid-template-columns: 1fr; gap: 9px; }
+  .tv-pair-code canvas { justify-self: center; }
+}

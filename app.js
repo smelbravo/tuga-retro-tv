@@ -40,6 +40,28 @@ let volumeTimer = 0;
 let noiseTimer = 0;
 let menuPage = 'home';
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
+const remoteListeners = new Set();
+let remoteUpdatePending = false;
+
+function readRemoteState() {
+  return {
+    power: state.power, muted: state.muted, volume: state.volume,
+    channel: state.channel?.id, mode: state.mode?.id,
+    programme: screenText.video?.title, status: screenText.status, needsPlayback: state.needsPlayback,
+    channels: state.channels.map(({ id, number, name }) => ({ id, number, name })),
+    modes: (state.catalog?.modes ?? []).map(({ id, label, labelEn }) => ({ id, label, labelEn })),
+  };
+}
+
+function publishRemoteState() {
+  if (!remoteListeners.size || remoteUpdatePending) return;
+  remoteUpdatePending = true;
+  Promise.resolve().then(() => {
+    remoteUpdatePending = false;
+    const snapshot = readRemoteState();
+    for (const listener of remoteListeners) listener(snapshot);
+  });
+}
 
 function rememberPreferences() {
   const { volume, muted, retro, clock } = state;
@@ -99,15 +121,7 @@ function renderModes() {
       radio.value = mode.id;
       radio.checked = mode === state.mode;
       radio.className = 'sr-only';
-      radio.addEventListener('change', () => {
-        state.mode = mode;
-        for (const input of document.querySelectorAll('[data-modes] input')) {
-          input.checked = input.value === mode.id;
-        }
-        $('#cinema-mode').textContent = modeLabel(mode);
-        renderChannels();
-        tune();
-      });
+      radio.addEventListener('change', () => selectMode(mode));
       const text = document.createElement('span');
       text.textContent = modeLabel(mode);
       label.append(radio, text);
@@ -118,6 +132,17 @@ function renderModes() {
 
 function modeLabel(mode) {
   return (window.retroLocale.language === 'en' && mode.labelEn) || mode.label;
+}
+
+function selectMode(mode) {
+  if (mode === state.mode) return;
+  state.mode = mode;
+  for (const input of document.querySelectorAll('[data-modes] input')) {
+    input.checked = input.value === mode.id;
+  }
+  $('#cinema-mode').textContent = modeLabel(mode);
+  renderChannels();
+  tune();
 }
 
 function renderChannels(time = lisbonTime()) {
@@ -146,15 +171,17 @@ function makeChannelButton(channel) {
   dot.className = 'channel-led';
   dot.setAttribute('aria-hidden', 'true');
   button.append(position, name, dot);
-  button.addEventListener('click', () => {
-    if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') {
-      setMenu(false);
-      return;
-    }
-    state.channel = channel;
-    tune();
-  });
+  button.addEventListener('click', () => selectChannel(channel));
   return button;
+}
+
+function selectChannel(channel) {
+  if (channel === state.channel && state.power && $('#glass').dataset.state !== 'no-signal') {
+    setMenu(false);
+    return;
+  }
+  state.channel = channel;
+  tune();
 }
 
 function showChannel() {
@@ -162,6 +189,7 @@ function showChannel() {
   for (const button of document.querySelectorAll('[data-channel]')) {
     button.setAttribute('aria-pressed', button.dataset.channel === state.channel?.id);
   }
+  publishRemoteState();
 }
 
 const menuTitles = {
@@ -286,6 +314,7 @@ function renderScreenText() {
   }
   const statusText = video ? `${video.title} (${video.year})` : t(status);
   $('#screen-status').textContent = [withChannel && state.channel?.name, statusText].filter(Boolean).join(' · ');
+  publishRemoteState();
 }
 
 function showNoSignal(copy, retry = true) {
@@ -298,6 +327,7 @@ function renderPowerControls() {
     button.setAttribute('aria-label', t(state.power ? 'powerOff' : 'powerOn'));
   }
   $('.remote-power [data-power-label]').textContent = t(state.power ? 'powerOffShort' : 'powerOnShort');
+  publishRemoteState();
 }
 
 function setPower(power) {
@@ -389,6 +419,7 @@ function renderSoundControls() {
   $('#remote-volume').textContent = state.muted ? t('muted') : `VOL ${number(volume)}`;
   $('#volume-osd-label').textContent = state.muted ? t('muted') : t('volumeMeter', { level: number(volume) });
   volumeDisplay.style.setProperty('--volume', `${volume}%`);
+  publishRemoteState();
 }
 
 function changeVolume(step) {
@@ -786,6 +817,12 @@ function syncFullscreen() {
   if (active !== wasActive) (active ? exitButton : $('#expand-button')).focus({ preventScroll: true });
 }
 
+function enterTVMode() {
+  setMenu(false);
+  if (document.fullscreenElement !== tv) tv.classList.add('is-fullscreen');
+  syncFullscreen();
+}
+
 async function toggleFullscreen() {
   setMenu(false);
   if (document.fullscreenElement === tv) {
@@ -829,6 +866,26 @@ const commands = {
     state.retro = !state.retro;
     updateOptions();
     rememberPreferences();
+  },
+};
+
+const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute']);
+window.retroTV = {
+  enterViewingMode: enterTVMode,
+  readState: readRemoteState,
+  subscribe(listener) {
+    remoteListeners.add(listener);
+    return () => remoteListeners.delete(listener);
+  },
+  command(action, value) {
+    if (remoteCommands.has(action)) commands[action]();
+    else if (action === 'channel' && typeof value === 'string') {
+      const channel = state.channels.find(({ id }) => id === value);
+      if (channel) selectChannel(channel);
+    } else if (action === 'mode' && typeof value === 'string') {
+      const mode = state.catalog?.modes.find(({ id }) => id === value);
+      if (mode) selectMode(mode);
+    }
   },
 };
 
@@ -962,6 +1019,7 @@ function loadCatalog() {
       if (state.power) showNoSignal('noCatalog');
     } finally {
       catalogRequest = null;
+      publishRemoteState();
     }
   })();
   return catalogRequest;
@@ -984,8 +1042,13 @@ function refreshLanguage() {
 }
 
 setView(pageOptions.get('vista') === 'comando');
-const roomObserver = new ResizeObserver(alignRoomBackdrop);
-for (const element of [room, $('.viewing-layout'), tv]) roomObserver.observe(element);
+if (window.ResizeObserver) {
+  const roomObserver = new ResizeObserver(alignRoomBackdrop);
+  for (const element of [room, $('.viewing-layout'), tv]) roomObserver.observe(element);
+} else {
+  window.addEventListener('resize', alignRoomBackdrop);
+  alignRoomBackdrop();
+}
 updateOptions();
 refreshLanguage();
 window.retroLocale.subscribe(refreshLanguage);

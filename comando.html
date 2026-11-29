@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13130f">
+  <meta name="robots" content="noindex">
+  <title data-i18n="phoneRemote">Comando no telemóvel</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./tv-remote.css?v=2">
+  <script src="./i18n.js?v=10" defer></script>
+  <script src="./tv-link.js?v=1" defer></script>
+  <script src="./phone-remote.js?v=2" defer></script>
+</head>
+<body class="phone-remote-page">
+  <main class="phone-remote-shell">
+    <header class="phone-remote-header">
+      <a href="./" data-i18n-label="brandHome" aria-label="Tuga Retro TV, início"><span class="brand-mark" aria-hidden="true"></span><span>Tuga <b>Retro</b> TV</span></a>
+      <select class="language-select" data-language aria-label="Idioma do site" data-i18n-label="language">
+        <option value="pt-PT" lang="pt-PT">PT</option><option value="en" lang="en">EN</option>
+      </select>
+    </header>
+    <section class="phone-remote-panel" aria-labelledby="phone-remote-title">
+      <h1 id="phone-remote-title" data-i18n="phoneRemote">Comando no telemóvel</h1>
+      <p class="tv-link-status" id="phone-connection" role="status" data-i18n="remoteMissing">Para usar o comando, abre «Ver na TV» no ecrã onde queres ver a emissão e lê o código QR com este telemóvel.</p>
+      <div id="phone-controls" hidden>
+        <div class="phone-display">
+          <p class="phone-display-channel" id="phone-channel"></p>
+          <p class="phone-display-programme" id="phone-programme"></p>
+          <p class="phone-display-volume" id="phone-volume"></p>
+          <p class="phone-playback-help" id="phone-playback-help" data-i18n="remoteStartOnTV" hidden>Carrega em «Iniciar emissão» no ecrã da TV.</p>
+        </div>
+        <div class="remote">
+          <div class="remote-switches">
+            <button type="button" class="remote-power" data-phone-action="power" aria-pressed="false"><span aria-hidden="true">⏻</span> <span id="phone-power"></span></button>
+            <button type="button" data-phone-action="mute" aria-pressed="false" data-i18n="mute">Silenciar</button>
+          </div>
+          <div class="remote-keys">
+            <div class="remote-key-group" role="group" aria-label="Mudar de canal" data-i18n-label="channelNavigation">
+              <span aria-hidden="true" data-i18n="channelMark">CANAL</span>
+              <button type="button" data-phone-action="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">−</button>
+              <button type="button" data-phone-action="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">+</button>
+            </div>
+            <div class="remote-key-group" role="group" aria-label="Volume" data-i18n-label="volume">
+              <span aria-hidden="true">VOL</span>
+              <button type="button" data-phone-action="volume-down" aria-label="Baixar o volume" data-i18n-label="lowerVolume">−</button>
+              <button type="button" data-phone-action="volume-up" aria-label="Aumentar o volume" data-i18n-label="raiseVolume">+</button>
+            </div>
+          </div>
+        </div>
+        <section aria-labelledby="phone-modes-heading" id="phone-modes-section" hidden>
+          <h2 id="phone-modes-heading" data-i18n="modes">Modos de emissão</h2>
+          <div class="phone-choices" id="phone-modes"></div>
+        </section>
+        <section aria-labelledby="phone-channels-heading" id="phone-channels-section" hidden>
+          <h2 id="phone-channels-heading" data-i18n="channels">Canais</h2>
+          <div class="phone-choices" id="phone-channels"></div>
+        </section>
+      </div>
+      <div class="tv-link-actions" id="phone-link-actions" hidden>
+        <button type="button" class="tv-link-button" id="phone-retry" data-i18n="retry" hidden>Tentar novamente</button>
+        <button type="button" class="tv-link-button secondary" id="phone-disconnect" data-i18n="disconnectRemote" hidden>Desligar comando</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -11,6 +11,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - 4:3 CRT frame with curved glass, power animations, scanlines, static between channels and a no-signal screen.
 - Cabinet buttons and an on-screen menu for channels, modes and settings. The volume has a green segmented display.
 - A landing page with a guide and two viewing layouts. **Só TV** shows the set and its cabinet buttons. **Com comando** adds a remote, direct channel selection and viewing modes. Press **I** to switch layouts during playback.
+- **Watch on TV** opens a fullscreen TV view with a QR code. Scan it to use your phone for power, channels, viewing modes and volume. On a Chromecast, cast the Chrome tab from a computer and use the same phone remote.
 - Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
 - Four viewing modes. **Classic** shuffles the catalogue. **Live** follows a simulated weekly schedule in mainland Portugal time. **Kids** filters for cartoons and children's programmes. **Music** filters for music videos.
 - In **Live**, Saturdays on Canal Panda feature Oliver e Benji and Road to 2002 in episode order. Sundays on Desenhos Animados feature all 26 episodes of Dartacão. The longer Oliver e Benji marathon carries on across successive Saturdays.
@@ -22,7 +23,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 
 ### Technology
 
-HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame Player API. Runs on a static host with no build step or application server. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference)
+HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame Player API. Runs on a static host with no build step. The phone remote uses WebRTC data channels and PeerJS Cloud for signaling. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) · [PeerJS Cloud](https://peerjs.com/server/cloud)
 
 ### Screenshots
 
@@ -67,7 +68,7 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
    ```console
    git init -b main
-   git add index.html programacao.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
+   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -99,6 +100,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 - Moldura CRT 4:3 com vidro curvo, animações de ligar e desligar, linhas de varrimento, estática entre canais e ecrã sem sinal.
 - Botões na caixa e menu no ecrã para canais, modos e definições. O volume tem um indicador verde segmentado.
 - Página de entrada com um guia e duas vistas. **Só TV** mostra a televisão e os botões da caixa. **Com comando** acrescenta um comando, seleção direta de canais e modos de emissão. Carrega em **I** para mudar de vista durante a emissão.
+- **Ver na TV** abre o modo TV em ecrã inteiro e mostra um código QR. Lê-o para ligar ou desligar a emissão, mudar de canal ou de modo e ajustar o volume pelo telemóvel. Para Chromecast, transmite o separador do Chrome a partir de um computador e usa o mesmo comando.
 - Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O modo **Em direto** segue uma grelha semanal simulada à hora de Portugal continental. O modo **Infantil** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - No modo **Em direto**, o Canal Panda dá Oliver e Benji e Road to 2002 por ordem de episódio aos sábados. Aos domingos, o canal Desenhos Animados passa os 26 episódios de Dartacão. A maratona mais longa, de Oliver e Benji, continua nos sábados seguintes.
@@ -110,7 +112,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 
 ### Tecnologias
 
-HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame Player. Funciona em alojamento estático, sem compilação nem servidor de aplicação. [API YouTube IFrame](https://developers.google.com/youtube/iframe_api_reference)
+HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame Player. Funciona em alojamento estático, sem compilação. O comando usa canais de dados WebRTC e o PeerJS Cloud para estabelecer a ligação. [API YouTube IFrame](https://developers.google.com/youtube/iframe_api_reference) · [PeerJS Cloud](https://peerjs.com/server/cloud)
 
 ### Capturas de ecrã
 
@@ -155,7 +157,7 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo E
 
    ```console
    git init -b main
-   git add index.html programacao.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
+   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
