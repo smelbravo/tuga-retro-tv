@@ -62,6 +62,7 @@
     scheduleTuneChannel: ['Sintonizar {channel}', 'Tune in to {channel}'],
     scheduleNote: ['Nos blocos regulares, os títulos são exemplos da programação em rotação.', 'Titles in regular time slots are examples from the programme rotation.'],
     support: ['Paga-me uma Imperial ou um Fino', 'Buy me a beer'],
+    supportCompact: ['Apoiar', 'Support'],
     homeEra: ['ANOS 90 / ANOS 2000', 'THE 1990s / THE 2000s'],
     heroLead: ['A televisão portuguesa', 'Portuguese television'],
     heroEnd: ['de outros tempos.', 'from years gone by.'],

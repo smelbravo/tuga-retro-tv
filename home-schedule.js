@@ -64,8 +64,10 @@
       button.dataset.date = day.date;
       if (day.date === now.date) button.setAttribute('aria-current', 'date');
       button.setAttribute('aria-label', [fullDate(day), special && t('scheduleMarathon')].filter(Boolean).join(' · '));
+      const weekday = formatDate(day.stamp, { weekday: 'short' }).replace(/\.$/, '');
       button.append(
-        element('span', '', formatDate(day.stamp, { weekday: 'short' }).replace(/\.$/, '')),
+        element('span', 'schedule-weekday', weekday),
+        element('span', 'schedule-weekday-compact', weekday.slice(0, 3)),
         element('time', '', String(day.stamp.getUTCDate())),
       );
       button.lastElementChild.dateTime = day.date;
