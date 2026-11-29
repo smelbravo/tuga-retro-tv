@@ -13,7 +13,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - A landing page with a guide and two viewing layouts. **Só TV** shows the set and its cabinet buttons. **Com comando** adds a remote, direct channel selection and viewing modes. Press **I** to switch layouts during playback.
 - Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
 - Four viewing modes. **Classic** shuffles the catalogue. **Live** follows a simulated weekly schedule in mainland Portugal time. **Kids** filters for cartoons and children's programmes. **Music** filters for music videos.
-- Tuning starts partway through a video. If an embed fails, the player tries the next available video.
+- Tuning starts partway through a video. The TV skips failed embeds and tunes to the next channel with programming when the current channel’s queue ends.
 - European Portuguese and English interfaces. Choose a language on the home page or in **Menu → Picture and sound**. The video catalogue stays in Portuguese.
 - Responsive layout, keyboard shortcuts and swipe-to-zap on the TV frame or status strip.
 - Video suggestions and fault reports open pre-filled drafts in GitHub Issues.
@@ -96,7 +96,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 - Página de entrada com um guia e duas vistas. **Só TV** mostra a televisão e os botões da caixa. **Com comando** acrescenta um comando, seleção direta de canais e modos de emissão. Carrega em **I** para mudar de vista durante a emissão.
 - Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O modo **Em direto** segue uma grelha semanal simulada à hora de Portugal continental. O modo **Infantil** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
-- Ao sintonizar, a reprodução começa a meio de um vídeo. Se uma incorporação falhar, o leitor tenta o vídeo disponível seguinte.
+- Ao sintonizar, a reprodução começa a meio de um vídeo. A televisão salta as incorporações que falham e sintoniza o canal seguinte com programação quando a fila do canal atual termina.
 - Interface em português de Portugal e inglês. Escolhe o idioma na página inicial ou em **Menu → Imagem e som**. O catálogo de vídeos fica em português.
 - Disposição responsiva, atalhos de teclado e gesto de zapping na moldura ou na faixa de estado da televisão.
 - As sugestões de vídeos e os relatos de problemas abrem rascunhos pré-preenchidos no GitHub Issues.

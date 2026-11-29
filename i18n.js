@@ -107,6 +107,7 @@
     tuning: ['A sintonizar…', 'Tuning…'],
     loading: ['A carregar', 'Loading'],
     nextVideo: ['Vídeo seguinte', 'Next video'],
+    programmeEnded: ['A programação deste canal terminou.', 'This channel’s programme has ended.'],
     youtubeUnavailable: ['Não foi possível ligar ao leitor do YouTube.', 'Could not connect to the YouTube player.'],
     noChannelVideos: ['Os vídeos deste canal estão indisponíveis. Experimenta outro canal.', 'The videos on this channel are unavailable. Try another channel.'],
     youtubeReferrer: ['O YouTube não reconheceu este site. Abre-o através de um servidor HTTP.', 'YouTube did not recognise this site. Open it through an HTTP server.'],

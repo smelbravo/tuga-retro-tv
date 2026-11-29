@@ -259,7 +259,8 @@ function renderScreenText() {
   screenAction.hidden = !action;
   if (action) {
     const label = t(action === 'power' ? 'powerOn' : 'retry');
-    screenAction.textContent = action === 'power' ? `⏻ ${label}` : label;
+    $('#screen-action-icon').hidden = action !== 'power';
+    $('#screen-action-label').textContent = label;
     screenAction.setAttribute('aria-label', label);
     screenAction.dataset.action = action;
   }
@@ -311,6 +312,17 @@ function changeChannel(step) {
   if (channel === state.channel) return;
   state.channel = channel;
   tune();
+}
+
+function tuneNextScheduledChannel() {
+  const index = state.channels.indexOf(state.channel);
+  const time = lisbonTime();
+  const otherChannels = [...state.channels.slice(index + 1), ...state.channels.slice(0, index)];
+  const channel = otherChannels.find((candidate) => matchingVideos(candidate, time).length);
+  if (!channel) return false;
+  state.channel = channel;
+  void tune();
+  return true;
 }
 
 function syncPlayerSound() {
@@ -505,9 +517,9 @@ async function tune() {
   }
 }
 
-function playQueue(api, generation, queue, index = 0, failed = new Set(), offset = true) {
+function playQueue(api, generation, queue, offset = true, played = false) {
   clearPlayer();
-  const video = queue[index];
+  const [video, ...remaining] = queue;
   state.video = video;
   updateFeedbackLinks();
   const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
@@ -535,18 +547,17 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   const current = () => generation === state.generation && state.player === player;
   const next = (failure = false) => {
     if (!current()) return;
-    if (failure) failed.add(video.id);
+    const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
+    const hasFinished = played || !failure;
+    if (!upcoming.length && hasFinished && tuneNextScheduledChannel()) return;
     clearPlayer();
-    const following = queue.slice(index + 1).findIndex((item) => !failed.has(item.id));
-    const firstAvailable = queue.findIndex((item) => !failed.has(item.id));
-    if (firstAvailable === -1) {
-      showNoSignal('noChannelVideos');
+    if (!upcoming.length) {
+      showNoSignal(hasFinished ? 'programmeEnded' : 'noChannelVideos');
       return;
     }
-    const nextIndex = following === -1 ? firstAvailable : index + 1 + following;
     showScreen('tuning', 'tuning', '', 'nextVideo', '', true);
     state.timer = setTimeout(() => {
-      if (generation === state.generation) playQueue(api, generation, queue, nextIndex, failed, failure && offset);
+      if (generation === state.generation) playQueue(api, generation, upcoming, failure && offset, hasFinished);
     }, 350);
   };
   const stopWaiting = () => clearTimeout(state.timer);
