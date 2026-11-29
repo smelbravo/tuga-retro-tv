@@ -918,7 +918,7 @@ function loadCatalog() {
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
     try {
-      const response = await fetch('./videos.json');
+      const response = await fetch('./videos.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const catalog = await response.json();
       if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
