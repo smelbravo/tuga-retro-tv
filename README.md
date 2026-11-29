@@ -4,7 +4,7 @@
 
 # Tuga Retro TV
 
-Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. A CRT set with physical-style buttons and an on-screen menu lets viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. The catalogue includes RTP1, RTP2, SIC, TVI and Canal Panda alongside themed channels for animation, youth series and Portuguese music inspired by MTV Portugal.
+Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. A CRT set with physical-style buttons and an on-screen menu lets viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. The catalogue includes RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel and Panda Biggs, alongside themed channels for animation, youth series and Portuguese music inspired by MTV Portugal.
 
 ### Features
 
@@ -14,7 +14,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
 - Four viewing modes. **Classic** shuffles the catalogue. **Live** follows a simulated weekly schedule in mainland Portugal time. **Kids** filters for cartoons and children's programmes. **Music** filters for music videos.
 - In **Live**, Saturdays on Canal Panda feature Oliver e Benji and Road to 2002 in episode order. Sundays on Desenhos Animados feature all 26 episodes of Dartacão. The longer Oliver e Benji marathon carries on across successive Saturdays.
-- The home page lists the next seven days of programming in Lisbon time. Select a day and time slot to see the stations, examples from the regular rotation, and any marathons. The current slot links directly to each station in Live mode.
+- The **Schedule** link on the home page opens a separate guide to the next seven days of programming in Lisbon time. Select a day and time slot to see the stations, examples from the regular rotation, and any marathons. The current slot links directly to each station in Live mode.
 - Tuning joins the programme in progress. The TV skips failed embeds and tunes to the next channel with programming when the current channel’s regular queue ends.
 - European Portuguese and English interfaces. Choose a language on the home page or in **Menu → Picture and sound**. The video catalogue stays in Portuguese.
 - **CH+**, **CH−**, the up and down arrow keys, and swiping on the screen, frame or status strip change channels within the active mode. If only one channel is available, the same controls change videos. Select a station directly under **Channels**. Open **Menu → About → Watch on YouTube** to view the current video on YouTube.
@@ -67,7 +67,7 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
+   git add index.html programacao.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -92,7 +92,7 @@ Tuga Retro TV is an independent project with no affiliation with the broadcaster
 
 # Tuga Retro TV
 
-A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT com botões na caixa e um menu no ecrã permite fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo inclui RTP1, RTP2, SIC, TVI e Canal Panda, além de canais temáticos de animação, séries juvenis e música portuguesa inspirada na MTV Portugal.
+A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT com botões na caixa e um menu no ecrã permite fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo inclui RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel e Panda Biggs, além de canais temáticos de animação, séries juvenis e música portuguesa inspirada na MTV Portugal.
 
 ### Funcionalidades
 
@@ -102,7 +102,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 - Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O modo **Em direto** segue uma grelha semanal simulada à hora de Portugal continental. O modo **Infantil** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - No modo **Em direto**, o Canal Panda dá Oliver e Benji e Road to 2002 por ordem de episódio aos sábados. Aos domingos, o canal Desenhos Animados passa os 26 episódios de Dartacão. A maratona mais longa, de Oliver e Benji, continua nos sábados seguintes.
-- A página inicial mostra a programação dos próximos sete dias à hora de Lisboa. Escolhe um dia e um horário para ver os canais, exemplos da programação regular e as maratonas. O horário atual permite sintonizar diretamente cada estação em Em direto.
+- A ligação **Programação** na página inicial abre uma grelha dos próximos sete dias à hora de Lisboa. Escolhe um dia e um horário para ver os canais, exemplos da programação regular e as maratonas. O horário atual permite sintonizar diretamente cada estação em Em direto.
 - Ao sintonizar, apanhas a emissão em curso. A televisão salta as incorporações que falham e sintoniza o canal seguinte com programação quando termina a fila regular do canal atual.
 - Interface em português de Portugal e inglês. Escolhe o idioma na página inicial ou em **Menu → Imagem e som**. O catálogo de vídeos fica em português.
 - Usa **CH+**, **CH−**, as setas para cima e para baixo ou desliza no ecrã, na moldura ou na faixa de estado para mudar de canal no modo ativo. Se só houver um canal disponível, os mesmos controlos mudam de vídeo. Escolhe uma emissora diretamente em **Canais**. Abre **Menu → Informações → Ver no YouTube** para ver o vídeo atual no YouTube.
@@ -155,7 +155,7 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo E
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
+   git add index.html programacao.html tv.html home.css style.css i18n.js schedule.js home-schedule.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main

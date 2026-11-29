@@ -99,7 +99,7 @@
     return link;
   }
 
-  function programmeRow(channel, videos, marathon, isLive) {
+  function programmeRow(channel, videos, marathon, isLive, day) {
     const row = element('li', marathon ? 'schedule-row is-marathon' : 'schedule-row');
     const position = element('span', 'schedule-number', String(channel.number).padStart(2, '0'));
     position.setAttribute('aria-hidden', 'true');
@@ -107,7 +107,8 @@
     const title = element('div', 'schedule-station', channel.name);
     if (marathon) title.append(element('span', 'schedule-tag', `${t('scheduleMarathon')} · ${t('scheduleAllDay')}`));
     const titles = [...new Set(videos.map(({ title }) => title.split(' — ')[0]))];
-    const programmes = marathon ? titles : titles.slice(0, 3);
+    const rotation = Math.floor(day.stamp.getTime() / 86_400_000) % titles.length;
+    const programmes = marathon ? titles : [...titles.slice(rotation), ...titles.slice(0, rotation)].slice(0, 3);
     details.append(title, element('p', 'schedule-programmes', programmes.join(' · ')));
     row.append(position, details);
     if (isLive) row.append(tuneLink(channel));
@@ -125,7 +126,7 @@
     for (const channel of catalog.channels) {
       const marathon = activeMarathon(channel, time);
       const videos = matchingVideos(channel, time, liveMode, catalog.periods, marathon);
-      if (videos.length) rows.push(programmeRow(channel, videos, marathon, isLive));
+      if (videos.length) rows.push(programmeRow(channel, videos, marathon, isLive, day));
     }
     channels.replaceChildren(...(rows.length ? rows : [element('li', 'schedule-empty', t('noSchedule'))]));
   }

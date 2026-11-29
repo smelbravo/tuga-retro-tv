@@ -189,6 +189,7 @@
 .home-tv-dials i { width: 11px; height: 11px; border: 1px solid #353a32; border-radius: 3px; background: linear-gradient(#969b8e, #494f46); }
 .home-tv-dials b { width: 5px; height: 5px; margin-inline: 3px; border-radius: 50%; background: #b5fb8a; box-shadow: 0 0 6px #b7f599; }
 
+.schedule-page { padding-top: clamp(20px, 4vw, 40px); }
 .home-schedule {
   margin-bottom: clamp(20px, 4vw, 37px);
   padding: clamp(12px, 3.1vw, 24px);
@@ -198,7 +199,7 @@
   scroll-margin-top: 16px;
 }
 .schedule-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
-.schedule-header h2 { margin: 0; color: #e8f1d9; font: 400 clamp(1.8rem, 4.8vw, 2.6rem)/.9 var(--crt); }
+.schedule-header h1 { margin: 0; color: #e8f1d9; font: 400 clamp(1.8rem, 4.8vw, 2.6rem)/.9 var(--crt); }
 .schedule-header p { margin: 4px 0 0; color: #a7b3a3; font: 1.08rem/1.1 var(--crt); }
 .schedule-watch, .schedule-tune {
   display: inline-flex;

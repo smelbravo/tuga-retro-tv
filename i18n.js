@@ -12,6 +12,8 @@
     navigation: ['Navegação principal', 'Main navigation'],
     help: ['Como funciona', 'How it works'],
     scheduleNav: ['Programação', 'Schedule'],
+    scheduleTitle: ['Programação · Tuga Retro TV', 'Schedule · Tuga Retro TV'],
+    scheduleDescription: ['Consulta a programação e as maratonas da Tuga Retro TV para os próximos sete dias.', 'See the next seven days of programmes and marathons on Tuga Retro TV.'],
     weeklySchedule: ['Grelha da semana', 'Weekly TV guide'],
     scheduleIntro: ['Próximos sete dias · Hora de Lisboa', 'Next seven days · Lisbon time'],
     watchLive: ['Ver em direto', 'Watch live'],
