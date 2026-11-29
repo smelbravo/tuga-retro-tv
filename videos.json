@@ -439,33 +439,6 @@
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
         },
         {
-          "id": "pcZsWXWx_Ak",
-          "durationSeconds": 687,
-          "title": "1001 Noites — O rei dentada",
-          "year": 2010,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "7JhhFqGVC0U",
-          "durationSeconds": 689,
-          "title": "1001 Noites — Para que lado",
-          "year": 2010,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "sosaARjabf0",
-          "durationSeconds": 1298,
-          "title": "1001 Noites — Sinbad Para Sempre",
-          "year": 2010,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
           "id": "3ltjlcJZdRk",
           "durationSeconds": 1228,
           "title": "Slash — Episódio 02: Pandas Gémeos",
@@ -10163,6 +10136,33 @@
           "category": "desenhos",
           "publisher": {"name": "Mermaid Melody Pt Pt", "url": "https://www.youtube.com/@mermaidmelodyptpt3568"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "pcZsWXWx_Ak",
+          "durationSeconds": 687,
+          "title": "1001 Noites — O rei dentada",
+          "year": 2010,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "7JhhFqGVC0U",
+          "durationSeconds": 689,
+          "title": "1001 Noites — Para que lado",
+          "year": 2010,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "sosaARjabf0",
+          "durationSeconds": 1298,
+          "title": "1001 Noites — Sinbad Para Sempre",
+          "year": 2010,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
     },

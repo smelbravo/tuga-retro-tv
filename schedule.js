@@ -48,7 +48,7 @@
   }
 
   async function fetchCatalogue() {
-    const response = await fetch('./videos.json?v=5', { cache: 'no-cache' });
+    const response = await fetch('./videos.json?v=6', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
     if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
