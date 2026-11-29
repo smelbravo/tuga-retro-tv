@@ -513,18 +513,23 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
     ? video.durationSeconds : null;
   const randomPosition = (seconds) => Math.floor(seconds * (.12 + Math.random() * .66));
+  showScreen('player', '', '', 'loading', '', true);
+  const bounds = slot.getBoundingClientRect();
+  const visibleWidth = Math.max(0, Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0));
+  const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
+  const autoplay = visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
   const iframe = document.createElement('iframe');
   const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
   embedUrl.search = new URLSearchParams({
     enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
-    controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+    autoplay: Number(autoplay), controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
   });
+  if (state.muted || state.volume === 0) embedUrl.searchParams.set('mute', 1);
   if (offset && duration > 4) embedUrl.searchParams.set('start', randomPosition(duration));
   iframe.title = `${video.title} — YouTube`;
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.src = embedUrl.href;
   slot.append(iframe);
-  showScreen('player', '', '', 'loading', '', true);
 
   let player;
   const current = () => generation === state.generation && state.player === player;
@@ -546,6 +551,36 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   };
   const stopWaiting = () => clearTimeout(state.timer);
   let seekPending = offset && duration === null;
+  let captionsConfigured = false;
+  const setCaptionsDefault = (target) => {
+    // The player can select a track from the viewer's preferences after it becomes ready.
+    if (captionsConfigured || !target.getOptions('captions')?.includes('track')) return;
+    captionsConfigured = true;
+    target.setOption('captions', 'track', {});
+  };
+  const onPlaying = (target) => {
+    if (state.menuOpen) {
+      state.resumeAfterMenu = true;
+      target.pauseVideo();
+      return;
+    }
+    state.playing = true;
+    state.autoplayBlocked = false;
+    setCaptionsDefault(target);
+    syncPlayerSound();
+    syncScreen();
+    stopWaiting();
+    // Only videos without a catalogue duration need to seek after playback starts.
+    if (seekPending) {
+      const loadedDuration = target.getDuration();
+      if (loadedDuration > 0) {
+        seekPending = false;
+        if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
+      }
+    }
+    screenText.video = video;
+    renderScreenText();
+  };
   player = new api.Player(iframe, {
     events: {
       onReady: ({ target }) => {
@@ -553,34 +588,23 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
         stopWaiting();
         state.playerReady = true;
         syncPlayerSound();
-        if (state.menuOpen) state.resumeAfterMenu = true;
-        else target.playVideo();
+        setCaptionsDefault(target);
+        if (target.getPlayerState() === api.PlayerState.PLAYING) onPlaying(target);
+        else if (state.menuOpen) state.resumeAfterMenu = true;
+        else if (!autoplay) {
+          state.autoplayBlocked = true;
+          syncScreen();
+        }
+      },
+      onApiChange: ({ target }) => {
+        if (current()) setCaptionsDefault(target);
       },
       onStateChange: ({ data, target }) => {
         if (!current()) return;
         if (data === api.PlayerState.ENDED) {
           next();
         } else if (data === api.PlayerState.PLAYING) {
-          if (state.menuOpen) {
-            state.resumeAfterMenu = true;
-            target.pauseVideo();
-            return;
-          }
-          state.playing = true;
-          state.autoplayBlocked = false;
-          syncPlayerSound();
-          syncScreen();
-          stopWaiting();
-          // Apenas os vídeos sem duração no catálogo precisam de um salto após o arranque.
-          if (seekPending) {
-            const loadedDuration = target.getDuration();
-            if (loadedDuration > 0) {
-              seekPending = false;
-              if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
-            }
-          }
-          screenText.video = video;
-          renderScreenText();
+          onPlaying(target);
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
         }
