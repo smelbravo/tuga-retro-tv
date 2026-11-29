@@ -33,7 +33,7 @@ const state = {
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, player: null, timer: 0, lastSchedule: '',
-  menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, autoplayBlocked: false,
+  menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
 };
 let powerTimer = 0;
 let volumeTimer = 0;
@@ -196,7 +196,7 @@ function syncScreen() {
   menu.hidden = !state.menuOpen;
   slot.hidden = !showPlayer;
   $('#screen-art').hidden = state.menuOpen || showPlayer;
-  autoplayRetry.hidden = !showPlayer || !state.autoplayBlocked;
+  autoplayRetry.hidden = !showPlayer || !state.needsPlayback;
 }
 
 function setMenu(open, resume = true) {
@@ -477,7 +477,7 @@ function clearPlayer() {
   state.player = null;
   state.playerReady = false;
   state.playing = false;
-  state.autoplayBlocked = false;
+  state.needsPlayback = false;
   player?.destroy();
   slot.replaceChildren();
 }
@@ -539,6 +539,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
   if (state.muted || state.volume === 0) embedUrl.searchParams.set('mute', 1);
   if (offset && duration > 4) embedUrl.searchParams.set('start', randomPosition(duration));
   iframe.title = `${video.title} — YouTube`;
+  iframe.tabIndex = -1;
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.src = embedUrl.href;
   slot.append(iframe);
@@ -576,7 +577,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
       return;
     }
     state.playing = true;
-    state.autoplayBlocked = false;
+    state.needsPlayback = false;
     setCaptionsDefault(target);
     syncPlayerSound();
     syncScreen();
@@ -603,7 +604,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
         if (target.getPlayerState() === api.PlayerState.PLAYING) onPlaying(target);
         else if (state.menuOpen) state.resumeAfterMenu = true;
         else if (!autoplay) {
-          state.autoplayBlocked = true;
+          state.needsPlayback = true;
           syncScreen();
         }
       },
@@ -618,13 +619,17 @@ function playQueue(api, generation, queue, offset = true, played = false) {
           onPlaying(target);
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
+          if (data === api.PlayerState.PAUSED && !state.menuOpen) {
+            state.needsPlayback = true;
+            syncScreen();
+          }
         }
       },
       onAutoplayBlocked: () => {
         if (!current()) return;
         stopWaiting();
         state.playing = false;
-        state.autoplayBlocked = true;
+        state.needsPlayback = true;
         syncScreen();
         screenText.status = '';
         renderScreenText();
@@ -645,11 +650,17 @@ function playQueue(api, generation, queue, offset = true, played = false) {
 }
 
 function updateFeedbackLinks() {
+  const video = state.video;
+  const watch = $('#watch-current');
+  const watchUrl = video ? `https://www.youtube.com/watch?v=${video.id}` : '';
+  watch.hidden = !watchUrl;
+  if (watchUrl) watch.href = watchUrl;
+  else watch.removeAttribute('href');
+
   const repository = state.catalog?.repository;
   if (!repository) return;
-  const video = state.video;
   const details = video ? t('reportDetails', {
-    title: video.title, url: `https://www.youtube.com/watch?v=${video.id}`, channel: state.channel.name,
+    title: video.title, url: watchUrl, channel: state.channel.name,
   }) : t('reportEmpty');
   for (const [id, title, body] of [
     ['suggest', t('suggestTitle'), t('suggestBody')],
@@ -765,7 +776,7 @@ for (const button of menu.querySelectorAll('[data-menu-target]')) {
   button.addEventListener('click', () => showMenuPage(button.dataset.menuTarget));
 }
 autoplayRetry.addEventListener('click', () => {
-  if (state.playerReady && state.autoplayBlocked) state.player.playVideo();
+  if (state.playerReady && state.needsPlayback) state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
   trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog).showModal());
