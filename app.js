@@ -2,6 +2,8 @@
 
 const $ = (selector) => document.querySelector(selector);
 const { t } = window.retroLocale;
+const { lisbonTime, activeMarathon: scheduledMarathon, matchingVideos: programmeVideos, fetchCatalogue } = window.retroSchedule;
+const pageOptions = new URLSearchParams(location.search);
 const room = $('.room');
 const tv = $('#tv');
 const slot = $('#player-slot');
@@ -13,12 +15,6 @@ const remoteMenuButton = $('#remote-menu-button');
 const autoplayRetry = $('#autoplay-retry');
 const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
-const weekdays = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
-const lisbon = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Lisbon', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-});
-const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const secondsPerDay = 86_400;
 const preferenceKey = 'tuga-retro-tv';
 
@@ -54,45 +50,12 @@ function rememberPreferences() {
   }
 }
 
-function lisbonTime(date = new Date()) {
-  const parts = Object.fromEntries(lisbon.formatToParts(date).map(({ type, value }) => [type, value]));
-  return {
-    display: `${parts.hour}:${parts.minute}`,
-    date: `${parts.year}-${parts.month}-${parts.day}`,
-    minutes: Number(parts.hour) * 60 + Number(parts.minute),
-    seconds: Number(parts.second),
-    day: weekdays[dayNames.indexOf(parts.weekday)],
-  };
-}
-
-function withinPeriod(minutes, [start, end]) {
-  return start < end ? minutes >= start && minutes < end : minutes >= start || minutes < end;
-}
-
 function activeMarathon(channel, time) {
-  if (!state.mode.schedule) return null;
-  return channel?.marathons?.find(({ day, startDate }) => day === time.day && time.date >= startDate) ?? null;
+  return state.mode.schedule ? scheduledMarathon(channel, time) : null;
 }
 
 function matchingVideos(channel, time, marathon = activeMarathon(channel, time)) {
-  if (!channel) return [];
-  const videos = marathon
-    ? marathon.series.flatMap((series) => channel.videos.filter((video) =>
-      video.series === series && Number.isInteger(video.durationSeconds) && video.durationSeconds > 0,
-    ))
-    : channel.videos;
-  return videos.filter((video) => {
-    if (state.mode.categories?.length && !state.mode.categories.includes(video.category)) return false;
-    if (!state.mode.schedule || marathon) return true;
-    return video.schedule?.some(({ days, period }) => {
-      const hours = state.catalog.periods[period];
-      if (!hours) return false;
-      // Um período que atravessa a meia-noite pertence ao dia em que começa.
-      const afterMidnight = hours[0] > hours[1] && time.minutes < hours[1];
-      const day = afterMidnight ? weekdays[(weekdays.indexOf(time.day) + 6) % 7] : time.day;
-      return days.includes(day) && withinPeriod(time.minutes, hours);
-    });
-  });
+  return programmeVideos(channel, time, state.mode, state.catalog.periods, marathon);
 }
 
 function scheduleSignature(videos, marathon, time) {
@@ -980,12 +943,10 @@ function loadCatalog() {
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
     try {
-      const response = await fetch('./videos.json?v=3', { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const catalog = await response.json();
-      if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
+      const catalog = await fetchCatalogue();
       state.catalog = catalog;
-      state.mode = catalog.modes[0];
+      state.mode = catalog.modes.find(({ id }) => id === pageOptions.get('modo')) ?? catalog.modes[0];
+      state.channel = catalog.channels.find(({ id }) => id === pageOptions.get('canal')) ?? null;
       $('#cinema-mode').textContent = modeLabel(state.mode);
       renderModes();
       renderChannels();
@@ -1022,7 +983,7 @@ function refreshLanguage() {
   tick();
 }
 
-setView(new URLSearchParams(location.search).get('vista') === 'comando');
+setView(pageOptions.get('vista') === 'comando');
 const roomObserver = new ResizeObserver(alignRoomBackdrop);
 for (const element of [room, $('.viewing-layout'), tv]) roomObserver.observe(element);
 updateOptions();

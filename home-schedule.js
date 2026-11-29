@@ -1,0 +1,166 @@
+'use strict';
+
+(() => {
+  const locale = window.retroLocale;
+  const { t } = locale;
+  const { lisbonTime, activeMarathon, matchingVideos, fetchCatalogue } = window.retroSchedule;
+  const content = document.querySelector('#schedule-content');
+  const message = document.querySelector('#schedule-message');
+  const days = document.querySelector('#schedule-days');
+  const times = document.querySelector('#schedule-slots');
+  const dateHeading = document.querySelector('#schedule-date');
+  const channels = document.querySelector('#schedule-channels');
+  const periodLabels = { 0: 'scheduleOvernight', 360: 'scheduleMorning', 720: 'scheduleAfternoon', 1200: 'scheduleEvening' };
+  let catalog;
+  let liveMode;
+  let blocks;
+  let now;
+  let selectedDate;
+  let selectedBlock;
+  let week;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function makeBlocks(periods) {
+    // Divide the day at every programme boundary, including midnight.
+    const boundaries = [...new Set([0, 1440, ...Object.values(periods).flat()])].sort((a, b) => a - b);
+    return boundaries.slice(0, -1).map((start, index) => ({ start, end: boundaries[index + 1] }));
+  }
+
+  function blockAt(minutes) {
+    return blocks.find(({ start, end }) => minutes >= start && minutes < end);
+  }
+
+  function formatHour(minutes) {
+    const pad = (value) => String(value).padStart(2, '0');
+    return `${pad(Math.floor(minutes / 60) % 24)}:${pad(minutes % 60)}`;
+  }
+
+  function formatDate(date, options) {
+    return new Intl.DateTimeFormat(locale.language, { timeZone: 'UTC', ...options }).format(date);
+  }
+
+  function fullDate(day) {
+    const label = formatDate(day.stamp, { dateStyle: 'full' });
+    return day.date === now.date ? t('scheduleToday', { date: label }) : label;
+  }
+
+  function renderControls() {
+    const first = new Date(`${now.date}T12:00:00Z`);
+    week = Array.from({ length: 7 }, (_, offset) => {
+      const stamp = new Date(first);
+      stamp.setUTCDate(first.getUTCDate() + offset);
+      return { ...lisbonTime(stamp), stamp };
+    });
+    days.replaceChildren(...week.map((day) => {
+      const special = catalog.channels.some((channel) => activeMarathon(channel, day));
+      const button = element('button', 'schedule-day');
+      button.type = 'button';
+      button.dataset.date = day.date;
+      if (day.date === now.date) button.setAttribute('aria-current', 'date');
+      button.setAttribute('aria-label', [fullDate(day), special && t('scheduleMarathon')].filter(Boolean).join(' · '));
+      button.append(
+        element('span', '', formatDate(day.stamp, { weekday: 'short' }).replace(/\.$/, '')),
+        element('time', '', String(day.stamp.getUTCDate())),
+      );
+      button.lastElementChild.dateTime = day.date;
+      if (special) button.classList.add('has-marathon');
+      button.addEventListener('click', () => {
+        selectedDate = day.date;
+        renderProgramme();
+      });
+      return button;
+    }));
+    times.replaceChildren(...blocks.map((block) => {
+      const button = element('button', 'schedule-slot');
+      button.type = 'button';
+      button.dataset.start = block.start;
+      const label = t(periodLabels[block.start]);
+      if (label) button.append(element('span', '', label));
+      button.append(element('span', 'schedule-hours', `${formatHour(block.start)}–${formatHour(block.end)}`));
+      button.addEventListener('click', () => {
+        selectedBlock = block;
+        renderProgramme();
+      });
+      return button;
+    }));
+    renderProgramme();
+  }
+
+  function tuneLink(channel) {
+    const link = element('a', 'schedule-tune', `${t('scheduleTune')} →`);
+    link.href = `./tv.html?${new URLSearchParams({ modo: liveMode.id, canal: channel.id })}`;
+    link.setAttribute('aria-label', t('scheduleTuneChannel', { channel: channel.name }));
+    return link;
+  }
+
+  function programmeRow(channel, videos, marathon, isLive) {
+    const row = element('li', marathon ? 'schedule-row is-marathon' : 'schedule-row');
+    const position = element('span', 'schedule-number', String(channel.number).padStart(2, '0'));
+    position.setAttribute('aria-hidden', 'true');
+    const details = element('div', 'schedule-details');
+    const title = element('div', 'schedule-station', channel.name);
+    if (marathon) title.append(element('span', 'schedule-tag', `${t('scheduleMarathon')} · ${t('scheduleAllDay')}`));
+    const titles = [...new Set(videos.map(({ title }) => title.split(' — ')[0]))];
+    const programmes = marathon ? titles : titles.slice(0, 3);
+    details.append(title, element('p', 'schedule-programmes', programmes.join(' · ')));
+    row.append(position, details);
+    if (isLive) row.append(tuneLink(channel));
+    return row;
+  }
+
+  function renderProgramme() {
+    const day = week.find(({ date }) => date === selectedDate) ?? week[0];
+    dateHeading.textContent = fullDate(day);
+    for (const button of days.children) button.setAttribute('aria-pressed', button.dataset.date === day.date);
+    for (const button of times.children) button.setAttribute('aria-pressed', Number(button.dataset.start) === selectedBlock.start);
+    const isLive = day.date === now.date && selectedBlock === blockAt(now.minutes);
+    const time = { ...day, minutes: selectedBlock.start };
+    const rows = [];
+    for (const channel of catalog.channels) {
+      const marathon = activeMarathon(channel, time);
+      const videos = matchingVideos(channel, time, liveMode, catalog.periods, marathon);
+      if (videos.length) rows.push(programmeRow(channel, videos, marathon, isLive));
+    }
+    channels.replaceChildren(...(rows.length ? rows : [element('li', 'schedule-empty', t('noSchedule'))]));
+  }
+
+  async function start() {
+    try {
+      catalog = await fetchCatalogue();
+      liveMode = catalog.modes.find(({ schedule }) => schedule);
+      if (!liveMode) throw new Error('A grelha precisa de um modo com horários.');
+      blocks = makeBlocks(catalog.periods);
+      now = lisbonTime();
+      selectedDate = now.date;
+      selectedBlock = blockAt(now.minutes);
+      renderControls();
+      message.hidden = true;
+      content.hidden = false;
+    } catch {
+      message.dataset.i18n = 'scheduleError';
+      message.textContent = t('scheduleError');
+      return;
+    }
+    locale.subscribe(renderControls);
+    setInterval(() => {
+      const time = lisbonTime();
+      const previousBlock = blockAt(now.minutes);
+      const newBlock = blockAt(time.minutes);
+      if (time.date === now.date && newBlock === previousBlock) return;
+      const dayChanged = time.date !== now.date;
+      if (selectedDate === now.date && selectedBlock === previousBlock) selectedBlock = newBlock;
+      if (selectedDate < time.date) selectedDate = time.date;
+      now = time;
+      if (dayChanged) renderControls();
+      else renderProgramme();
+    }, 15_000);
+  }
+
+  void start();
+})();
