@@ -635,8 +635,105 @@
       ]
     },
     {
-      "id": "panda",
+      "id": "musica-pt",
       "number": 5,
+      "name": "MTV Portugal",
+      "videos": [
+        {
+          "id": "oBNhhzcaDKA",
+          "durationSeconds": 216,
+          "title": "Clã — Problema de Expressão",
+          "year": 1997,
+          "category": "musica",
+          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "kfGjElgd1_g",
+          "durationSeconds": 245,
+          "title": "Da Weasel — Dialectos de Ternura",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "d_uIe7S0T4k",
+          "durationSeconds": 223,
+          "title": "Ornatos Violeta — Ouvi Dizer",
+          "year": 1999,
+          "category": "musica",
+          "publisher": { "name": "OrnatosVioletaVEVO", "url": "https://www.youtube.com/@OrnatosVioletaVEVO" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "GKl6hK2IzbY",
+          "durationSeconds": 284,
+          "title": "Toranja — Carta",
+          "year": 2003,
+          "category": "musica",
+          "publisher": { "name": "ToranjaVEVO", "url": "https://www.youtube.com/@ToranjaVEVO" },
+          "schedule": [{ "days": ["sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "lQZkO8CmIfI",
+          "durationSeconds": 247,
+          "title": "Rui Veloso — Não Há Estrelas no Céu",
+          "year": 1990,
+          "category": "musica",
+          "publisher": {"name": "Canal Memória Portugal", "url": "https://www.youtube.com/@canalmemoriaportugal"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "B9QKSRT2oGc",
+          "durationSeconds": 579,
+          "title": "Pedro Abrunhosa — Não Posso Mais / Tudo o Que Eu Te Dou",
+          "year": 1994,
+          "category": "musica",
+          "publisher": {"name": "Pedro Abrunhosa", "url": "https://www.youtube.com/@OficialPAbrunhosa"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        },
+        {
+          "id": "oDHMhMAeY5E",
+          "durationSeconds": 201,
+          "title": "Ala dos Namorados — Loucos de Lisboa",
+          "year": 1994,
+          "category": "musica",
+          "publisher": {"name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "zNhXbzLIzbk",
+          "durationSeconds": 341,
+          "title": "Santos & Pecadores — Fala-me de Amor (ao vivo no CCB)",
+          "year": 1999,
+          "category": "musica",
+          "publisher": {"name": "Iplay Portugal", "url": "https://www.youtube.com/@iplayportugal"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        },
+        {
+          "id": "yxLDzHGPxnc",
+          "durationSeconds": 198,
+          "title": "Da Weasel — Tás na Boa",
+          "year": 2001,
+          "category": "musica",
+          "publisher": {"name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        },
+        {
+          "id": "-nf5lfSqaWk",
+          "durationSeconds": 259,
+          "title": "D’ZRT — Para Mim Tanto Me Faz (ao vivo no Coliseu)",
+          "year": 2005,
+          "category": "musica",
+          "publisher": {"name": "D'ZRT Oficial", "url": "https://www.youtube.com/@dzrt"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        }
+      ]
+    },
+    {
+      "id": "panda",
+      "number": 6,
       "name": "Canal Panda",
       "marathons": [
         { "day": "sab", "startDate": "2026-12-05", "series": ["oliver-original", "oliver-road-2002"] }
@@ -10070,105 +10167,1263 @@
       ]
     },
     {
-      "id": "musica-pt",
-      "number": 6,
-      "name": "MTV Portugal",
+      "id": "disney-channel",
+      "number": 7,
+      "name": "Disney Channel",
       "videos": [
         {
-          "id": "oBNhhzcaDKA",
-          "durationSeconds": 216,
-          "title": "Clã — Problema de Expressão",
-          "year": 1997,
-          "category": "musica",
-          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "kfGjElgd1_g",
-          "durationSeconds": 245,
-          "title": "Da Weasel — Dialectos de Ternura",
-          "year": 2004,
-          "category": "musica",
-          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "id": "8XMHHFmklks",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 01: Uma Queda Por Músicos",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         },
         {
-          "id": "d_uIe7S0T4k",
-          "durationSeconds": 223,
-          "title": "Ornatos Violeta — Ouvi Dizer",
-          "year": 1999,
-          "category": "musica",
-          "publisher": { "name": "OrnatosVioletaVEVO", "url": "https://www.youtube.com/@OrnatosVioletaVEVO" },
+          "id": "skMDjw_0s6M",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 02: A Escapada",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "sgnu9Ot4juE",
+          "durationSeconds": 1278,
+          "title": "As Espias — T1 Ep. 03: O Novo Jerry",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
         },
         {
-          "id": "GKl6hK2IzbY",
-          "durationSeconds": 284,
-          "title": "Toranja — Carta",
-          "year": 2003,
-          "category": "musica",
-          "publisher": { "name": "ToranjaVEVO", "url": "https://www.youtube.com/@ToranjaVEVO" },
-          "schedule": [{ "days": ["sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "lQZkO8CmIfI",
-          "durationSeconds": 247,
-          "title": "Rui Veloso — Não Há Estrelas no Céu",
-          "year": 1990,
-          "category": "musica",
-          "publisher": {"name": "Canal Memória Portugal", "url": "https://www.youtube.com/@canalmemoriaportugal"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "B9QKSRT2oGc",
-          "durationSeconds": 579,
-          "title": "Pedro Abrunhosa — Não Posso Mais / Tudo o Que Eu Te Dou",
-          "year": 1994,
-          "category": "musica",
-          "publisher": {"name": "Pedro Abrunhosa", "url": "https://www.youtube.com/@OficialPAbrunhosa"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
-        },
-        {
-          "id": "oDHMhMAeY5E",
-          "durationSeconds": 201,
-          "title": "Ala dos Namorados — Loucos de Lisboa",
-          "year": 1994,
-          "category": "musica",
-          "publisher": {"name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "zNhXbzLIzbk",
-          "durationSeconds": 341,
-          "title": "Santos & Pecadores — Fala-me de Amor (ao vivo no CCB)",
-          "year": 1999,
-          "category": "musica",
-          "publisher": {"name": "Iplay Portugal", "url": "https://www.youtube.com/@iplayportugal"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
-        },
-        {
-          "id": "yxLDzHGPxnc",
-          "durationSeconds": 198,
-          "title": "Da Weasel — Tás na Boa",
+          "id": "Eqsy8ItiBos",
+          "durationSeconds": 1278,
+          "title": "As Espias — T1 Ep. 04: Rainha Por Um Dia",
           "year": 2001,
-          "category": "musica",
-          "publisher": {"name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         },
         {
-          "id": "-nf5lfSqaWk",
-          "durationSeconds": 259,
-          "title": "D’ZRT — Para Mim Tanto Me Faz (ao vivo no Coliseu)",
-          "year": 2005,
-          "category": "musica",
-          "publisher": {"name": "D'ZRT Oficial", "url": "https://www.youtube.com/@dzrt"},
+          "id": "fgjsmg1qhVY",
+          "durationSeconds": 1280,
+          "title": "As Espias — T1 Ep. 05: Brincadeiras de Criança",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "sHQRWuyfCCY",
+          "durationSeconds": 1278,
+          "title": "As Espias — T1 Ep. 06: Sequestros",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "7oWSGTCcTL8",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 07: As Fugitivas",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "WjopmSd-Mp8",
+          "durationSeconds": 1283,
+          "title": "As Espias — T1 Ep. 08: Presas na Idade Média",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "UXs4m7dukWY",
+          "durationSeconds": 1281,
+          "title": "As Espias — T1 Ep. 09: O Apagador",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "lEr5Fb1H-7E",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 10: Espias Gladiadoras",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "WxtviLd7cf8",
+          "durationSeconds": 1270,
+          "title": "As Espias — T1 Ep. 11: Cidadãs Modelo",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "q1Aw6Ya6t5U",
+          "durationSeconds": 1280,
+          "title": "As Espias — T1 Ep. 12: As Garotas do Vale do Silício",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Z7BKEgzqutg",
+          "durationSeconds": 1282,
+          "title": "As Espias — T1 Ep. 13: Encolhe Encolhe",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "sBzIjJVtQyA",
+          "durationSeconds": 1282,
+          "title": "As Espias — T1 Ep. 15: Biscoitos da Paixão",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "E4WTMOh3RlQ",
+          "durationSeconds": 1282,
+          "title": "As Espias — T1 Ep. 16: As Viúvas Negras",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ECx_CdqZc2g",
+          "durationSeconds": 1277,
+          "title": "As Espias — T1 Ep. 17: Espias Contra Espias",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fwVPKKKmY-0",
+          "durationSeconds": 1282,
+          "title": "As Espias — T1 Ep. 18: O Namorado Diabólico",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "WCb6aTFsXx8",
+          "durationSeconds": 1281,
+          "title": "As Espias — T1 Ep. 19: Jogos Humanos",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "AT6iKB6Mxis",
+          "durationSeconds": 1278,
+          "title": "As Espias — T1 Ep. 20: A Última Captura",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "BqVmiKQo9eI",
+          "durationSeconds": 1282,
+          "title": "As Espias — T1 Ep. 21: Pasteis Paixão",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "wBGG2nsCc6g",
+          "durationSeconds": 1278,
+          "title": "As Espias — T1 Ep. 22: O Ladrão de Almas",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "WTBiMxG2A1c",
+          "durationSeconds": 1280,
+          "title": "As Espias — T1 Ep. 23: A Revolta Contra o Consumo",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fqXjpNopmWE",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 25: A Era Glaciar",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "IsGZKqYUg7M",
+          "durationSeconds": 1279,
+          "title": "As Espias — T1 Ep. 26: O Misterioso Doutor Heisen Stein",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fhiRKfUKxAo",
+          "durationSeconds": 1253,
+          "title": "As Espias — T2 Ep. 01: Nasceu uma Espia 2º Parte",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "EamKBl9pjXA",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 02: Os Escaravelhos de Ísis",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "DkK_8OvYh0s",
+          "durationSeconds": 1281,
+          "title": "As Espias — Acreditas na magia?",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "CxNs5DYJSyY",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 03: O Último Corte",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "9Cpqf18CCh4",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 04: Pequenos Grandes Sarilhos",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "R3guLqXYjo4",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 05: É Como Jogas o Jogo",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "yAdqOcFRSd0",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 06: Cuidado com o Sol",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "xgOgFXlqQI4",
+          "durationSeconds": 1220,
+          "title": "As Espias — T2 Ep. 07: Possessão",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "9kULGdUMsoQ",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 08: Bandas serão sempre Bandas",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "I5G5UzSq3ZA",
+          "durationSeconds": 1315,
+          "title": "As Espias — T2 Ep. 09: Eu o Dude",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "c-XKGOhi-5Q",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 10: Querida Mamã",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "tPrFraWB7KE",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 11: Mundo de Zooney",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "K9jj10eN2yk",
+          "durationSeconds": 1315,
+          "title": "As Espias — T2 Ep. 12: O Rapto Presidencial",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "wBUEMKBOvcU",
+          "durationSeconds": 1315,
+          "title": "As Espias — T2 Ep. 13: Uau",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "dmXyNrcf0Cs",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 14: A Loucura das Raves",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "bEZM0AHH_l4",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 15: Fascinada pelo Estrelato",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "yFBTcIU_AHQ",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 16: A S P I",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "vPWpNuPooYk",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 17: Mundo Animal",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "h3nZO28nDMM",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 18: Pesadelo da Natureza",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "nSYcvanpyJk",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 19: Alex Desiste",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "gSGMW2XA_rs",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 20: Completamente Trocados",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "NmbOYaQR4ZQ",
+          "durationSeconds": 1317,
+          "title": "As Espias — T2 Ep. 21: A Viagem de Ski",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "FLKYDYIDc2E",
+          "durationSeconds": 1315,
+          "title": "As Espias — T2 Ep. 22: O Elevador",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "oKz8EZMJNak",
+          "durationSeconds": 1312,
+          "title": "As Espias — T2 Ep. 23: A Casamenteira",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "F6uTKDESHRA",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 25: Desastre no Mundo da Moda",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "8h38i-tB26U",
+          "durationSeconds": 1315,
+          "title": "As Espias — T2 Ep. 26: Na Brincadeira",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "B6SFI7axl54",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 01: As Leis da Física",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "6G1JV38_Znc",
+          "durationSeconds": 1307,
+          "title": "As Espias — T3 Ep. 02: O Circo das Aberrações",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Dw8-JKXPErQ",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 03: O Cromo dos Computadores",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "WklBUDYg-M0",
+          "durationSeconds": 1306,
+          "title": "As Espias — T3 Ep. 04: Astrologia no Espaço",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "KOzC0g5HIxQ",
+          "durationSeconds": 1306,
+          "title": "As Espias — T3 Ep. 05: A Metamorfose Está Fora de Moda",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "lFvAkzECSNU",
+          "durationSeconds": 1307,
+          "title": "As Espias — T3 Ep. 06: Um Café Muito Maligno",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "qnUsjDz7gps",
+          "durationSeconds": 1299,
+          "title": "As Espias — T3 Ep. 07: Viagem ao Passado",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "y3qzGIWKdQ4",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 08: A Ilha dos Bonsões",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "pNLhLWoUpUM",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 09: Super Tótó",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "kthNq2YlzI4",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 10: Incrívelmente Musculados",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "2mnbRhWnsvw",
+          "durationSeconds": 1307,
+          "title": "As Espias — T3 Ep. 11: Dental ou Melhor Mental",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "30sHs_lhQK4",
+          "durationSeconds": 1305,
+          "title": "As Espias — T3 Ep. 12: Fuga da Ilha da Woohp",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "YH9lb5yMUb4",
+          "durationSeconds": 1306,
+          "title": "As Espias — T3 Ep. 13: Acampamento dos Talentos",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "gNIjf0e06BA",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 14: G.L.A.D.I.S é Malvada",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "tiwHW4DFmrk",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 15: Super Agente",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "JplP_ikTiyc",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 16: Linhas Aéreas Diabólicas",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "RCeaJZ8Gf0o",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 17: Vilão Rastejante",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "tV6M-Is0W-M",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 18: Verdade ou Consequência",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "9kfLZrkTV9w",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 19: O Feng Shui está Ultrapassado",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "JYRdUV2ND7w",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 20: Casamento Amaldiçoado",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "hxFZU-sJ4pw",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 21: O Dia das Bruxas",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "ivfeza8iZMY",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 22: Poder Yoga Q",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "j9RnDaWW6q0",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 23: Cérebro Niandratal",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "kq-XZXA399E",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 24: Promoção diabólica (parte 1)",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "ZXIVMmasGiY",
+          "durationSeconds": 1308,
+          "title": "As Espias — T3 Ep. 26: Promoção diabólica (parte 3)",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "N8MFNbmKy_0",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 01: Adolescência de Sonho",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Chgaju96Pk4",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 02: Choque do Futuro",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "TmIMt9bAWbs",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 03: Odeio os Anos 80",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Qa5B19bkYBg",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 04: A O.P.",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "jsT8RTvquMQ",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 05: Alex Aprende Uma Lição",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "XzMGPHE2nic",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 06: Não Metas o Mimo Onde Não É Chamado",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "U7qKTB3-ENU",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 07: O Ataque da Mandy Gigante",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "L5OcDWibsWY",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 08: Jerry, o Mau Feitor",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "eqBI1hWxqk8",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 09: 0067",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "DX0r_ao2gzc",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 10: Arnold, o Grande",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "gv_wcNcF3UE",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 11: Manicuromania",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "0SvsNsNFPX8",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 12: Cruzeiro Dèja Vu",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "xR-ijMVyHAQ",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 13: Bouquets Armadilhados Estão Fora de Moda",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "-E0NVLyugvg",
+          "durationSeconds": 1302,
+          "title": "As Espias — T4 Ep. 16: Vendedor de Gelado Malvado",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "KUv8F8pG3jY",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 17: A Beleza é Superficíal",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "vX-LZwmRXKc",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 18: Espias no Espaço",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "MWcM221-LJ8",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 19: Futebol de Espias",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "OP-t4iTa2sY",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 20: Exatamente o Oposto de Espias Parte 1",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "C-LinzOe4is",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 21: Exatamente o Oposto de Espias Parte 2",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Pp-blnE7qNc",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 22: As Espias na Quinta",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Vt4AssE0RTI",
+          "durationSeconds": 1303,
+          "title": "As Espias — T4 Ep. 23: A Espia mais Sufisticada",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "hUWV5WVh9Mo",
+          "durationSeconds": 1300,
+          "title": "As Espias — T4 Ep. 24: Totalmente Apanhadas 1º Parte",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "tITlFoDPGE4",
+          "durationSeconds": 1300,
+          "title": "As Espias — T4 Ep. 25: Totalmente Apanhadas 2º Parte",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "wfWQpQfNh7E",
+          "durationSeconds": 1300,
+          "title": "As Espias — T4 Ep. 26: Totalmente Apanhadas 3º Parte",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "oGLJNwxG_GQ",
+          "durationSeconds": 5025,
+          "title": "As Espias — O Filme",
+          "year": 2009,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "t7w6Hx56Djw",
+          "durationSeconds": 1316,
+          "title": "As Espias — T2 Ep. 24: Drenagem cerebral",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "n9hbh0Gnmv8",
+          "durationSeconds": 1307,
+          "title": "As Espias — T3 Ep. 25: Promoção diabólica (parte 2)",
+          "year": 2001,
+          "category": "desenhos",
+          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "51VA5bwfrmE",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 07: Dividir e Conquistar",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "U8efDL-jWlQ",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 08: A Emboscada",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "ifNaBkZUCQ4",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 09: O Regresso do Tracker",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "efG9p5nyNZk",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 12: A Princesa",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "3OjTsuPWwA4",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 17: O Livro dos Segredos",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "SMak6heRZgQ",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 18: Os Marchadores Hipnóticos",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "q5pHcKsAMhY",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 19: As Minas Subaquáticas",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "vFRx5eTju4g",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 20: O Amuleto de Phobos",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "5H7i0nmiXWo",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 21: A Prisão de Cavigor",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "FoZIbA0OUwg",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 22: O Desafio do Caleb",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "4wFVX9fKzJM",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 24: O Resgate",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "94QO6YH9hPo",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T1 Ep. 25: O Coração Roubado",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "YU8YiHeRdAM",
+          "durationSeconds": 1294,
+          "title": "W.I.T.C.H. — T1 Ep. 26: A Batalha Final",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "KHkXAvJO30I",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T2 Ep. 16: Protetoras",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "n81XK3HtH78",
+          "durationSeconds": 1300,
+          "title": "W.I.T.C.H. — T2 Ep. 17: Dois Corações",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "TqocPNuWIY8",
+          "durationSeconds": 1291,
+          "title": "W.I.T.C.H. — T2 Ep. 18: Resistência",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "QKu2_qlAAnY",
+          "durationSeconds": 1295,
+          "title": "W.I.T.C.H. — T2 Ep. 20: T de Trauma",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "yOJodEKu0v4",
+          "durationSeconds": 1292,
+          "title": "Dave, o Bárbaro — Episódio 01",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "4zpk0Q3kUTc",
+          "durationSeconds": 50,
+          "title": "A Princesa Sofia — Genérico de abertura",
+          "year": 2013,
+          "category": "desenhos",
+          "publisher": { "name": "Agenda Disney", "url": "https://www.youtube.com/@DisneyAMelhor" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "enxcst5C51Q",
+          "durationSeconds": 84,
+          "title": "A Casa do Mickey Mouse — Genérico de abertura",
+          "year": 2006,
+          "category": "desenhos",
+          "publisher": { "name": "CanalPandaNickDisney", "url": "https://www.youtube.com/@CanalPandaNickDisney" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "jhke8YB7Fk0",
+          "durationSeconds": 56,
+          "title": "Phineas e Ferb — Genérico de abertura",
+          "year": 2007,
+          "category": "desenhos",
+          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "AYlq23_RPqA",
+          "durationSeconds": 56,
+          "title": "Mickey e os Superpilotos — Genérico de abertura",
+          "year": 2017,
+          "category": "desenhos",
+          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "A8_KwpvJkD8",
+          "durationSeconds": 58,
+          "title": "Pepper Ann — Genérico de abertura",
+          "year": 1997,
+          "category": "desenhos",
+          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "0UYirlpfNrA",
+          "durationSeconds": 898,
+          "title": "Minnie Toons — Episódios 36 a 40",
+          "year": 2011,
+          "category": "desenhos",
+          "publisher": { "name": "Disney Junior PT", "url": "https://www.youtube.com/@DisneyJuniorPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "H0k_OosgNB8",
+          "title": "Miúda Atómica — Genérico de abertura",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": {"name": "GavinGuy200Hi", "url": "https://www.youtube.com/@gavinguy200hi"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
         }
       ]
     },
     {
+      "id": "panda-biggs",
+      "number": 8,
+      "name": "Panda Biggs",
+      "videos": [
+        {
+          "id": "Qlbz1UZphTw",
+          "durationSeconds": 61,
+          "title": "Pokémon — Genérico de abertura (André Maia)",
+          "year": 1999,
+          "category": "desenhos",
+          "publisher": {"name": "Nostalgia Tuga", "url": "https://www.youtube.com/@avatarozai"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha"}]
+        },
+        {
+          "id": "GygFNDzflVo",
+          "durationSeconds": 61,
+          "title": "Pokémon — Genérico de abertura (Henrique Feist)",
+          "year": 1999,
+          "category": "desenhos",
+          "publisher": {"name": "Nostalgia Tuga", "url": "https://www.youtube.com/@avatarozai"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha"}]
+        },
+        {
+          "id": "92J8ud7ZaYM",
+          "durationSeconds": 61,
+          "title": "Pokémon — Genérico da temporada 2",
+          "year": 1999,
+          "category": "desenhos",
+          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "itkhXgbLj38",
+          "durationSeconds": 62,
+          "title": "Pokémon — Genérico da temporada 3",
+          "year": 1999,
+          "category": "desenhos",
+          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "W1paTLXri60",
+          "durationSeconds": 46,
+          "title": "Pokémon: Campeões da Liga Johto — Genérico de abertura",
+          "year": 2000,
+          "category": "desenhos",
+          "publisher": {"name": "DesenhosAnimadosPT", "url": "https://www.youtube.com/@desenhosanimadospt-kx5bg"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "I-zRQRsZVbs",
+          "durationSeconds": 45,
+          "title": "Pokémon Advanced — Genérico de abertura",
+          "year": 2002,
+          "category": "desenhos",
+          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "m_PsfOVSG50",
+          "durationSeconds": 46,
+          "title": "Pokémon Advanced Challenge — Genérico de abertura",
+          "year": 2003,
+          "category": "desenhos",
+          "publisher": {"name": "otoas", "url": "https://www.youtube.com/@otoas"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "noeR8HlNVgI",
+          "durationSeconds": 60,
+          "title": "Pokémon Advanced Battle — Genérico de abertura",
+          "year": 2004,
+          "category": "desenhos",
+          "publisher": {"name": "otoas", "url": "https://www.youtube.com/@otoas"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "jYtLyw8Acns",
+          "durationSeconds": 1268,
+          "title": "Max Steel — Episódio 01",
+          "year": 2013,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "qJI-rt9MQPg",
+          "durationSeconds": 1325,
+          "title": "Drama Total: A Ilha dos Desafios — Episódio 01",
+          "year": 2007,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "odWt4hzQox8",
+          "durationSeconds": 1280,
+          "title": "Magi-Nation — Episódio 01",
+          "year": 2007,
+          "category": "desenhos",
+          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        }
+      ]
+    },
+    {
       "id": "desenhos-pt",
-      "number": 7,
+      "number": 9,
       "name": "Desenhos Animados",
       "marathons": [
         { "day": "dom", "startDate": "2026-11-29", "series": ["dartacao"] }
@@ -12724,7 +13979,7 @@
     },
     {
       "id": "series-juvenis",
-      "number": 8,
+      "number": 10,
       "name": "Séries Juvenis",
       "videos": [
         {
@@ -13265,1261 +14520,6 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        }
-      ]
-    },
-    {
-      "id": "disney-channel",
-      "number": 9,
-      "name": "Disney Channel",
-      "videos": [
-        {
-          "id": "8XMHHFmklks",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 01: Uma Queda Por Músicos",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "skMDjw_0s6M",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 02: A Escapada",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "sgnu9Ot4juE",
-          "durationSeconds": 1278,
-          "title": "As Espias — T1 Ep. 03: O Novo Jerry",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "Eqsy8ItiBos",
-          "durationSeconds": 1278,
-          "title": "As Espias — T1 Ep. 04: Rainha Por Um Dia",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "fgjsmg1qhVY",
-          "durationSeconds": 1280,
-          "title": "As Espias — T1 Ep. 05: Brincadeiras de Criança",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "sHQRWuyfCCY",
-          "durationSeconds": 1278,
-          "title": "As Espias — T1 Ep. 06: Sequestros",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "7oWSGTCcTL8",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 07: As Fugitivas",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "WjopmSd-Mp8",
-          "durationSeconds": 1283,
-          "title": "As Espias — T1 Ep. 08: Presas na Idade Média",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "UXs4m7dukWY",
-          "durationSeconds": 1281,
-          "title": "As Espias — T1 Ep. 09: O Apagador",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "lEr5Fb1H-7E",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 10: Espias Gladiadoras",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "WxtviLd7cf8",
-          "durationSeconds": 1270,
-          "title": "As Espias — T1 Ep. 11: Cidadãs Modelo",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "q1Aw6Ya6t5U",
-          "durationSeconds": 1280,
-          "title": "As Espias — T1 Ep. 12: As Garotas do Vale do Silício",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "Z7BKEgzqutg",
-          "durationSeconds": 1282,
-          "title": "As Espias — T1 Ep. 13: Encolhe Encolhe",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "sBzIjJVtQyA",
-          "durationSeconds": 1282,
-          "title": "As Espias — T1 Ep. 15: Biscoitos da Paixão",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Portugal ChannelAnimado", "url": "https://www.youtube.com/@portugalchannelanimado5327" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "E4WTMOh3RlQ",
-          "durationSeconds": 1282,
-          "title": "As Espias — T1 Ep. 16: As Viúvas Negras",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "ECx_CdqZc2g",
-          "durationSeconds": 1277,
-          "title": "As Espias — T1 Ep. 17: Espias Contra Espias",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "fwVPKKKmY-0",
-          "durationSeconds": 1282,
-          "title": "As Espias — T1 Ep. 18: O Namorado Diabólico",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "WCb6aTFsXx8",
-          "durationSeconds": 1281,
-          "title": "As Espias — T1 Ep. 19: Jogos Humanos",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "AT6iKB6Mxis",
-          "durationSeconds": 1278,
-          "title": "As Espias — T1 Ep. 20: A Última Captura",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "BqVmiKQo9eI",
-          "durationSeconds": 1282,
-          "title": "As Espias — T1 Ep. 21: Pasteis Paixão",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "wBGG2nsCc6g",
-          "durationSeconds": 1278,
-          "title": "As Espias — T1 Ep. 22: O Ladrão de Almas",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "WTBiMxG2A1c",
-          "durationSeconds": 1280,
-          "title": "As Espias — T1 Ep. 23: A Revolta Contra o Consumo",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "fqXjpNopmWE",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 25: A Era Glaciar",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "IsGZKqYUg7M",
-          "durationSeconds": 1279,
-          "title": "As Espias — T1 Ep. 26: O Misterioso Doutor Heisen Stein",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "fhiRKfUKxAo",
-          "durationSeconds": 1253,
-          "title": "As Espias — T2 Ep. 01: Nasceu uma Espia 2º Parte",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "EamKBl9pjXA",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 02: Os Escaravelhos de Ísis",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "DkK_8OvYh0s",
-          "durationSeconds": 1281,
-          "title": "As Espias — Acreditas na magia?",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "CxNs5DYJSyY",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 03: O Último Corte",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "9Cpqf18CCh4",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 04: Pequenos Grandes Sarilhos",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "R3guLqXYjo4",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 05: É Como Jogas o Jogo",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "yAdqOcFRSd0",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 06: Cuidado com o Sol",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "xgOgFXlqQI4",
-          "durationSeconds": 1220,
-          "title": "As Espias — T2 Ep. 07: Possessão",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "9kULGdUMsoQ",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 08: Bandas serão sempre Bandas",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "I5G5UzSq3ZA",
-          "durationSeconds": 1315,
-          "title": "As Espias — T2 Ep. 09: Eu o Dude",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "c-XKGOhi-5Q",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 10: Querida Mamã",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "tPrFraWB7KE",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 11: Mundo de Zooney",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "K9jj10eN2yk",
-          "durationSeconds": 1315,
-          "title": "As Espias — T2 Ep. 12: O Rapto Presidencial",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "wBUEMKBOvcU",
-          "durationSeconds": 1315,
-          "title": "As Espias — T2 Ep. 13: Uau",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "dmXyNrcf0Cs",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 14: A Loucura das Raves",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "bEZM0AHH_l4",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 15: Fascinada pelo Estrelato",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "yFBTcIU_AHQ",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 16: A S P I",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "vPWpNuPooYk",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 17: Mundo Animal",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "h3nZO28nDMM",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 18: Pesadelo da Natureza",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "nSYcvanpyJk",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 19: Alex Desiste",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "gSGMW2XA_rs",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 20: Completamente Trocados",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "NmbOYaQR4ZQ",
-          "durationSeconds": 1317,
-          "title": "As Espias — T2 Ep. 21: A Viagem de Ski",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "FLKYDYIDc2E",
-          "durationSeconds": 1315,
-          "title": "As Espias — T2 Ep. 22: O Elevador",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "oKz8EZMJNak",
-          "durationSeconds": 1312,
-          "title": "As Espias — T2 Ep. 23: A Casamenteira",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "F6uTKDESHRA",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 25: Desastre no Mundo da Moda",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "8h38i-tB26U",
-          "durationSeconds": 1315,
-          "title": "As Espias — T2 Ep. 26: Na Brincadeira",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "B6SFI7axl54",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 01: As Leis da Física",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "6G1JV38_Znc",
-          "durationSeconds": 1307,
-          "title": "As Espias — T3 Ep. 02: O Circo das Aberrações",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "Dw8-JKXPErQ",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 03: O Cromo dos Computadores",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "WklBUDYg-M0",
-          "durationSeconds": 1306,
-          "title": "As Espias — T3 Ep. 04: Astrologia no Espaço",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "KOzC0g5HIxQ",
-          "durationSeconds": 1306,
-          "title": "As Espias — T3 Ep. 05: A Metamorfose Está Fora de Moda",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "lFvAkzECSNU",
-          "durationSeconds": 1307,
-          "title": "As Espias — T3 Ep. 06: Um Café Muito Maligno",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "qnUsjDz7gps",
-          "durationSeconds": 1299,
-          "title": "As Espias — T3 Ep. 07: Viagem ao Passado",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "y3qzGIWKdQ4",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 08: A Ilha dos Bonsões",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "pNLhLWoUpUM",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 09: Super Tótó",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "kthNq2YlzI4",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 10: Incrívelmente Musculados",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "2mnbRhWnsvw",
-          "durationSeconds": 1307,
-          "title": "As Espias — T3 Ep. 11: Dental ou Melhor Mental",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "30sHs_lhQK4",
-          "durationSeconds": 1305,
-          "title": "As Espias — T3 Ep. 12: Fuga da Ilha da Woohp",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "YH9lb5yMUb4",
-          "durationSeconds": 1306,
-          "title": "As Espias — T3 Ep. 13: Acampamento dos Talentos",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "gNIjf0e06BA",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 14: G.L.A.D.I.S é Malvada",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "tiwHW4DFmrk",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 15: Super Agente",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "JplP_ikTiyc",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 16: Linhas Aéreas Diabólicas",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "RCeaJZ8Gf0o",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 17: Vilão Rastejante",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "tV6M-Is0W-M",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 18: Verdade ou Consequência",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "9kfLZrkTV9w",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 19: O Feng Shui está Ultrapassado",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "JYRdUV2ND7w",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 20: Casamento Amaldiçoado",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "hxFZU-sJ4pw",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 21: O Dia das Bruxas",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "ivfeza8iZMY",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 22: Poder Yoga Q",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "j9RnDaWW6q0",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 23: Cérebro Niandratal",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "kq-XZXA399E",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 24: Promoção diabólica (parte 1)",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "ZXIVMmasGiY",
-          "durationSeconds": 1308,
-          "title": "As Espias — T3 Ep. 26: Promoção diabólica (parte 3)",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "N8MFNbmKy_0",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 01: Adolescência de Sonho",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "Chgaju96Pk4",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 02: Choque do Futuro",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "TmIMt9bAWbs",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 03: Odeio os Anos 80",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "Qa5B19bkYBg",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 04: A O.P.",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "jsT8RTvquMQ",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 05: Alex Aprende Uma Lição",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "XzMGPHE2nic",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 06: Não Metas o Mimo Onde Não É Chamado",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "U7qKTB3-ENU",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 07: O Ataque da Mandy Gigante",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "L5OcDWibsWY",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 08: Jerry, o Mau Feitor",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "eqBI1hWxqk8",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 09: 0067",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "DX0r_ao2gzc",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 10: Arnold, o Grande",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "gv_wcNcF3UE",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 11: Manicuromania",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "0SvsNsNFPX8",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 12: Cruzeiro Dèja Vu",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "xR-ijMVyHAQ",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 13: Bouquets Armadilhados Estão Fora de Moda",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "-E0NVLyugvg",
-          "durationSeconds": 1302,
-          "title": "As Espias — T4 Ep. 16: Vendedor de Gelado Malvado",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "As Espias PT", "url": "https://www.youtube.com/@asespiaspt5217" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "KUv8F8pG3jY",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 17: A Beleza é Superficíal",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "vX-LZwmRXKc",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 18: Espias no Espaço",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "MWcM221-LJ8",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 19: Futebol de Espias",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "OP-t4iTa2sY",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 20: Exatamente o Oposto de Espias Parte 1",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "C-LinzOe4is",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 21: Exatamente o Oposto de Espias Parte 2",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "Pp-blnE7qNc",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 22: As Espias na Quinta",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "Vt4AssE0RTI",
-          "durationSeconds": 1303,
-          "title": "As Espias — T4 Ep. 23: A Espia mais Sufisticada",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "hUWV5WVh9Mo",
-          "durationSeconds": 1300,
-          "title": "As Espias — T4 Ep. 24: Totalmente Apanhadas 1º Parte",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "tITlFoDPGE4",
-          "durationSeconds": 1300,
-          "title": "As Espias — T4 Ep. 25: Totalmente Apanhadas 2º Parte",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "wfWQpQfNh7E",
-          "durationSeconds": 1300,
-          "title": "As Espias — T4 Ep. 26: Totalmente Apanhadas 3º Parte",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "oGLJNwxG_GQ",
-          "durationSeconds": 5025,
-          "title": "As Espias — O Filme",
-          "year": 2009,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "t7w6Hx56Djw",
-          "durationSeconds": 1316,
-          "title": "As Espias — T2 Ep. 24: Drenagem cerebral",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "n9hbh0Gnmv8",
-          "durationSeconds": 1307,
-          "title": "As Espias — T3 Ep. 25: Promoção diabólica (parte 2)",
-          "year": 2001,
-          "category": "desenhos",
-          "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "51VA5bwfrmE",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 07: Dividir e Conquistar",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "U8efDL-jWlQ",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 08: A Emboscada",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "ifNaBkZUCQ4",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 09: O Regresso do Tracker",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "efG9p5nyNZk",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 12: A Princesa",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "3OjTsuPWwA4",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 17: O Livro dos Segredos",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "SMak6heRZgQ",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 18: Os Marchadores Hipnóticos",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "q5pHcKsAMhY",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 19: As Minas Subaquáticas",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "vFRx5eTju4g",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 20: O Amuleto de Phobos",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "5H7i0nmiXWo",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 21: A Prisão de Cavigor",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "FoZIbA0OUwg",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 22: O Desafio do Caleb",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "4wFVX9fKzJM",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 24: O Resgate",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "94QO6YH9hPo",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T1 Ep. 25: O Coração Roubado",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "YU8YiHeRdAM",
-          "durationSeconds": 1294,
-          "title": "W.I.T.C.H. — T1 Ep. 26: A Batalha Final",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Jamie M.B.J", "url": "https://www.youtube.com/@Jamie_M.B.J" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "KHkXAvJO30I",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T2 Ep. 16: Protetoras",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "n81XK3HtH78",
-          "durationSeconds": 1300,
-          "title": "W.I.T.C.H. — T2 Ep. 17: Dois Corações",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "TqocPNuWIY8",
-          "durationSeconds": 1291,
-          "title": "W.I.T.C.H. — T2 Ep. 18: Resistência",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "QKu2_qlAAnY",
-          "durationSeconds": 1295,
-          "title": "W.I.T.C.H. — T2 Ep. 20: T de Trauma",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "WitchForumeiros", "url": "https://www.youtube.com/@WitchForumeiros" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "yOJodEKu0v4",
-          "durationSeconds": 1292,
-          "title": "Dave, o Bárbaro — Episódio 01",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "4zpk0Q3kUTc",
-          "durationSeconds": 50,
-          "title": "A Princesa Sofia — Genérico de abertura",
-          "year": 2013,
-          "category": "desenhos",
-          "publisher": { "name": "Agenda Disney", "url": "https://www.youtube.com/@DisneyAMelhor" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "enxcst5C51Q",
-          "durationSeconds": 84,
-          "title": "A Casa do Mickey Mouse — Genérico de abertura",
-          "year": 2006,
-          "category": "desenhos",
-          "publisher": { "name": "CanalPandaNickDisney", "url": "https://www.youtube.com/@CanalPandaNickDisney" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "jhke8YB7Fk0",
-          "durationSeconds": 56,
-          "title": "Phineas e Ferb — Genérico de abertura",
-          "year": 2007,
-          "category": "desenhos",
-          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "AYlq23_RPqA",
-          "durationSeconds": 56,
-          "title": "Mickey e os Superpilotos — Genérico de abertura",
-          "year": 2017,
-          "category": "desenhos",
-          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "A8_KwpvJkD8",
-          "durationSeconds": 58,
-          "title": "Pepper Ann — Genérico de abertura",
-          "year": 1997,
-          "category": "desenhos",
-          "publisher": { "name": "disneyportugal", "url": "https://www.youtube.com/@disneyportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "0UYirlpfNrA",
-          "durationSeconds": 898,
-          "title": "Minnie Toons — Episódios 36 a 40",
-          "year": 2011,
-          "category": "desenhos",
-          "publisher": { "name": "Disney Junior PT", "url": "https://www.youtube.com/@DisneyJuniorPT" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
-        },
-        {
-          "id": "H0k_OosgNB8",
-          "title": "Miúda Atómica — Genérico de abertura",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": {"name": "GavinGuy200Hi", "url": "https://www.youtube.com/@gavinguy200hi"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        }
-      ]
-    },
-    {
-      "id": "panda-biggs",
-      "number": 10,
-      "name": "Panda Biggs",
-      "videos": [
-        {
-          "id": "Qlbz1UZphTw",
-          "durationSeconds": 61,
-          "title": "Pokémon — Genérico de abertura (André Maia)",
-          "year": 1999,
-          "category": "desenhos",
-          "publisher": {"name": "Nostalgia Tuga", "url": "https://www.youtube.com/@avatarozai"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha"}]
-        },
-        {
-          "id": "GygFNDzflVo",
-          "durationSeconds": 61,
-          "title": "Pokémon — Genérico de abertura (Henrique Feist)",
-          "year": 1999,
-          "category": "desenhos",
-          "publisher": {"name": "Nostalgia Tuga", "url": "https://www.youtube.com/@avatarozai"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha"}]
-        },
-        {
-          "id": "92J8ud7ZaYM",
-          "durationSeconds": 61,
-          "title": "Pokémon — Genérico da temporada 2",
-          "year": 1999,
-          "category": "desenhos",
-          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "itkhXgbLj38",
-          "durationSeconds": 62,
-          "title": "Pokémon — Genérico da temporada 3",
-          "year": 1999,
-          "category": "desenhos",
-          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "W1paTLXri60",
-          "durationSeconds": 46,
-          "title": "Pokémon: Campeões da Liga Johto — Genérico de abertura",
-          "year": 2000,
-          "category": "desenhos",
-          "publisher": {"name": "DesenhosAnimadosPT", "url": "https://www.youtube.com/@desenhosanimadospt-kx5bg"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "I-zRQRsZVbs",
-          "durationSeconds": 45,
-          "title": "Pokémon Advanced — Genérico de abertura",
-          "year": 2002,
-          "category": "desenhos",
-          "publisher": {"name": "PokePortuga", "url": "https://www.youtube.com/@pokeportuga5227"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "m_PsfOVSG50",
-          "durationSeconds": 46,
-          "title": "Pokémon Advanced Challenge — Genérico de abertura",
-          "year": 2003,
-          "category": "desenhos",
-          "publisher": {"name": "otoas", "url": "https://www.youtube.com/@otoas"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "noeR8HlNVgI",
-          "durationSeconds": 60,
-          "title": "Pokémon Advanced Battle — Genérico de abertura",
-          "year": 2004,
-          "category": "desenhos",
-          "publisher": {"name": "otoas", "url": "https://www.youtube.com/@otoas"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
-        },
-        {
-          "id": "jYtLyw8Acns",
-          "durationSeconds": 1268,
-          "title": "Max Steel — Episódio 01",
-          "year": 2013,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
-        },
-        {
-          "id": "qJI-rt9MQPg",
-          "durationSeconds": 1325,
-          "title": "Drama Total: A Ilha dos Desafios — Episódio 01",
-          "year": 2007,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
-        },
-        {
-          "id": "odWt4hzQox8",
-          "durationSeconds": 1280,
-          "title": "Magi-Nation — Episódio 01",
-          "year": 2007,
-          "category": "desenhos",
-          "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
