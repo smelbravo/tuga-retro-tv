@@ -32,7 +32,7 @@ const state = {
   catalog: null, mode: null, channels: [], channel: null, power: false,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
-  sleepUntil: 0, generation: 0, video: null, player: null, timer: 0, lastSchedule: '',
+  sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
   menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
 };
 let powerTimer = 0;
@@ -312,13 +312,23 @@ function setPower(power) {
   }, 255);
 }
 
-function changeChannel(step) {
-  if (!state.channels.length) return;
-  const index = state.channels.indexOf(state.channel);
-  const channel = state.channels[(index + step + state.channels.length) % state.channels.length];
-  if (channel === state.channel) return;
-  state.channel = channel;
-  tune();
+function changeVideo(step) {
+  if (!state.power || !state.mode || powerTimer) return;
+  const time = lisbonTime();
+  const programmes = state.channels.flatMap((channel) =>
+    matchingVideos(channel, time).map((video) => ({ channel, video })),
+  );
+  const currentVideo = state.queuedVideo ?? state.video;
+  const index = programmes.findIndex(({ channel, video }) => channel === state.channel && video === currentVideo);
+  const start = index === -1 && step < 0 ? 0 : index;
+  for (let offset = 1; offset <= programmes.length; offset++) {
+    const position = (start + step * offset + programmes.length) % programmes.length;
+    const { channel, video } = programmes[position];
+    if (video.id === currentVideo?.id) continue;
+    state.channel = channel;
+    void tune(video);
+    return;
+  }
 }
 
 function tuneNextScheduledChannel() {
@@ -489,7 +499,7 @@ function clearPlayer() {
   slot.replaceChildren();
 }
 
-async function tune() {
+async function tune(preferredVideo = null) {
   showChannel();
   if (powerTimer) return;
   const generation = ++state.generation;
@@ -497,6 +507,7 @@ async function tune() {
   setMenu(false, false);
   clearPlayer();
   state.video = null;
+  state.queuedVideo = null;
   updateFeedbackLinks();
   if (!state.power) {
     showScreen('off', 'standby', '', 'standby', 'power');
@@ -512,15 +523,21 @@ async function tune() {
     showNoSignal(state.mode.schedule ? 'noSchedule' : 'noModeVideos', false);
     return;
   }
-  let queue = shuffled(candidates);
-  if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
+  const selected = candidates.includes(preferredVideo) ? preferredVideo : null;
+  const queue = shuffled(selected ? candidates.filter((video) => video !== selected) : candidates);
+  if (selected) queue.unshift(selected);
+  else if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
+  state.queuedVideo = queue[0];
   showScreen('tuning', 'tuning', '', 'tuning', '', true);
   playStatic();
   try {
     const [api] = await Promise.all([loadYouTube(), new Promise((resolve) => setTimeout(resolve, 350))]);
     if (generation === state.generation) playQueue(api, generation, queue);
   } catch {
-    if (generation === state.generation) showNoSignal('youtubeUnavailable');
+    if (generation === state.generation) {
+      state.queuedVideo = null;
+      showNoSignal('youtubeUnavailable');
+    }
   }
 }
 
@@ -528,6 +545,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
+  state.queuedVideo = null;
   updateFeedbackLinks();
   const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
     ? video.durationSeconds : null;
@@ -563,6 +581,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
       showNoSignal(hasFinished ? 'programmeEnded' : 'noChannelVideos');
       return;
     }
+    state.queuedVideo = upcoming[0];
     showScreen('tuning', 'tuning', '', 'nextVideo', '', true);
     state.timer = setTimeout(() => {
       if (generation === state.generation) playQueue(api, generation, upcoming, failure && offset, hasFinished);
@@ -751,8 +770,8 @@ async function toggleFullscreen() {
 
 const commands = {
   power: () => setPower(!state.power),
-  'channel-up': () => changeChannel(1),
-  'channel-down': () => changeChannel(-1),
+  'channel-up': () => changeVideo(1),
+  'channel-down': () => changeVideo(-1),
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
   menu: () => {
@@ -869,7 +888,7 @@ tv.addEventListener('pointerup', (event) => {
   swipe = null;
   if (Math.abs(x) >= 42 && Math.abs(x) >= Math.abs(y) * 1.25) {
     lastTap = null;
-    changeChannel(x < 0 ? 1 : -1);
+    changeVideo(x < 0 ? 1 : -1);
   } else if (Math.hypot(x, y) < 12) {
     const now = performance.now();
     if (lastTap && now - lastTap.time <= 330 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 32) {

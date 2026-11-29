@@ -15,7 +15,7 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - Four viewing modes. **Classic** shuffles the catalogue. **Live** follows a simulated weekly schedule in mainland Portugal time. **Kids** filters for cartoons and children's programmes. **Music** filters for music videos.
 - Tuning starts partway through a video. The TV skips failed embeds and tunes to the next channel with programming when the current channel’s queue ends.
 - European Portuguese and English interfaces. Choose a language on the home page or in **Menu → Picture and sound**. The video catalogue stays in Portuguese.
-- Responsive layout, keyboard shortcuts and swipe-to-zap on the screen, frame or status strip. Open **Menu → About → Watch on YouTube** to view the current video on YouTube.
+- **CH+**, **CH−**, the up and down arrow keys, and swiping on the screen, frame or status strip browse the active mode’s videos. Select a station under **Channels**. Open **Menu → About → Watch on YouTube** to view the current video on YouTube.
 - Video suggestions and fault reports open pre-filled drafts in GitHub Issues.
 
 ### Technology
@@ -98,7 +98,7 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 - Quatro modos de emissão. O **Clássico** baralha o catálogo. O modo **Em direto** segue uma grelha semanal simulada à hora de Portugal continental. O modo **Infantil** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - Ao sintonizar, a reprodução começa a meio de um vídeo. A televisão salta as incorporações que falham e sintoniza o canal seguinte com programação quando a fila do canal atual termina.
 - Interface em português de Portugal e inglês. Escolhe o idioma na página inicial ou em **Menu → Imagem e som**. O catálogo de vídeos fica em português.
-- Disposição responsiva, atalhos de teclado e gesto de zapping no ecrã, na moldura ou na faixa de estado. Abre **Menu → Informações → Ver no YouTube** para ver o vídeo atual no YouTube.
+- Usa **CH+**, **CH−**, as setas para cima e para baixo ou desliza no ecrã, na moldura ou na faixa de estado para percorrer os vídeos do modo ativo. Escolhe uma emissora em **Canais**. Abre **Menu → Informações → Ver no YouTube** para ver o vídeo atual no YouTube.
 - As sugestões de vídeos e os relatos de problemas abrem rascunhos pré-preenchidos no GitHub Issues.
 
 ### Tecnologias
