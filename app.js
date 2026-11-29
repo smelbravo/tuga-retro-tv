@@ -335,7 +335,7 @@ function tuneNextScheduledChannel() {
 function syncPlayerSound() {
   if (!state.playerReady) return;
   const { player, muted, volume } = state;
-  if (muted || volume === 0) {
+  if (screenText.type === 'loading' || muted || volume === 0) {
     player.mute();
     player.setVolume(0);
   } else {
@@ -542,8 +542,8 @@ function playQueue(api, generation, queue, offset = true, played = false) {
   embedUrl.search = new URLSearchParams({
     enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
     autoplay: Number(autoplay), controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
+    mute: 1,
   });
-  if (state.muted || state.volume === 0) embedUrl.searchParams.set('mute', 1);
   if (offset && duration > 4) embedUrl.searchParams.set('start', randomPosition(duration));
   iframe.title = `${video.title} — YouTube`;
   iframe.tabIndex = -1;
@@ -588,6 +588,12 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     captionsConfigured = true;
     target.setOption('captions', 'track', {});
   };
+  const revealVideo = () => {
+    screenText.video = video;
+    setScreenType('player');
+    syncPlayerSound();
+    renderScreenText();
+  };
   const onPlaying = (target) => {
     if (state.menuOpen) {
       state.resumeAfterMenu = true;
@@ -597,7 +603,6 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     state.playing = true;
     state.needsPlayback = false;
     setCaptionsDefault(target);
-    syncPlayerSound();
     stopWaiting();
     // Only videos without a catalogue duration need to seek after playback starts.
     if (seekPending) {
@@ -607,9 +612,25 @@ function playQueue(api, generation, queue, offset = true, played = false) {
         if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
       }
     }
-    screenText.video = video;
-    setScreenType('player');
-    renderScreenText();
+    if (screenText.type !== 'loading') {
+      revealVideo();
+      return;
+    }
+    syncScreen();
+    // PLAYING can arrive before the picture is ready. Wait for the playback clock to advance.
+    const startTime = target.getCurrentTime();
+    const deadline = performance.now() + 8_000;
+    const waitForPlayback = () => {
+      if (!current() || state.menuOpen || state.needsPlayback) return;
+      if (target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
+        revealVideo();
+      } else if (performance.now() >= deadline) {
+        next(true);
+      } else {
+        state.timer = setTimeout(waitForPlayback, 100);
+      }
+    };
+    state.timer = setTimeout(waitForPlayback, 100);
   };
   player = new api.Player(iframe, {
     events: {
