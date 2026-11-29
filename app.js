@@ -2,6 +2,7 @@
 
 const $ = (selector) => document.querySelector(selector);
 const { t } = window.retroLocale;
+const room = $('.room');
 const tv = $('#tv');
 const slot = $('#player-slot');
 const screenAction = $('#screen-action');
@@ -168,7 +169,7 @@ const menuTitles = {
 
 function setView(withRemote, updateAddress = false) {
   const focusInRemote = remotePanel.contains(document.activeElement);
-  $('.room').classList.toggle('with-remote', withRemote);
+  room.classList.toggle('with-remote', withRemote);
   remotePanel.hidden = !withRemote;
   $('#view-switch').setAttribute('aria-pressed', withRemote);
   if (!withRemote && focusInRemote) menuButton.focus({ preventScroll: true });
@@ -177,6 +178,17 @@ function setView(withRemote, updateAddress = false) {
   if (withRemote) nextUrl.searchParams.set('vista', 'comando');
   else nextUrl.searchParams.delete('vista');
   history.replaceState(history.state, '', nextUrl);
+}
+
+function alignRoomBackdrop() {
+  if (tv.classList.contains('is-expanded')) return;
+  const { width, height, top } = room.getBoundingClientRect();
+  const cabinetBase = tv.getBoundingClientRect().bottom - top + 7;
+  // The contact point is at y=830 in the 1536 × 1024 room photograph.
+  const tabletop = 830 / 1024;
+  const photoHeight = Math.max(width * 1024 / 1536, cabinetBase / tabletop, (height - cabinetBase) / (1 - tabletop));
+  room.style.setProperty('--room-photo-size', `auto ${photoHeight}px`);
+  room.style.setProperty('--room-photo-top', `${cabinetBase - photoHeight * tabletop}px`);
 }
 
 function showMenuPage(page) {
@@ -949,6 +961,8 @@ function refreshLanguage() {
 }
 
 setView(new URLSearchParams(location.search).get('vista') === 'comando');
+const roomObserver = new ResizeObserver(alignRoomBackdrop);
+for (const element of [room, $('.viewing-layout'), tv]) roomObserver.observe(element);
 updateOptions();
 refreshLanguage();
 window.retroLocale.subscribe(refreshLanguage);

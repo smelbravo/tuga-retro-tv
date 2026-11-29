@@ -64,7 +64,7 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png README.md .nojekyll
+   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -76,6 +76,8 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 ### Credits
 
 Tuga Retro TV draws inspiration from MyRetroTVs and TV90. Thanks to the artists, archives and YouTube channels that make the featured material available. The site lists uploaders from the catalogue in its **Créditos** section. [MyRetroTVs](https://www.myretrotvs.com/) · [TV90](https://tv90.com.br/)
+
+VT323 and Barlow Condensed are served with the site under the SIL Open Font License. [VT323 licence](fonts/vt323-OFL.txt) · [Barlow Condensed licence](fonts/barlow-condensed-OFL.txt)
 
 ### Legal notice
 
@@ -147,7 +149,7 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo E
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png README.md .nojekyll
+   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png fonts/ README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -159,6 +161,8 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo E
 ### Créditos
 
 A Tuga Retro TV inspira-se no MyRetroTVs e no TV90. Obrigado aos artistas, arquivos e canais do YouTube que disponibilizam estes conteúdos. A secção **Créditos** do site lista os canais identificados no catálogo. [MyRetroTVs](https://www.myretrotvs.com/) · [TV90](https://tv90.com.br/)
+
+As fontes VT323 e Barlow Condensed são servidas com o site ao abrigo da SIL Open Font License. [Licença da VT323](fonts/vt323-OFL.txt) · [Licença da Barlow Condensed](fonts/barlow-condensed-OFL.txt)
 
 ### Aviso legal
 

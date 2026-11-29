@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'VT323';
+  src: url('./fonts/vt323.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./fonts/barlow-condensed-700.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('./fonts/barlow-condensed-800.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --text: #ede9d8;
@@ -35,7 +59,8 @@ a { color: inherit; }
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: clamp(68px, 9vh, 104px) 24px clamp(36px, 9vh, 94px);
-  background: linear-gradient(180deg, #110f0c35, #17130c09 75%, #110e0c81), #211910 url('./sala-retro.webp') center 66% / cover no-repeat;
+  background: linear-gradient(180deg, #110f0c35, #17130c09 75%, #110e0c81),
+    #211910 url('./sala-retro.webp') var(--room-photo-x, 50%) var(--room-photo-top, 66%) / var(--room-photo-size, cover) no-repeat;
 }
 
 .viewing-layout { width: min(100%, 754px); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
@@ -574,7 +599,7 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
 }
 
 @media (max-width: 640px) {
-  .room { padding: clamp(64px, 19vh, 148px) 14px clamp(18px, 3vh, 28px); background-position: 39% center; }
+  .room { --room-photo-x: 39%; padding: clamp(64px, 19vh, 148px) 14px clamp(18px, 3vh, 28px); }
   .tv { padding: 13px 13px 0; border-radius: 17px 17px 13px 13px; }
   .tv-inset { grid-template-columns: minmax(0, 1fr) clamp(30px, 9%, 54px); gap: 7px; }
   .glass { --tube-inset: 7px; --volume-height: 29px; border-radius: 21px / 18px; }
