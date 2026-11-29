@@ -416,7 +416,7 @@ a { color: inherit; }
 }
 .tuning-status { min-width: 0; min-height: 30px; display: flex; align-items: center; justify-content: center; gap: 7px; position: relative; }
 #screen-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
-#autoplay-retry {
+.tuning-status button {
   min-height: 28px;
   padding: 1px 5px;
   border: 1px solid #99ad83;
@@ -425,6 +425,7 @@ a { color: inherit; }
   color: #dbf6bd;
   font: inherit;
 }
+.tuning-status button:hover { background: #46583a; }
 .tv-time { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
 .tv-time time { color: #def8bf; }
 .tv-time output { color: var(--amber); }

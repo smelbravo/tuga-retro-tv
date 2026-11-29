@@ -31,6 +31,7 @@
     remoteUnsupported: ['Este navegador não suporta a ligação ao comando.', 'This browser does not support connecting a remote.'],
     remoteMissing: ['Para usar o comando, abre «Ver na TV» no ecrã onde queres ver a emissão e lê o código QR com este telemóvel.', 'To use the remote, open “Watch on TV” on the screen you want to watch and scan its QR code with this phone.'],
     remoteStartOnTV: ['Carrega em «Iniciar emissão» no ecrã da TV.', 'Select “Start broadcast” on the TV screen.'],
+    reloadPicture: ['Recarregar imagem', 'Reload picture'],
     homeTitle: ['Tuga Retro TV · A televisão portuguesa dos anos 90 e 2000', 'Tuga Retro TV · Portuguese television from the 1990s and 2000s'],
     homeDescription: ['Faz zapping pela televisão portuguesa dos anos 90 e 2000 na Tuga Retro TV. Escolhe entre Só TV ou Com comando.', 'Channel-surf through Portuguese television from the 1990s and 2000s. Choose TV only or With remote.'],
     tvTitle: ['Televisão · Tuga Retro TV', 'Television · Tuga Retro TV'],

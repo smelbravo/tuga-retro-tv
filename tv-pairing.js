@@ -148,7 +148,6 @@
   function open() {
     if (!active) {
       active = true;
-      television.enterViewingMode();
       const trigger = document.querySelector('[data-watch-tv-label]');
       trigger.dataset.i18n = 'phoneRemote';
       trigger.textContent = t('phoneRemote');

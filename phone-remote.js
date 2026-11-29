@@ -54,11 +54,15 @@
   }
 
   function render() {
-    const { power, muted, volume, channel, mode, programme, status, needsPlayback, channels, modes } = snapshot;
+    const { power, muted, volume, channel, mode, programme, status, needsPlayback, canReloadPicture, fullscreen, channels, modes } = snapshot;
     $('#phone-channel').textContent = channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
     $('#phone-programme').textContent = programme || t(status);
     $('#phone-volume').textContent = muted ? t('muted') : t('volumeMeter', { level: String(volume).padStart(2, '0') });
     $('#phone-playback-help').hidden = !needsPlayback;
+    $('[data-phone-action="reload-picture"]').disabled = !canReloadPicture;
+    const fullscreenButton = $('[data-phone-action="fullscreen"]');
+    fullscreenButton.disabled = typeof fullscreen !== 'boolean';
+    fullscreenButton.setAttribute('aria-pressed', fullscreen === true);
     $('#phone-power').textContent = t(power ? 'powerOffShort' : 'powerOnShort');
     $('[data-phone-action="power"]').setAttribute('aria-pressed', power);
     const mute = $('[data-phone-action="mute"]');

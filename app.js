@@ -39,6 +39,7 @@ let powerTimer = 0;
 let volumeTimer = 0;
 let noiseTimer = 0;
 let menuPage = 'home';
+let reloadPicture;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 const remoteListeners = new Set();
 let remoteUpdatePending = false;
@@ -48,6 +49,8 @@ function readRemoteState() {
     power: state.power, muted: state.muted, volume: state.volume,
     channel: state.channel?.id, mode: state.mode?.id,
     programme: screenText.video?.title, status: screenText.status, needsPlayback: state.needsPlayback,
+    canReloadPicture: screenText.type === 'player' && !state.menuOpen && !state.needsPlayback,
+    fullscreen: tv.classList.contains('is-expanded'),
     channels: state.channels.map(({ id, number, name }) => ({ id, number, name })),
     modes: (state.catalog?.modes ?? []).map(({ id, label, labelEn }) => ({ id, label, labelEn })),
   };
@@ -239,6 +242,8 @@ function syncScreen() {
   slot.hidden = !showPlayer;
   $('#screen-art').hidden = state.menuOpen || type === 'player';
   autoplayRetry.hidden = !showPlayer || !state.needsPlayback;
+  $('#reload-picture').hidden = !showPlayer || type !== 'player' || state.needsPlayback;
+  publishRemoteState();
 }
 
 function setMenu(open, resume = true) {
@@ -541,6 +546,7 @@ function loadYouTube() {
 
 function clearPlayer() {
   clearTimeout(state.timer);
+  reloadPicture = undefined;
   const player = state.player;
   state.player = null;
   state.playerReady = false;
@@ -629,6 +635,12 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
 
   let player;
   const current = () => generation === state.generation && state.player === player;
+  reloadPicture = () => {
+    if (!current() || state.menuOpen || screenText.type !== 'player') return;
+    const position = player.getCurrentTime();
+    clearPlayer();
+    playQueue(api, generation, queue, Number.isFinite(position) ? Math.floor(position) : start, played);
+  };
   const next = (failure = false) => {
     if (!current()) return;
     const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
@@ -815,15 +827,10 @@ function syncFullscreen() {
   $('#fullscreen-label').textContent = t(active ? 'exitFullscreen' : 'fullscreen');
   document.body.classList.toggle('expanded', active);
   if (active !== wasActive) (active ? exitButton : $('#expand-button')).focus({ preventScroll: true });
+  publishRemoteState();
 }
 
-function enterTVMode() {
-  setMenu(false);
-  if (document.fullscreenElement !== tv) tv.classList.add('is-fullscreen');
-  syncFullscreen();
-}
-
-async function toggleFullscreen() {
+async function toggleFullscreen({ native = true } = {}) {
   setMenu(false);
   if (document.fullscreenElement === tv) {
     await document.exitFullscreen();
@@ -831,7 +838,7 @@ async function toggleFullscreen() {
   } else if (tv.classList.contains('is-fullscreen')) {
     tv.classList.remove('is-fullscreen');
     syncFullscreen();
-  } else {
+  } else if (native && tv.requestFullscreen) {
     try {
       await tv.requestFullscreen();
       syncFullscreen();
@@ -839,6 +846,9 @@ async function toggleFullscreen() {
       tv.classList.add('is-fullscreen');
       syncFullscreen();
     }
+  } else {
+    tv.classList.add('is-fullscreen');
+    syncFullscreen();
   }
 }
 
@@ -848,6 +858,7 @@ const commands = {
   'channel-down': () => changeChannel(-1),
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
+  'reload-picture': () => reloadPicture?.(),
   menu: () => {
     setMenu(!state.menuOpen);
     if (state.menuOpen) menu.scrollIntoView({ block: 'nearest' });
@@ -869,16 +880,16 @@ const commands = {
   },
 };
 
-const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute']);
+const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute', 'reload-picture']);
 window.retroTV = {
-  enterViewingMode: enterTVMode,
   readState: readRemoteState,
   subscribe(listener) {
     remoteListeners.add(listener);
     return () => remoteListeners.delete(listener);
   },
   command(action, value) {
-    if (remoteCommands.has(action)) commands[action]();
+    if (action === 'fullscreen') void toggleFullscreen({ native: false });
+    else if (remoteCommands.has(action)) commands[action]();
     else if (action === 'channel' && typeof value === 'string') {
       const channel = state.channels.find(({ id }) => id === value);
       if (channel) selectChannel(channel);

@@ -70,6 +70,8 @@
 .phone-remote-panel .remote-key-group button { font-size: 1.55rem; }
 .phone-remote-panel .remote-key-group { margin-bottom: 0; }
 .phone-remote-panel .remote-key-group span { font-size: 1.15rem; }
+.phone-view-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.phone-view-actions button[aria-pressed='true'] { border-color: #9fca77; color: #c9ff9c; }
 .phone-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .phone-choices button { justify-content: flex-start; min-width: 0; min-height: 42px; padding: 6px 8px; text-align: left; }
 .phone-choices button[aria-pressed='true'] { border-color: #b4e58f; background: #415c39; color: #eaffd6; }
