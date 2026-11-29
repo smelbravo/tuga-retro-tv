@@ -4,7 +4,15 @@
 }
 .home-shell { width: min(1020px, calc(100% - 56px)); margin-inline: auto; }
 .home-header { border-bottom: 1px solid #7d896766; background: #101610; }
-.home-nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-nav {
+  min-height: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-block: 8px 11px;
+}
 .home-brand {
   display: inline-flex;
   align-items: center;
@@ -16,7 +24,16 @@
   white-space: nowrap;
 }
 .home-brand b { color: var(--green); font-weight: inherit; }
-.home-nav nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 30px); }
+.home-nav nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+  gap: 8px clamp(12px, 3vw, 30px);
+}
 .guide-link, .schedule-link { color: #d7d9c0; font: 1.12rem var(--crt); text-decoration: none; white-space: nowrap; }
 .schedule-link { color: #b8ef8c; }
 .guide-link:hover, .schedule-link:hover, .home-footer a:hover { color: var(--green); }
@@ -34,7 +51,6 @@
   color: #2c2114;
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   font: 1.17rem/1 var(--crt);
 }
 .support-button:hover { background: #ffe2aa; }
@@ -312,11 +328,11 @@
 }
 @media (max-width: 560px) {
   .guide-link { display: none; }
-  .home-nav { min-height: 59px; padding-block: 8px 11px; gap: 8px; flex-wrap: wrap; }
-  .home-nav nav { gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+  .home-nav { min-height: 59px; gap: 8px; }
+  .home-nav nav { gap: 6px; }
   .home-nav .language-select { min-height: 38px; }
   .home-brand { gap: 4px; font-size: 1.08rem; }
-  .support-button { gap: 4px; padding-inline: 6px; font-size: 1.01rem; white-space: normal; }
+  .support-button { gap: 4px; padding-inline: 6px; font-size: 1.01rem; }
   .support-button > :last-child { display: none; }
   .schedule-link { padding: 8px 3px; }
   .schedule-days { gap: 3px; }
