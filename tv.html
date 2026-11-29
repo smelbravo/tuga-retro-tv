@@ -10,8 +10,8 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preload" href="./fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=6">
-  <script src="./i18n.js?v=5" defer></script>
-  <script src="./app.js?v=8" defer></script>
+  <script src="./i18n.js?v=6" defer></script>
+  <script src="./app.js?v=9" defer></script>
 </head>
 <body>
   <main class="room">
@@ -115,14 +115,14 @@
           </div></div>
           <button class="menu-button" id="menu-button" type="button" aria-controls="tv-menu" aria-expanded="false" data-i18n="menu">Menu</button>
           <div class="control-pair"><span aria-hidden="true" data-i18n="channelMark">CANAL</span><div>
-            <button type="button" data-command="channel-down" aria-label="Vídeo anterior" data-i18n-label="previousVideo">−</button>
-            <button type="button" data-command="channel-up" aria-label="Vídeo seguinte" data-i18n-label="nextVideo">+</button>
+            <button type="button" data-command="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">−</button>
+            <button type="button" data-command="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">+</button>
           </div></div>
           <button class="expand-button" id="expand-button" type="button" aria-label="Ecrã inteiro" data-i18n-label="fullscreen" title="Ecrã inteiro" data-i18n-title="fullscreen">⛶</button>
         </div>
-        <div class="cinema-channels" aria-label="Percorrer vídeos" data-i18n-label="videoNavigation">
-          <button type="button" data-command="channel-down" aria-label="Vídeo anterior" data-i18n-label="previousVideo">CH −</button>
-          <button type="button" data-command="channel-up" aria-label="Vídeo seguinte" data-i18n-label="nextVideo">CH +</button>
+        <div class="cinema-channels" aria-label="Mudar de canal" data-i18n-label="channelNavigation">
+          <button type="button" data-command="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">CH −</button>
+          <button type="button" data-command="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">CH +</button>
         </div>
       </div>
       <aside class="remote-panel" id="remote-panel" aria-labelledby="remote-heading" hidden>
@@ -139,10 +139,10 @@
             <button type="button" id="remote-mute" data-command="mute" aria-pressed="false" data-i18n="mute">Silenciar</button>
           </div>
           <div class="remote-keys">
-            <div class="remote-key-group" aria-label="Percorrer vídeos" data-i18n-label="videoNavigation">
+            <div class="remote-key-group" aria-label="Mudar de canal" data-i18n-label="channelNavigation">
               <span aria-hidden="true" data-i18n="channelMark">CANAL</span>
-              <button type="button" data-command="channel-up" aria-label="Vídeo seguinte" data-i18n-label="nextVideo">+</button>
-              <button type="button" data-command="channel-down" aria-label="Vídeo anterior" data-i18n-label="previousVideo">−</button>
+              <button type="button" data-command="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">+</button>
+              <button type="button" data-command="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">−</button>
             </div>
             <div class="remote-key-group" aria-label="Volume" data-i18n-label="volume">
               <span aria-hidden="true">VOL</span>
@@ -170,11 +170,11 @@
 
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-head"><h2 id="help-title" data-i18n="help">Como funciona</h2><form method="dialog"><button type="submit" aria-label="Fechar" data-i18n-label="close">×</button></form></div>
-    <p data-i18n="helpControls">Usa CH+ e CH− para percorrer os vídeos do modo ativo. Para sintonizar uma emissora, escolhe-a em Menu → Canais ou no comando lateral.</p>
-    <p data-i18n="helpGestures">Faz duplo clique ou dá dois toques no ecrã para entrar em ecrã inteiro. Também podes carregar em ⛶. Desliza no ecrã, na moldura ou na faixa de estado para mudar de vídeo.</p>
+    <p data-i18n="helpControls">Usa CH+ e CH− para mudar de canal. Se só houver um canal disponível no modo ativo, os botões mudam de vídeo. Também podes escolher uma emissora em Menu → Canais ou no comando lateral.</p>
+    <p data-i18n="helpGestures">Faz duplo clique ou dá dois toques no ecrã para entrar em ecrã inteiro. Também podes carregar em ⛶. Desliza no ecrã, na moldura ou na faixa de estado para mudar de canal.</p>
     <p data-i18n="helpView">Podes alternar entre Só TV e Com comando no Menu, em Imagem e som.</p>
     <dl class="shortcut-list">
-      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="shortcutVideo">Mudar de vídeo</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="shortcutChannel">Mudar de canal</dd></div>
       <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd data-i18n="shortcutVolume">Ajustar o volume</dd></div>
       <div><dt><kbd data-i18n="space">Espaço</kbd></dt><dd data-i18n="shortcutPower">Ligar ou desligar</dd></div>
       <div><dt><kbd>M</kbd></dt><dd data-i18n="shortcutMute">Silenciar ou repor o som</dd></div>

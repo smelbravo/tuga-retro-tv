@@ -15,9 +15,11 @@ const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
 const weekdays = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
 const lisbon = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: 'Europe/Lisbon', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
 });
 const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const secondsPerDay = 86_400;
 const preferenceKey = 'tuga-retro-tv';
 
 function readPreferences() {
@@ -34,6 +36,7 @@ const state = {
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
+  scheduleMinute: '',
   menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
 };
 let powerTimer = 0;
@@ -55,7 +58,9 @@ function lisbonTime(date = new Date()) {
   const parts = Object.fromEntries(lisbon.formatToParts(date).map(({ type, value }) => [type, value]));
   return {
     display: `${parts.hour}:${parts.minute}`,
+    date: `${parts.year}-${parts.month}-${parts.day}`,
     minutes: Number(parts.hour) * 60 + Number(parts.minute),
+    seconds: Number(parts.second),
     day: weekdays[dayNames.indexOf(parts.weekday)],
   };
 }
@@ -64,21 +69,52 @@ function withinPeriod(minutes, [start, end]) {
   return start < end ? minutes >= start && minutes < end : minutes >= start || minutes < end;
 }
 
-function matchingVideos(channel, time = null) {
+function activeMarathon(channel, time) {
+  if (!state.mode.schedule) return null;
+  return channel?.marathons?.find(({ day, startDate }) => day === time.day && time.date >= startDate) ?? null;
+}
+
+function matchingVideos(channel, time, marathon = activeMarathon(channel, time)) {
   if (!channel) return [];
-  return channel.videos.filter((video) => {
+  const videos = marathon
+    ? marathon.series.flatMap((series) => channel.videos.filter((video) =>
+      video.series === series && Number.isInteger(video.durationSeconds) && video.durationSeconds > 0,
+    ))
+    : channel.videos;
+  return videos.filter((video) => {
     if (state.mode.categories?.length && !state.mode.categories.includes(video.category)) return false;
-    if (!state.mode.schedule) return true;
+    if (!state.mode.schedule || marathon) return true;
     return video.schedule?.some(({ days, period }) => {
       const hours = state.catalog.periods[period];
       if (!hours) return false;
-      if (!time) return days.length > 0;
       // Um período que atravessa a meia-noite pertence ao dia em que começa.
       const afterMidnight = hours[0] > hours[1] && time.minutes < hours[1];
       const day = afterMidnight ? weekdays[(weekdays.indexOf(time.day) + 6) % 7] : time.day;
       return days.includes(day) && withinPeriod(time.minutes, hours);
     });
   });
+}
+
+function scheduleSignature(videos, marathon, time) {
+  return marathon ? `marathon:${time.date}` : videos.map(({ id }) => id).join(',');
+}
+
+function marathonLineup(videos, marathon, time, selected) {
+  if (selected) {
+    const index = videos.indexOf(selected);
+    return { queue: [...videos.slice(index), ...videos.slice(0, index)], offset: 0 };
+  }
+  const total = videos.reduce((seconds, video) => seconds + video.durationSeconds, 0);
+  // Keep long series moving across Saturdays. Shorter marathons start again each week.
+  const weeks = (Date.parse(time.date) - Date.parse(marathon.startDate)) / (7 * secondsPerDay * 1000);
+  const elapsed = (total > secondsPerDay ? weeks * secondsPerDay : 0) + time.minutes * 60 + time.seconds;
+  let offset = elapsed % total;
+  const index = videos.findIndex(({ durationSeconds }) => {
+    if (offset < durationSeconds) return true;
+    offset -= durationSeconds;
+    return false;
+  });
+  return { queue: [...videos.slice(index), ...videos.slice(0, index)], offset };
 }
 
 function shuffled(items) {
@@ -121,8 +157,10 @@ function modeLabel(mode) {
   return (window.retroLocale.language === 'en' && mode.labelEn) || mode.label;
 }
 
-function renderChannels() {
-  state.channels = state.catalog.channels.filter((channel) => matchingVideos(channel).length);
+function renderChannels(time = lisbonTime()) {
+  const channels = state.catalog.channels.filter((channel) => matchingVideos(channel, time).length);
+  if (channels.length === state.channels.length && channels.every((channel, index) => channel === state.channels[index])) return;
+  state.channels = channels;
   if (!state.channels.includes(state.channel)) state.channel = state.channels[0] ?? null;
   $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
   for (const list of [$('#channels'), $('#remote-channels')]) {
@@ -324,31 +362,33 @@ function setPower(power) {
   }, 255);
 }
 
-function changeVideo(step) {
+function stepThrough(items, current, step) {
+  const index = items.indexOf(current);
+  if (index === -1) return items[step > 0 ? 0 : items.length - 1];
+  return items[(index + step + items.length) % items.length];
+}
+
+function changeChannel(step) {
   if (!state.power || !state.mode || powerTimer) return;
   const time = lisbonTime();
-  const programmes = state.channels.flatMap((channel) =>
-    matchingVideos(channel, time).map((video) => ({ channel, video })),
-  );
-  const currentVideo = state.queuedVideo ?? state.video;
-  const index = programmes.findIndex(({ channel, video }) => channel === state.channel && video === currentVideo);
-  const start = index === -1 && step < 0 ? 0 : index;
-  for (let offset = 1; offset <= programmes.length; offset++) {
-    const position = (start + step * offset + programmes.length) % programmes.length;
-    const { channel, video } = programmes[position];
-    if (video.id === currentVideo?.id) continue;
+  const previousChannel = state.channel;
+  renderChannels(time);
+  const channel = stepThrough(state.channels, previousChannel, step) ?? null;
+  if (channel !== previousChannel) {
     state.channel = channel;
-    void tune(video);
-    return;
+    void tune();
+  } else if (channel) {
+    const current = state.queuedVideo ?? state.video;
+    const video = stepThrough(matchingVideos(channel, time), current, step);
+    if (video && video !== current) void tune(video);
   }
 }
 
-function tuneNextScheduledChannel() {
-  const index = state.channels.indexOf(state.channel);
-  const time = lisbonTime();
-  const otherChannels = [...state.channels.slice(index + 1), ...state.channels.slice(0, index)];
-  const channel = otherChannels.find((candidate) => matchingVideos(candidate, time).length);
-  if (!channel) return false;
+function tuneNextChannel(time) {
+  const previousChannel = state.channel;
+  renderChannels(time);
+  const channel = stepThrough(state.channels, previousChannel, 1);
+  if (!channel || channel === previousChannel) return false;
   state.channel = channel;
   void tune();
   return true;
@@ -424,9 +464,14 @@ function tick() {
     }
     countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
-  if (state.power && state.mode?.schedule) {
-    const signature = matchingVideos(state.channel, time).map(({ id }) => id).join(',');
-    if (signature !== state.lastSchedule) tune();
+  const minute = `${time.date}T${time.display}`;
+  if (state.mode?.schedule && minute !== state.scheduleMinute) {
+    state.scheduleMinute = minute;
+    const previousChannel = state.channel;
+    renderChannels(time);
+    const marathon = activeMarathon(state.channel, time);
+    const signature = scheduleSignature(matchingVideos(state.channel, time, marathon), marathon, time);
+    if (state.power && (state.channel !== previousChannel || signature !== state.lastSchedule)) void tune();
   }
 }
 
@@ -529,22 +574,28 @@ async function tune(preferredVideo = null) {
     showNoSignal('noProgramme');
     return;
   }
-  const candidates = matchingVideos(state.channel, lisbonTime());
-  state.lastSchedule = candidates.map(({ id }) => id).join(',');
+  const time = lisbonTime();
+  const marathon = activeMarathon(state.channel, time);
+  const candidates = matchingVideos(state.channel, time, marathon);
+  state.lastSchedule = scheduleSignature(candidates, marathon, time);
   if (!candidates.length) {
     showNoSignal(state.mode.schedule ? 'noSchedule' : 'noModeVideos', false);
     return;
   }
   const selected = candidates.includes(preferredVideo) ? preferredVideo : null;
-  const queue = shuffled(selected ? candidates.filter((video) => video !== selected) : candidates);
-  if (selected) queue.unshift(selected);
-  else if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
+  const { queue, offset } = marathon
+    ? marathonLineup(candidates, marathon, time, selected)
+    : { queue: shuffled(selected ? candidates.filter((video) => video !== selected) : candidates), offset: selected ? 0 : null };
+  if (!marathon) {
+    if (selected) queue.unshift(selected);
+    else if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
+  }
   state.queuedVideo = queue[0];
   showScreen('tuning', 'tuning', '', 'tuning', '', true);
   playStatic();
   try {
     const [api] = await Promise.all([loadYouTube(), new Promise((resolve) => setTimeout(resolve, 350))]);
-    if (generation === state.generation) playQueue(api, generation, queue);
+    if (generation === state.generation) playQueue(api, generation, queue, offset);
   } catch {
     if (generation === state.generation) {
       state.queuedVideo = null;
@@ -553,7 +604,7 @@ async function tune(preferredVideo = null) {
   }
 }
 
-function playQueue(api, generation, queue, offset = true, played = false) {
+function playQueue(api, generation, queue, startAt = null, played = false) {
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
@@ -574,7 +625,8 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     autoplay: Number(autoplay), controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
     mute: 1,
   });
-  if (offset && duration > 4) embedUrl.searchParams.set('start', randomPosition(duration));
+  const start = startAt ?? (duration > 4 ? randomPosition(duration) : 0);
+  if (start > 0) embedUrl.searchParams.set('start', start);
   iframe.title = `${video.title} — YouTube`;
   iframe.tabIndex = -1;
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
@@ -587,7 +639,14 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     if (!current()) return;
     const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
     const hasFinished = played || !failure;
-    if (!upcoming.length && hasFinished && tuneNextScheduledChannel()) return;
+    if (!upcoming.length && hasFinished) {
+      const time = lisbonTime();
+      if (activeMarathon(state.channel, time)) {
+        void tune();
+        return;
+      }
+      if (tuneNextChannel(time)) return;
+    }
     clearPlayer();
     if (!upcoming.length) {
       showNoSignal(hasFinished ? 'programmeEnded' : 'noChannelVideos');
@@ -596,7 +655,10 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     state.queuedVideo = upcoming[0];
     showScreen('tuning', 'tuning', '', 'nextVideo', '', true);
     state.timer = setTimeout(() => {
-      if (generation === state.generation) playQueue(api, generation, upcoming, failure && offset, hasFinished);
+      if (generation === state.generation) {
+        const nextStart = failure && startAt === null ? null : 0;
+        playQueue(api, generation, upcoming, nextStart, hasFinished);
+      }
     }, 350);
   };
   const stopWaiting = () => clearTimeout(state.timer);
@@ -611,7 +673,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     }
     syncScreen();
   };
-  let seekPending = offset && duration === null;
+  let seekPending = startAt === null && duration === null;
   let captionsConfigured = false;
   const setCaptionsDefault = (target) => {
     // The player can select a track from the viewer's preferences after it becomes ready.
@@ -782,8 +844,8 @@ async function toggleFullscreen() {
 
 const commands = {
   power: () => setPower(!state.power),
-  'channel-up': () => changeVideo(1),
-  'channel-down': () => changeVideo(-1),
+  'channel-up': () => changeChannel(1),
+  'channel-down': () => changeChannel(-1),
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
   menu: () => {
@@ -900,7 +962,7 @@ tv.addEventListener('pointerup', (event) => {
   swipe = null;
   if (Math.abs(x) >= 42 && Math.abs(x) >= Math.abs(y) * 1.25) {
     lastTap = null;
-    changeVideo(x < 0 ? 1 : -1);
+    changeChannel(x < 0 ? 1 : -1);
   } else if (Math.hypot(x, y) < 12) {
     const now = performance.now();
     if (lastTap && now - lastTap.time <= 330 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 32) {
@@ -918,7 +980,7 @@ function loadCatalog() {
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
     try {
-      const response = await fetch('./videos.json', { cache: 'no-cache' });
+      const response = await fetch('./videos.json?v=3', { cache: 'no-cache' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const catalog = await response.json();
       if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
