@@ -28,7 +28,7 @@ HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame 
 
 ### Online demo
 
-[Open Tuga Retro TV on GitHub Pages](https://smelbravo.github.io/tuga-retro-tv/)
+[Open Tuga Retro TV on GitHub Pages](https://tugaretrotv.github.io/)
 
 ### Run locally
 
@@ -111,7 +111,7 @@ HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame 
 
 ### Demo online
 
-[Abrir a Tuga Retro TV no GitHub Pages](https://smelbravo.github.io/tuga-retro-tv/)
+[Abrir a Tuga Retro TV no GitHub Pages](https://tugaretrotv.github.io/)
 
 ### Correr localmente
 
