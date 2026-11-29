@@ -257,10 +257,17 @@ a { color: inherit; }
 .screen-button:hover { background: #3f5b35; }
 
 .static-noise { display: none; position: absolute; width: 100%; height: 100%; inset: 0; image-rendering: pixelated; }
+.glass:is([data-state='tuning'], [data-state='loading'], [data-state='no-signal']) { overflow: hidden; }
+.glass:is([data-state='tuning'], [data-state='loading'], [data-state='no-signal']) .screen-art {
+  position: absolute;
+  inset: 0;
+  grid-area: auto;
+  border-radius: 0;
+}
 .glass:is([data-state='tuning'], [data-state='loading'], [data-state='no-signal']) .test-pattern { display: none; }
 .glass:is([data-state='tuning'], [data-state='loading'], [data-state='no-signal']) .static-noise { display: block; }
 .glass:is([data-state='tuning'], [data-state='loading']) .screen-message { visibility: hidden; }
-.glass[data-state='loading'] .screen-art { z-index: 1; border-radius: 0; background: #000; }
+.glass[data-state='loading'] .screen-art { z-index: 1; background: #000; }
 .glass[data-state='no-signal'] .screen-message { padding: 12px; background: #162018ed; box-shadow: 0 2px 15px #080c07b8; }
 .retro-off .static-noise { visibility: hidden; }
 .power-flash { display: none; }
