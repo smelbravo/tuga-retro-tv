@@ -192,10 +192,11 @@ function showMenuPage(page) {
 }
 
 function syncScreen() {
-  const showPlayer = $('#glass').dataset.state === 'player' && !state.menuOpen;
+  const { type } = screenText;
+  const showPlayer = (type === 'player' || type === 'loading') && !state.menuOpen;
   menu.hidden = !state.menuOpen;
   slot.hidden = !showPlayer;
-  $('#screen-art').hidden = state.menuOpen || showPlayer;
+  $('#screen-art').hidden = state.menuOpen || type === 'player';
   autoplayRetry.hidden = !showPlayer || !state.needsPlayback;
 }
 
@@ -222,7 +223,7 @@ function setMenu(open, resume = true) {
 
 function renderNoise(type) {
   clearInterval(noiseTimer);
-  if (!state.retro || (type !== 'tuning' && type !== 'no-signal')) return;
+  if (!state.retro || !['tuning', 'loading', 'no-signal'].includes(type)) return;
   const canvas = $('#static-noise');
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -238,16 +239,22 @@ function renderNoise(type) {
     context.putImageData(frame, 0, 0);
   };
   paint();
-  if (type === 'tuning' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const animate = type === 'tuning' || (type === 'loading' && !state.needsPlayback);
+  if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     noiseTimer = setInterval(paint, 105);
   }
 }
 
-function showScreen(type, title, copy, status, action = '', withChannel = false) {
-  screenText = { type, title, copy, status, action, withChannel };
+function setScreenType(type) {
+  screenText.type = type;
   $('#glass').dataset.state = type;
   syncScreen();
   renderNoise(type);
+}
+
+function showScreen(type, title, copy, status, action = '', withChannel = false) {
+  screenText = { title, copy, status, action, withChannel };
+  setScreenType(type);
   renderScreenText();
 }
 
@@ -525,7 +532,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
   const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
     ? video.durationSeconds : null;
   const randomPosition = (seconds) => Math.floor(seconds * (.12 + Math.random() * .66));
-  showScreen('player', '', '', 'loading', '', true);
+  showScreen('loading', '', '', 'loading', '', true);
   const bounds = slot.getBoundingClientRect();
   const visibleWidth = Math.max(0, Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0));
   const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
@@ -562,6 +569,17 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     }, 350);
   };
   const stopWaiting = () => clearTimeout(state.timer);
+  const showPlaybackButton = () => {
+    stopWaiting();
+    state.playing = false;
+    state.needsPlayback = true;
+    if (screenText.type === 'loading') {
+      screenText.status = '';
+      renderNoise('loading');
+      renderScreenText();
+    }
+    syncScreen();
+  };
   let seekPending = offset && duration === null;
   let captionsConfigured = false;
   const setCaptionsDefault = (target) => {
@@ -580,7 +598,6 @@ function playQueue(api, generation, queue, offset = true, played = false) {
     state.needsPlayback = false;
     setCaptionsDefault(target);
     syncPlayerSound();
-    syncScreen();
     stopWaiting();
     // Only videos without a catalogue duration need to seek after playback starts.
     if (seekPending) {
@@ -591,6 +608,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
       }
     }
     screenText.video = video;
+    setScreenType('player');
     renderScreenText();
   };
   player = new api.Player(iframe, {
@@ -603,10 +621,7 @@ function playQueue(api, generation, queue, offset = true, played = false) {
         setCaptionsDefault(target);
         if (target.getPlayerState() === api.PlayerState.PLAYING) onPlaying(target);
         else if (state.menuOpen) state.resumeAfterMenu = true;
-        else if (!autoplay) {
-          state.needsPlayback = true;
-          syncScreen();
-        }
+        else if (!autoplay) showPlaybackButton();
       },
       onApiChange: ({ target }) => {
         if (current()) setCaptionsDefault(target);
@@ -620,19 +635,12 @@ function playQueue(api, generation, queue, offset = true, played = false) {
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
           if (data === api.PlayerState.PAUSED && !state.menuOpen) {
-            state.needsPlayback = true;
-            syncScreen();
+            showPlaybackButton();
           }
         }
       },
       onAutoplayBlocked: () => {
-        if (!current()) return;
-        stopWaiting();
-        state.playing = false;
-        state.needsPlayback = true;
-        syncScreen();
-        screenText.status = '';
-        renderScreenText();
+        if (current()) showPlaybackButton();
       },
       onError: ({ data }) => {
         if (!current()) return;
@@ -776,7 +784,14 @@ for (const button of menu.querySelectorAll('[data-menu-target]')) {
   button.addEventListener('click', () => showMenuPage(button.dataset.menuTarget));
 }
 autoplayRetry.addEventListener('click', () => {
-  if (state.playerReady && state.needsPlayback) state.player.playVideo();
+  if (!state.playerReady || !state.needsPlayback) return;
+  if (screenText.type === 'loading') {
+    state.needsPlayback = false;
+    screenText.status = 'loading';
+    setScreenType('loading');
+    renderScreenText();
+  }
+  state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
   trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog).showModal());
