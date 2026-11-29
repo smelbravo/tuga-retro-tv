@@ -1,6 +1,7 @@
 'use strict';
 
 const $ = (selector) => document.querySelector(selector);
+const { t } = window.retroLocale;
 const tv = $('#tv');
 const slot = $('#player-slot');
 const screenAction = $('#screen-action');
@@ -37,6 +38,8 @@ const state = {
 let powerTimer = 0;
 let volumeTimer = 0;
 let noiseTimer = 0;
+let menuPage = 'home';
+let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 
 function rememberPreferences() {
   const { volume, muted, retro, clock } = state;
@@ -101,22 +104,26 @@ function renderModes() {
         for (const input of document.querySelectorAll('[data-modes] input')) {
           input.checked = input.value === mode.id;
         }
-        $('#cinema-mode').textContent = mode.label;
+        $('#cinema-mode').textContent = modeLabel(mode);
         renderChannels();
         tune();
       });
       const text = document.createElement('span');
-      text.textContent = mode.label;
+      text.textContent = modeLabel(mode);
       label.append(radio, text);
       return label;
     }));
   }
 }
 
+function modeLabel(mode) {
+  return (window.retroLocale.language === 'en' && mode.labelEn) || mode.label;
+}
+
 function renderChannels() {
   state.channels = state.catalog.channels.filter((channel) => matchingVideos(channel).length);
   if (!state.channels.includes(state.channel)) state.channel = state.channels[0] ?? null;
-  $('#channel-count').textContent = `${number(state.channels.length)} disponíveis`;
+  $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
   for (const list of [$('#channels'), $('#remote-channels')]) {
     list.replaceChildren(...state.channels.map(makeChannelButton));
   }
@@ -156,8 +163,7 @@ function showChannel() {
 }
 
 const menuTitles = {
-  home: 'Menu', channels: 'Canais', modes: 'Modos de emissão',
-  settings: 'Imagem e som', about: 'Informações',
+  home: 'menu', channels: 'channels', modes: 'modes', settings: 'settings', about: 'about',
 };
 
 function setView(withRemote, updateAddress = false) {
@@ -174,7 +180,8 @@ function setView(withRemote, updateAddress = false) {
 }
 
 function showMenuPage(page) {
-  $('#menu-title').textContent = menuTitles[page];
+  menuPage = page;
+  $('#menu-title').textContent = t(menuTitles[page]);
   for (const panel of menu.querySelectorAll('[data-menu-page]')) {
     panel.hidden = panel.dataset.menuPage !== page;
   }
@@ -236,25 +243,40 @@ function renderNoise(type) {
   }
 }
 
-function showScreen(type, title, copy, status, action = '') {
+function showScreen(type, title, copy, status, action = '', withChannel = false) {
+  screenText = { type, title, copy, status, action, withChannel };
   $('#glass').dataset.state = type;
   syncScreen();
   renderNoise(type);
-  $('#screen-kicker').textContent = type === 'off' ? 'PORTUGAL · ANOS 90 E 2000' : (state.channel?.name ?? 'TUGA RETRO TV');
-  $('#screen-title').textContent = title;
-  $('#screen-copy').textContent = copy;
+  renderScreenText();
+}
+
+function renderScreenText() {
+  const { type, title, copy, status, action, withChannel, video } = screenText;
+  $('#screen-kicker').textContent = type === 'off' ? t('tvEra') : (state.channel?.name ?? 'TUGA RETRO TV');
+  $('#screen-title').textContent = t(title);
+  $('#screen-copy').textContent = t(copy);
   screenAction.hidden = !action;
   if (action) {
-    screenAction.textContent = action === 'power' ? '⏻ Ligar televisão' : 'Tentar novamente';
-    screenAction.setAttribute('aria-label', action === 'power' ? 'Ligar televisão' : 'Tentar novamente');
+    const label = t(action === 'power' ? 'powerOn' : 'retry');
+    screenAction.textContent = action === 'power' ? `⏻ ${label}` : label;
+    screenAction.setAttribute('aria-label', label);
     screenAction.dataset.action = action;
   }
-  $('#screen-status').textContent = status;
+  const statusText = video ? `${video.title} (${video.year})` : t(status);
+  $('#screen-status').textContent = [withChannel && state.channel?.name, statusText].filter(Boolean).join(' · ');
 }
 
 function showNoSignal(copy, retry = true) {
-  const channel = state.channel?.name;
-  showScreen('no-signal', 'Sem sinal', copy, channel ? `${channel} · Sem sinal` : 'Sem sinal', retry ? 'retry' : '');
+  showScreen('no-signal', 'noSignal', copy, 'noSignal', retry ? 'retry' : '', true);
+}
+
+function renderPowerControls() {
+  for (const button of document.querySelectorAll('[data-command="power"]')) {
+    button.setAttribute('aria-pressed', state.power);
+    button.setAttribute('aria-label', t(state.power ? 'powerOff' : 'powerOn'));
+  }
+  $('.remote-power [data-power-label]').textContent = t(state.power ? 'powerOffShort' : 'powerOnShort');
 }
 
 function setPower(power) {
@@ -264,11 +286,7 @@ function setPower(power) {
   clearPlayer();
   state.power = power;
   tv.classList.toggle('is-on', power);
-  for (const button of document.querySelectorAll('[data-command="power"]')) {
-    button.setAttribute('aria-pressed', power);
-    button.setAttribute('aria-label', power ? 'Desligar televisão' : 'Ligar televisão');
-  }
-  $('.remote-power [data-power-label]').textContent = power ? 'Desligar' : 'Ligar';
+  renderPowerControls();
   if (power) prepareStaticSound();
   else {
     stopStaticSound();
@@ -279,7 +297,7 @@ function setPower(power) {
     tune();
     return;
   }
-  showScreen(power ? 'power-on' : 'power-off', '', '', power ? 'A ligar' : 'A desligar');
+  showScreen(power ? 'power-on' : 'power-off', '', '', power ? 'switchingOn' : 'switchingOff');
   powerTimer = setTimeout(() => {
     powerTimer = 0;
     tune();
@@ -310,19 +328,23 @@ function syncPlayerSound() {
 
 function updateSound(showVolume = false) {
   syncPlayerSound();
-  const volume = state.muted ? 0 : state.volume;
-  if (!volume) stopStaticSound();
-  for (const button of document.querySelectorAll('[data-command="mute"]')) {
-    button.setAttribute('aria-pressed', state.muted);
-    button.textContent = state.muted ? 'Repor som' : 'Silenciar';
-  }
-  $('#remote-volume').textContent = state.muted ? 'SEM SOM' : `VOL ${number(volume)}`;
+  if (state.muted || !state.volume) stopStaticSound();
+  renderSoundControls();
   if (!showVolume) return;
-  $('#volume-osd-label').textContent = state.muted ? 'SEM SOM' : `VOLUME ${number(volume)}`;
-  volumeDisplay.style.setProperty('--volume', `${volume}%`);
   volumeDisplay.hidden = false;
   clearTimeout(volumeTimer);
   volumeTimer = setTimeout(() => { volumeDisplay.hidden = true; }, 1450);
+}
+
+function renderSoundControls() {
+  const volume = state.muted ? 0 : state.volume;
+  for (const button of document.querySelectorAll('[data-command="mute"]')) {
+    button.setAttribute('aria-pressed', state.muted);
+    button.textContent = t(state.muted ? 'unmute' : 'mute');
+  }
+  $('#remote-volume').textContent = state.muted ? t('muted') : `VOL ${number(volume)}`;
+  $('#volume-osd-label').textContent = state.muted ? t('muted') : t('volumeMeter', { level: number(volume) });
+  volumeDisplay.style.setProperty('--volume', `${volume}%`);
 }
 
 function changeVolume(step) {
@@ -359,7 +381,7 @@ function tick() {
       else setSleep(0);
       return;
     }
-    countdown.textContent = `Sono ${number(Math.floor(seconds / 60))}:${number(seconds % 60)}`;
+    countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
   if (state.power && state.mode?.schedule) {
     const signature = matchingVideos(state.channel, time).map(({ id }) => id).join(',');
@@ -458,28 +480,28 @@ async function tune() {
   state.video = null;
   updateFeedbackLinks();
   if (!state.power) {
-    showScreen('off', 'Em espera', '', 'Em espera', 'power');
+    showScreen('off', 'standby', '', 'standby', 'power');
     return;
   }
   if (!state.mode) {
-    showNoSignal('Não foi possível carregar a programação.');
+    showNoSignal('noProgramme');
     return;
   }
   const candidates = matchingVideos(state.channel, lisbonTime());
   state.lastSchedule = candidates.map(({ id }) => id).join(',');
   if (!candidates.length) {
-    showNoSignal(state.mode.schedule ? 'Sem programação a esta hora.' : 'Este modo não tem vídeos disponíveis.', false);
+    showNoSignal(state.mode.schedule ? 'noSchedule' : 'noModeVideos', false);
     return;
   }
   let queue = shuffled(candidates);
   if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
-  showScreen('tuning', 'A sintonizar…', state.channel.name, `${state.channel.name} · A sintonizar`);
+  showScreen('tuning', 'tuning', '', 'tuning', '', true);
   playStatic();
   try {
     const [api] = await Promise.all([loadYouTube(), new Promise((resolve) => setTimeout(resolve, 350))]);
     if (generation === state.generation) playQueue(api, generation, queue);
   } catch {
-    if (generation === state.generation) showNoSignal('Não foi possível ligar ao leitor do YouTube.');
+    if (generation === state.generation) showNoSignal('youtubeUnavailable');
   }
 }
 
@@ -502,7 +524,7 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.src = embedUrl.href;
   slot.append(iframe);
-  showScreen('player', '', '', `${state.channel.name} · A carregar`);
+  showScreen('player', '', '', 'loading', '', true);
 
   let player;
   const current = () => generation === state.generation && state.player === player;
@@ -513,11 +535,11 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
     const following = queue.slice(index + 1).findIndex((item) => !failed.has(item.id));
     const firstAvailable = queue.findIndex((item) => !failed.has(item.id));
     if (firstAvailable === -1) {
-      showNoSignal('Os vídeos deste canal estão indisponíveis. Experimenta outro canal.');
+      showNoSignal('noChannelVideos');
       return;
     }
     const nextIndex = following === -1 ? firstAvailable : index + 1 + following;
-    showScreen('tuning', 'A sintonizar…', state.channel.name, `${state.channel.name} · Vídeo seguinte`);
+    showScreen('tuning', 'tuning', '', 'nextVideo', '', true);
     state.timer = setTimeout(() => {
       if (generation === state.generation) playQueue(api, generation, queue, nextIndex, failed, failure && offset);
     }, 350);
@@ -557,7 +579,8 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
               if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
             }
           }
-          $('#screen-status').textContent = `${state.channel.name} · ${video.title} (${video.year})`;
+          screenText.video = video;
+          renderScreenText();
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
         }
@@ -568,13 +591,14 @@ function playQueue(api, generation, queue, index = 0, failed = new Set(), offset
         state.playing = false;
         state.autoplayBlocked = true;
         syncScreen();
-        $('#screen-status').textContent = state.channel.name;
+        screenText.status = '';
+        renderScreenText();
       },
       onError: ({ data }) => {
         if (!current()) return;
         if (data === 153) {
           clearPlayer();
-          showNoSignal('O YouTube não reconheceu este site. Abre-o através de um servidor HTTP.');
+          showNoSignal('youtubeReferrer');
           return;
         }
         next(true);
@@ -589,10 +613,12 @@ function updateFeedbackLinks() {
   const repository = state.catalog?.repository;
   if (!repository) return;
   const video = state.video;
-  const details = video ? `Vídeo: ${video.title}\nLigação: https://www.youtube.com/watch?v=${video.id}\nCanal: ${state.channel.name}\n` : 'Ligação do vídeo: \nCanal: \n';
+  const details = video ? t('reportDetails', {
+    title: video.title, url: `https://www.youtube.com/watch?v=${video.id}`, channel: state.channel.name,
+  }) : t('reportEmpty');
   for (const [id, title, body] of [
-    ['suggest', 'Sugestão de vídeo', 'Ligação do YouTube: \nEmissora e ano (se souberes): \n'],
-    ['report', video ? `Problema com ${video.title}` : 'Problema com um vídeo', `${details}\nO que aconteceu? \n`],
+    ['suggest', t('suggestTitle'), t('suggestBody')],
+    ['report', video ? t('reportTitle', { title: video.title }) : t('reportGeneric'), `${details}\n${t('reportQuestion')}`],
   ]) {
     const fields = new URLSearchParams({ title, body });
     $(`#${id}`).href = `${repository}/issues/new?${fields}`;
@@ -624,7 +650,7 @@ function syncFullscreen() {
   const active = document.fullscreenElement === tv || tv.classList.contains('is-fullscreen');
   const wasActive = tv.classList.contains('is-expanded');
   tv.classList.toggle('is-expanded', active);
-  $('#fullscreen-label').textContent = active ? 'Sair do ecrã inteiro' : 'Ecrã inteiro';
+  $('#fullscreen-label').textContent = t(active ? 'exitFullscreen' : 'fullscreen');
   document.body.classList.toggle('expanded', active);
   if (active !== wasActive) (active ? exitButton : $('#expand-button')).focus({ preventScroll: true });
 }
@@ -785,7 +811,7 @@ function loadCatalog() {
       if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
       state.catalog = catalog;
       state.mode = catalog.modes[0];
-      $('#cinema-mode').textContent = state.mode.label;
+      $('#cinema-mode').textContent = modeLabel(state.mode);
       renderModes();
       renderChannels();
       renderCredits();
@@ -795,9 +821,9 @@ function loadCatalog() {
     } catch {
       state.catalog = null;
       state.mode = null;
-      $('#catalog-error').textContent = 'Não foi possível carregar o catálogo. Abre o site através de um servidor HTTP.';
+      $('#catalog-error').textContent = t('catalogError');
       $('#catalog-error').hidden = false;
-      if (state.power) showNoSignal('Não foi possível carregar o catálogo de canais.');
+      if (state.power) showNoSignal('noCatalog');
     } finally {
       catalogRequest = null;
     }
@@ -805,9 +831,25 @@ function loadCatalog() {
   return catalogRequest;
 }
 
+function refreshLanguage() {
+  $('#menu-title').textContent = t(menuTitles[menuPage]);
+  $('#fullscreen-label').textContent = t(tv.classList.contains('is-expanded') ? 'exitFullscreen' : 'fullscreen');
+  $('#catalog-error').textContent = t('catalogError');
+  renderScreenText();
+  renderPowerControls();
+  renderSoundControls();
+  if (state.catalog) {
+    $('#cinema-mode').textContent = modeLabel(state.mode);
+    renderModes();
+    $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
+  }
+  updateFeedbackLinks();
+  tick();
+}
+
 setView(new URLSearchParams(location.search).get('vista') === 'comando');
 updateOptions();
-updateSound();
-tick();
+refreshLanguage();
+window.retroLocale.subscribe(refreshLanguage);
 setInterval(tick, 1_000);
 void loadCatalog();

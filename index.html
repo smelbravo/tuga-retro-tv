@@ -3,24 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Faz zapping pela televisão portuguesa dos anos 90 e 2000 na Tuga Retro TV. Escolhe entre Só TV ou Com comando.">
+  <meta name="description" data-i18n-content="homeDescription" content="Faz zapping pela televisão portuguesa dos anos 90 e 2000 na Tuga Retro TV. Escolhe entre Só TV ou Com comando.">
   <meta name="theme-color" content="#14140f">
-  <title>Tuga Retro TV · A televisão portuguesa dos anos 90 e 2000</title>
+  <title data-i18n="homeTitle">Tuga Retro TV · A televisão portuguesa dos anos 90 e 2000</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./home.css">
+  <script src="./i18n.js" defer></script>
 </head>
 <body class="home">
   <header class="home-header">
     <div class="home-shell home-nav">
-      <a class="home-brand" href="./" aria-label="Tuga Retro TV, início">
+      <a class="home-brand" href="./" aria-label="Tuga Retro TV, início" data-i18n-label="brandHome">
         <span class="brand-mark" aria-hidden="true"></span><span>Tuga <b>Retro</b> TV</span>
       </a>
-      <nav aria-label="Navegação principal">
-        <a class="guide-link" href="#como-funciona">Como funciona</a>
-        <a class="coffee-button" href="https://buymeacoffee.com/smel_111" target="_blank" rel="noopener"><span aria-hidden="true">☕</span> Oferece um café <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Navegação principal" data-i18n-label="navigation">
+        <a class="guide-link" href="#como-funciona" data-i18n="help">Como funciona</a>
+        <select class="language-select" data-language aria-label="Idioma do site" data-i18n-label="language">
+          <option value="pt-PT" lang="pt-PT">PT</option>
+          <option value="en" lang="en">EN</option>
+        </select>
+        <a class="coffee-button" href="https://buymeacoffee.com/smel_111" target="_blank" rel="noopener"><span aria-hidden="true">☕</span><span data-i18n="coffee">Compra-me um café</span><span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -28,56 +34,72 @@
   <main class="home-shell">
     <section class="home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="hero-era">ANOS 90 <span aria-hidden="true">/</span> ANOS 2000</p>
-        <h1 id="home-title">A televisão portuguesa <em>de outros tempos.</em></h1>
-        <p class="hero-summary">Faz zapping por programas, desenhos animados, anúncios e música que passaram na televisão portuguesa.</p>
-        <div class="entry-options" aria-label="Escolher vista da televisão">
-          <a class="entry-link entry-primary" href="./tv.html">
-            <span><strong>Só TV</strong><small>Televisor e botões na caixa</small></span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="entry-link" href="./tv.html?vista=comando">
-            <span><strong>Com comando</strong><small>Canais e modos à vista</small></span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <p class="hero-era" data-i18n="homeEra">ANOS 90 / ANOS 2000</p>
+        <h1 id="home-title"><span data-i18n="heroLead">A televisão portuguesa</span> <em data-i18n="heroEnd">de outros tempos.</em></h1>
+        <p class="hero-summary" data-i18n="heroSummary">Faz zapping por programas, desenhos animados, anúncios e música que passaram na televisão portuguesa.</p>
       </div>
-      <a class="home-scene" href="./tv.html" aria-label="Entrar na Tuga Retro TV">
-        <div class="home-television" aria-hidden="true">
-          <div class="antenna"></div>
-          <div class="home-tube">
-            <div class="home-tube-grid"></div>
-            <div class="home-tube-title">TUGA<br><span>RETRO TV</span></div>
-            <div class="home-tube-bars"></div>
+      <div class="entry-options" aria-label="Escolher a vista da televisão" data-i18n-label="chooseView">
+        <a class="entry-link" href="./tv.html">
+          <div class="home-scene" aria-hidden="true">
+            <div class="home-television">
+              <div class="antenna"></div>
+              <div class="home-tube">
+                <div class="home-tube-grid"></div>
+                <div class="home-tube-title" data-i18n="tvOnly">Só TV</div>
+                <div class="home-tube-bars"></div>
+              </div>
+              <div class="home-speaker"></div>
+              <div class="home-tv-dials"><i></i><i></i><i></i><b></b></div>
+            </div>
           </div>
-          <div class="home-speaker"></div>
-          <div class="home-tv-dials"><i></i><i></i><i></i><b></b></div>
-        </div>
-      </a>
+          <div class="entry-caption">
+            <span><strong data-i18n="tvOnly">Só TV</strong><small data-i18n="tvOnlyDetails">Televisão e botões na caixa</small></span>
+            <span class="entry-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="entry-link entry-remote" href="./tv.html?vista=comando">
+          <div class="home-scene" aria-hidden="true">
+            <div class="home-television">
+              <div class="home-tube">
+                <div class="home-tube-grid"></div>
+                <div class="home-tube-title" data-i18n="withRemote">Com comando</div>
+                <div class="home-tube-bars"></div>
+              </div>
+              <div class="home-speaker"></div>
+              <div class="home-tv-dials"><i></i><i></i><i></i><b></b></div>
+            </div>
+            <div class="home-remote"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="entry-caption">
+            <span><strong data-i18n="withRemote">Com comando</strong><small data-i18n="withRemoteDetails">Canais e modos de emissão à vista</small></span>
+            <span class="entry-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
     </section>
 
     <section class="home-guide" id="como-funciona" aria-labelledby="guide-title">
-      <h2 id="guide-title">Como funciona</h2>
+      <h2 id="guide-title" data-i18n="help">Como funciona</h2>
       <div class="guide-details">
         <div>
-          <h3>Liga e muda de canal</h3>
-          <p>Usa os botões na caixa, as setas <kbd>↑</kbd> <kbd>↓</kbd> ou o comando lateral. No telemóvel podes deslizar na moldura.</p>
+          <h3 data-i18n="guideTuneTitle">Liga e muda de canal</h3>
+          <p data-i18n="guideTune">Usa os botões na caixa, as setas ↑ e ↓ ou o comando lateral. No telemóvel, podes deslizar na moldura.</p>
         </div>
         <div>
-          <h3>Escolhe a programação</h3>
-          <p>Baralha a grelha em Clássico, segue a hora de Lisboa em Ao Vivo ou escolhe só desenhos e música com Kids e Música.</p>
+          <h3 data-i18n="guideModesTitle">Escolhe a programação</h3>
+          <p data-i18n="guideModes">Baralha a programação em Clássico, segue a grelha simulada à hora de Lisboa em Em direto ou escolhe os modos Infantil e Música.</p>
         </div>
         <div>
-          <h3>Muda de vista</h3>
-          <p>Carrega em <kbd>I</kbd> ou abre <strong>Menu → Imagem e som</strong> para mostrar o comando ou voltar à vista Só TV.</p>
+          <h3 data-i18n="guideViewTitle">Muda de vista</h3>
+          <p data-i18n="guideView">Carrega em I ou abre Menu → Imagem e som para mostrar o comando ou voltar à vista Só TV.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="home-shell home-footer">
-    <span>Tuga Retro TV · Um projeto independente</span>
-    <a href="https://github.com/smelbravo/tuga-retro-tv" target="_blank" rel="noopener">Código no GitHub ↗</a>
+    <span data-i18n="independent">Tuga Retro TV · Um projeto independente</span>
+    <a href="https://github.com/smelbravo/tuga-retro-tv" target="_blank" rel="noopener" data-i18n="sourceCode">Código no GitHub ↗</a>
   </footer>
 </body>
 </html>

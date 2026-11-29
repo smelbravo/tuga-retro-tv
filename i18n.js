@@ -1,0 +1,170 @@
+'use strict';
+
+(() => {
+  const messages = {
+    homeTitle: ['Tuga Retro TV · A televisão portuguesa dos anos 90 e 2000', 'Tuga Retro TV · Portuguese television from the 1990s and 2000s'],
+    homeDescription: ['Faz zapping pela televisão portuguesa dos anos 90 e 2000 na Tuga Retro TV. Escolhe entre Só TV ou Com comando.', 'Channel-surf through Portuguese television from the 1990s and 2000s. Choose TV only or With remote.'],
+    tvTitle: ['Televisão · Tuga Retro TV', 'Television · Tuga Retro TV'],
+    tvDescription: ['Liga a Tuga Retro TV e faz zapping pela televisão portuguesa dos anos 90 e 2000.', 'Turn on Tuga Retro TV and channel-surf through Portuguese television from the 1990s and 2000s.'],
+    language: ['Idioma do site', 'Site language'],
+    home: ['Início', 'Home'],
+    brandHome: ['Tuga Retro TV, início', 'Tuga Retro TV, home'],
+    navigation: ['Navegação principal', 'Main navigation'],
+    help: ['Como funciona', 'How it works'],
+    coffee: ['Compra-me um café', 'Buy me a coffee'],
+    homeEra: ['ANOS 90 / ANOS 2000', 'THE 1990s / THE 2000s'],
+    heroLead: ['A televisão portuguesa', 'Portuguese television'],
+    heroEnd: ['de outros tempos.', 'from years gone by.'],
+    heroSummary: ['Faz zapping por programas, desenhos animados, anúncios e música que passaram na televisão portuguesa.', 'Channel-surf through shows, cartoons, adverts and music from Portuguese television.'],
+    chooseView: ['Escolher a vista da televisão', 'Choose a TV layout'],
+    tvOnly: ['Só TV', 'TV only'],
+    tvOnlyDetails: ['Televisão e botões na caixa', 'Television and cabinet controls'],
+    withRemote: ['Com comando', 'With remote'],
+    withRemoteDetails: ['Canais e modos de emissão à vista', 'Channels and viewing modes on hand'],
+    guideTuneTitle: ['Liga e muda de canal', 'Turn it on and change channels'],
+    guideTune: ['Usa os botões na caixa, as setas ↑ e ↓ ou o comando lateral. No telemóvel, podes deslizar na moldura.', 'Use the cabinet buttons, the ↑ and ↓ keys or the side remote. On a phone, swipe on the TV frame.'],
+    guideModesTitle: ['Escolhe a programação', 'Choose what to watch'],
+    guideModes: ['Baralha a programação em Clássico, segue a grelha simulada à hora de Lisboa em Em direto ou escolhe os modos Infantil e Música.', 'Shuffle programmes in Classic, follow the simulated Lisbon-time schedule in Live or choose Kids or Music.'],
+    guideViewTitle: ['Muda de vista', 'Switch layouts'],
+    guideView: ['Carrega em I ou abre Menu → Imagem e som para mostrar o comando ou voltar à vista Só TV.', 'Press I or open Menu → Picture and sound to show the remote or return to TV only.'],
+    independent: ['Tuga Retro TV · Um projeto independente', 'Tuga Retro TV · An independent project'],
+    sourceCode: ['Código no GitHub ↗', 'Source code on GitHub ↗'],
+    fullscreen: ['Ecrã inteiro', 'Fullscreen'],
+    exitFullscreen: ['Sair do ecrã inteiro', 'Exit fullscreen'],
+    fullscreenChannels: ['Canais no ecrã inteiro', 'Channels in fullscreen'],
+    tvEra: ['PORTUGAL · ANOS 90 E 2000', 'PORTUGAL · THE 1990s AND 2000s'],
+    standby: ['Em espera', 'Standby'],
+    powerOn: ['Ligar a televisão', 'Turn on the television'],
+    powerOff: ['Desligar a televisão', 'Turn off the television'],
+    powerOnShort: ['Ligar', 'On'],
+    powerOffShort: ['Desligar', 'Off'],
+    switchingOn: ['A ligar', 'Switching on'],
+    switchingOff: ['A desligar', 'Switching off'],
+    retry: ['Tentar novamente', 'Try again'],
+    menu: ['Menu', 'Menu'],
+    backMenu: ['Voltar ao menu', 'Back to menu'],
+    closeMenu: ['Fechar o menu', 'Close menu'],
+    channels: ['Canais', 'Channels'],
+    availableChannels: ['{count} disponíveis', '{count} available'],
+    mode: ['Modo de emissão', 'Viewing mode'],
+    modes: ['Modos de emissão', 'Viewing modes'],
+    settings: ['Imagem e som', 'Picture and sound'],
+    about: ['Informações', 'About'],
+    retro: ['Filtro retro', 'Retro filter'],
+    clock: ['Relógio', 'Clock'],
+    clockLabel: ['Hora de Portugal continental', 'Time in mainland Portugal'],
+    mute: ['Silenciar', 'Mute'],
+    unmute: ['Repor o som', 'Unmute'],
+    muted: ['SEM SOM', 'MUTED'],
+    volumeMeter: ['VOLUME {level}', 'VOLUME {level}'],
+    remoteView: ['Vista com comando', 'View with remote'],
+    sleepTimer: ['Temporizador de sono', 'Sleep timer'],
+    disabled: ['Desligado', 'Off'],
+    minutes15: ['15 minutos', '15 minutes'],
+    minutes30: ['30 minutos', '30 minutes'],
+    minutes60: ['60 minutos', '60 minutes'],
+    minutes90: ['90 minutos', '90 minutes'],
+    sleepCountdown: ['Sono {time}', 'Sleep {time}'],
+    credits: ['Créditos', 'Credits'],
+    suggestVideo: ['Sugerir um vídeo ↗', 'Suggest a video ↗'],
+    reportVideo: ['Comunicar um problema ↗', 'Report a problem ↗'],
+    selectedChannel: ['Canal selecionado', 'Selected channel'],
+    startBroadcast: ['Iniciar emissão', 'Start broadcast'],
+    controls: ['Controlos da televisão', 'TV controls'],
+    lowerVolume: ['Baixar o volume', 'Decrease volume'],
+    raiseVolume: ['Aumentar o volume', 'Increase volume'],
+    channel: ['Canal', 'Channel'],
+    channelMark: ['CANAL', 'CHANNEL'],
+    previousChannel: ['Canal anterior', 'Previous channel'],
+    nextChannel: ['Canal seguinte', 'Next channel'],
+    remote: ['Comando', 'Remote'],
+    viewOptions: ['Opções de visualização', 'Viewing options'],
+    volume: ['Volume', 'Volume'],
+    currentVolume: ['Volume atual', 'Current volume'],
+    close: ['Fechar', 'Close'],
+    helpControls: ['Liga a televisão e usa os botões da caixa para mudar de canal ou ajustar o volume. No Menu, podes escolher um modo de emissão e aceder às definições.', 'Turn on the television and use the cabinet buttons to change channels or adjust the volume. Open Menu to choose a viewing mode or access settings.'],
+    helpGestures: ['Faz duplo clique ou dá dois toques na moldura para entrar em ecrã inteiro. Também podes carregar em ⛶. Desliza na moldura ou na faixa por baixo do ecrã para mudar de canal.', 'Double-click or double-tap the frame to enter fullscreen. You can also press ⛶. Swipe on the frame or the strip below the screen to change channels.'],
+    helpView: ['Podes alternar entre Só TV e Com comando no Menu, em Imagem e som.', 'Switch between TV only and With remote in Menu → Picture and sound.'],
+    helpSchedule: ['O modo Em direto segue uma grelha simulada à hora de Portugal continental. Se o navegador bloquear a reprodução automática, carrega em «Iniciar emissão» ou no botão apresentado pelo leitor.', 'Live follows a simulated schedule in mainland Portugal time. If your browser blocks autoplay, select “Start broadcast” or use the button shown by the player.'],
+    shortcutChannel: ['Mudar de canal', 'Change channel'],
+    shortcutVolume: ['Ajustar o volume', 'Adjust volume'],
+    space: ['Espaço', 'Space'],
+    shortcutPower: ['Ligar ou desligar', 'Turn on or off'],
+    shortcutMute: ['Silenciar ou repor o som', 'Mute or unmute'],
+    shortcutFullscreen: ['Alternar o ecrã inteiro', 'Toggle fullscreen'],
+    shortcutRetro: ['Alternar o filtro retro', 'Toggle the retro filter'],
+    shortcutView: ['Alternar entre Só TV e Com comando', 'Switch between TV only and With remote'],
+    shortcutMenu: ['Abrir o menu', 'Open the menu'],
+    inspiredBy: ['é um projeto independente inspirado em', 'is an independent project inspired by'],
+    and: ['e', 'and'],
+    thanks: ['Obrigado aos canais do YouTube que partilham estes vídeos de arquivo e videoclipes.', 'Thanks to the YouTube channels that share these archive clips and music videos.'],
+    rights: ['O projeto incorpora vídeos através do leitor oficial do YouTube. Os direitos sobre os conteúdos e as marcas pertencem aos respetivos titulares.', 'The project embeds videos using the official YouTube player. The content and trademarks belong to their respective owners.'],
+    javascript: ['Ativa o JavaScript para sintonizar a Tuga Retro TV.', 'Enable JavaScript to tune in to Tuga Retro TV.'],
+    noSignal: ['Sem sinal', 'No signal'],
+    noSchedule: ['Sem programação a esta hora.', 'Nothing is scheduled for this time.'],
+    noModeVideos: ['Este modo não tem vídeos disponíveis.', 'There are no videos available in this mode.'],
+    noProgramme: ['Não foi possível carregar a programação.', 'The programme schedule could not load.'],
+    tuning: ['A sintonizar…', 'Tuning…'],
+    loading: ['A carregar', 'Loading'],
+    nextVideo: ['Vídeo seguinte', 'Next video'],
+    youtubeUnavailable: ['Não foi possível ligar ao leitor do YouTube.', 'Could not connect to the YouTube player.'],
+    noChannelVideos: ['Os vídeos deste canal estão indisponíveis. Experimenta outro canal.', 'The videos on this channel are unavailable. Try another channel.'],
+    youtubeReferrer: ['O YouTube não reconheceu este site. Abre-o através de um servidor HTTP.', 'YouTube did not recognise this site. Open it through an HTTP server.'],
+    noCatalog: ['Não foi possível carregar o catálogo de canais.', 'The channel catalogue could not load.'],
+    catalogError: ['Não foi possível carregar o catálogo. Abre o site através de um servidor HTTP.', 'The catalogue could not load. Open the site through an HTTP server.'],
+    suggestTitle: ['Sugestão de vídeo', 'Video suggestion'],
+    suggestBody: ['Ligação do YouTube: \nEmissora e ano (se souberes): \n', 'YouTube link: \nBroadcaster and year (if known): \n'],
+    reportTitle: ['Problema com {title}', 'Problem with {title}'],
+    reportGeneric: ['Problema com um vídeo', 'Problem with a video'],
+    reportDetails: ['Vídeo: {title}\nLigação: {url}\nCanal: {channel}\n', 'Video: {title}\nLink: {url}\nChannel: {channel}\n'],
+    reportEmpty: ['Ligação do vídeo: \nCanal: \n', 'Video link: \nChannel: \n'],
+    reportQuestion: ['O que aconteceu? \n', 'What happened? \n'],
+  };
+  const storageKey = 'tuga-retro-tv-language';
+  const listeners = new Set();
+  let language = 'pt-PT';
+  try {
+    if (localStorage.getItem(storageKey) === 'en') language = 'en';
+  } catch {
+    // A interface continua disponível sem armazenamento local.
+  }
+
+  function t(key, values = {}) {
+    if (!key) return '';
+    const message = messages[key]?.[language === 'en' ? 1 : 0] ?? key;
+    return message.replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+  }
+
+  function render() {
+    document.documentElement.lang = language;
+    for (const element of document.querySelectorAll('[data-i18n]')) {
+      element.textContent = t(element.dataset.i18n);
+    }
+    for (const [suffix, attribute] of [['label', 'aria-label'], ['title', 'title'], ['content', 'content']]) {
+      for (const element of document.querySelectorAll(`[data-i18n-${suffix}]`)) {
+        element.setAttribute(attribute, t(element.getAttribute(`data-i18n-${suffix}`)));
+      }
+    }
+    for (const select of document.querySelectorAll('[data-language]')) select.value = language;
+  }
+
+  for (const select of document.querySelectorAll('[data-language]')) {
+    select.addEventListener('change', () => {
+      language = select.value === 'en' ? 'en' : 'pt-PT';
+      try {
+        localStorage.setItem(storageKey, language);
+      } catch {
+        // A mudança continua a aplicar-se à página aberta.
+      }
+      render();
+      for (const listener of listeners) listener();
+    });
+  }
+
+  window.retroLocale = {
+    t,
+    get language() { return language; },
+    subscribe(listener) { listeners.add(listener); },
+  };
+  render();
+})();

@@ -12,9 +12,10 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - Cabinet buttons and an on-screen menu for channels, modes and settings. The volume has a green segmented display.
 - A landing page with a guide and two viewing layouts. **Só TV** shows the set and its cabinet buttons. **Com comando** adds a remote, direct channel selection and viewing modes. Press **I** to switch layouts during playback.
 - Mute, double-click fullscreen on the cabinet, an optional Lisbon clock and a sleep timer.
-- Four viewing modes. **Clássico** (Classic) shuffles the catalogue. **Ao Vivo** (Live) uses a simulated weekly schedule in mainland Portuguese time. **Kids** filters for cartoons and children's programmes. **Música** filters for music videos.
+- Four viewing modes. **Classic** shuffles the catalogue. **Live** follows a simulated weekly schedule in mainland Portugal time. **Kids** filters for cartoons and children's programmes. **Music** filters for music videos.
 - Tuning starts partway through a video. If an embed fails, the player tries the next available video.
-- European Portuguese interface, responsive layout, keyboard shortcuts and swipe-to-zap on the TV frame or status strip.
+- European Portuguese and English interfaces. Choose a language on the home page or in **Menu → Picture and sound**. The video catalogue stays in Portuguese.
+- Responsive layout, keyboard shortcuts and swipe-to-zap on the TV frame or status strip.
 - Video suggestions and fault reports open pre-filled drafts in GitHub Issues.
 
 ### Technology
@@ -42,7 +43,7 @@ Edit [videos.json](videos.json). The catalogue order sets the zapping order.
 - **Channel.** Add an object to `channels` with a unique `id`, a display `number`, a `name` and a `videos` array.
 - **Video.** Add an object to the channel's `videos` array with the 11-character YouTube `id`, `title`, original `year` and `category`. The enclosing channel identifies the station. Add `publisher.name` and `publisher.url` to list the uploader in the credits. The optional `durationSeconds` field lets the TV start at the tuning point immediately.
 - **Schedule.** Add one or more `schedule` entries with a `period` defined in `periods` and `days` chosen from `seg`, `ter`, `qua`, `qui`, `sex`, `sab` and `dom` (Monday to Sunday). Periods are pairs of minutes since midnight, with an inclusive start and an exclusive end. For example, `[360, 720]` means 06:00–12:00. A period that crosses midnight belongs to the day it starts. Videos without a schedule can play in the other modes.
-- **Mode.** Add an object to `modes` with a unique `id` and a Portuguese `label`. Set `categories` to filter the catalogue and `schedule: true` to apply the timetable. The first entry is the default mode.
+- **Mode.** Add an object to `modes` with a unique `id` and a Portuguese `label`. Add `labelEn` for the English interface. Set `categories` to filter the catalogue and `schedule: true` to apply the timetable. The first entry is the default mode.
 
 For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
@@ -63,7 +64,7 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css app.js videos.json sala-retro.webp README.md .nojekyll
+   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -92,11 +93,12 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 
 - Moldura CRT 4:3 com vidro curvo, animações de ligar e desligar, linhas de varrimento, estática entre canais e ecrã sem sinal.
 - Botões na caixa e menu no ecrã para canais, modos e definições. O volume tem um indicador verde segmentado.
-- Página de entrada com um guia e duas vistas. **Só TV** mostra o televisor e os botões da caixa. **Com comando** acrescenta um comando, seleção direta de canais e modos de emissão. Carrega em **I** para mudar de vista durante a emissão.
+- Página de entrada com um guia e duas vistas. **Só TV** mostra a televisão e os botões da caixa. **Com comando** acrescenta um comando, seleção direta de canais e modos de emissão. Carrega em **I** para mudar de vista durante a emissão.
 - Opção de silenciar, duplo clique na moldura para abrir o ecrã inteiro, relógio de Lisboa opcional e temporizador de sono.
-- Quatro modos de emissão. O **Clássico** baralha o catálogo. O **Ao Vivo** usa uma grelha semanal simulada, à hora de Portugal continental. O **Kids** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
+- Quatro modos de emissão. O **Clássico** baralha o catálogo. O modo **Em direto** segue uma grelha semanal simulada à hora de Portugal continental. O modo **Infantil** filtra desenhos animados e programas infantis. O modo **Música** filtra videoclipes.
 - Ao sintonizar, a reprodução começa a meio de um vídeo. Se uma incorporação falhar, o leitor tenta o vídeo disponível seguinte.
-- Interface em português de Portugal, disposição responsiva, atalhos de teclado e gesto de zapping na moldura ou na faixa de estado da televisão.
+- Interface em português de Portugal e inglês. Escolhe o idioma na página inicial ou em **Menu → Imagem e som**. O catálogo de vídeos fica em português.
+- Disposição responsiva, atalhos de teclado e gesto de zapping na moldura ou na faixa de estado da televisão.
 - As sugestões de vídeos e os relatos de problemas abrem rascunhos pré-preenchidos no GitHub Issues.
 
 ### Tecnologias
@@ -124,9 +126,9 @@ Edita o ficheiro [videos.json](videos.json). A ordem do catálogo define a ordem
 - **Canal.** Acrescenta um objeto a `channels` com um `id` único, um número de apresentação em `number`, um nome em `name` e uma lista `videos`.
 - **Vídeo.** Acrescenta um objeto à lista `videos` do canal com o `id` de 11 caracteres do YouTube, o título em `title`, o ano original em `year` e a categoria em `category`. O canal em que está inserido identifica a emissora. Preenche `publisher.name` e `publisher.url` para identificar nos créditos o canal que publicou o vídeo. O campo opcional `durationSeconds` permite arrancar logo no ponto de sintonização.
 - **Grelha.** Acrescenta uma ou mais entradas a `schedule` com um `period` definido em `periods` e escolhe os `days` entre `seg`, `ter`, `qua`, `qui`, `sex`, `sab` e `dom`. Cada período é um par de valores em minutos desde a meia-noite, com início incluído e fim excluído. Por exemplo, `[360, 720]` corresponde a 06:00–12:00. Um período que atravessa a meia-noite pertence ao dia em que começa. Os vídeos sem grelha podem ser reproduzidos nos outros modos.
-- **Modo.** Acrescenta um objeto a `modes` com um `id` único e um nome em português em `label`. Preenche `categories` para filtrar o catálogo e usa `schedule: true` para aplicar a grelha. A primeira entrada é o modo predefinido.
+- **Modo.** Acrescenta um objeto a `modes` com um `id` único e um nome em português em `label`. Acrescenta `labelEn` para a interface em inglês. Preenche `categories` para filtrar o catálogo e usa `schedule: true` para aplicar a grelha. A primeira entrada é o modo predefinido.
 
-Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo Ao Vivo.
+Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo Em direto.
 
 ```json
 {
@@ -145,7 +147,7 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo A
 
    ```console
    git init -b main
-   git add index.html tv.html home.css style.css app.js videos.json sala-retro.webp README.md .nojekyll
+   git add index.html tv.html home.css style.css i18n.js app.js videos.json sala-retro.webp favicon.png README.md .nojekyll
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main

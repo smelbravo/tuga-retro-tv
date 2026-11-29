@@ -13,6 +13,16 @@
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 300px; color: var(--text); background: #14140f; font: 16px/1.5 system-ui, sans-serif; }
 button, select { font: inherit; }
+.language-select {
+  min-height: 36px;
+  padding: 3px 6px;
+  border: 1px solid #678957;
+  border-radius: 4px;
+  background: #203729;
+  color: #e0f4cd;
+  font: 1.12rem/1 var(--crt);
+  cursor: pointer;
+}
 button, select, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; color: inherit; }
 a { color: inherit; }
@@ -432,7 +442,7 @@ a { color: inherit; }
 .menu-head button { min-height: 32px; padding: 0; border: 1px solid #74985e; background: #1c3625; border-radius: 4px; color: var(--green); font: 600 1.17rem var(--mono); }
 .menu-head button:last-child { grid-column: 3; }
 .menu-grid { min-height: 82px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(5px, 1.2vw, 10px); flex: 1; }
-.menu-grid button, .menu-body button, .mode-options span, .about-links a, .sleep-control {
+.menu-grid button, .menu-body button, .mode-options span, .about-links a, .sleep-control, .language-control {
   position: relative;
   display: flex;
   align-items: center;
@@ -449,7 +459,7 @@ a { color: inherit; }
   font: 400 clamp(1rem, 3vw, 1.34rem)/.95 var(--crt);
 }
 .menu-grid button { flex-direction: column; }
-.menu-grid button span { color: var(--green); font: 600 clamp(1.25rem, 4.5vw, 2.25rem)/1 var(--mono); }
+.menu-grid button span[aria-hidden] { color: var(--green); font: 600 clamp(1.25rem, 4.5vw, 2.25rem)/1 var(--mono); }
 .tv-menu :is(button, a):hover, .mode-options label:hover span { background: #34543a; }
 .menu-body { min-width: 0; }
 .menu-status { margin-bottom: 8px; color: #c9deb4; font-size: 1rem; }
@@ -464,8 +474,8 @@ a { color: inherit; }
 .mode-options input:checked + span, .tv-menu .channel[aria-pressed='true'] { border-color: #b7e798; background: #456342; color: #f0ffe3; }
 .options button[aria-pressed='true']::before, .options button[aria-pressed='false']::before { content: ''; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #75876d; }
 .options button[aria-pressed='true']::before { background: var(--green); box-shadow: 0 0 5px #b9ff9199; }
-.sleep-control { grid-column: 1 / -1; justify-content: space-between; text-align: left; }
-.sleep-control select { min-width: 0; max-width: 48%; color: #dbf7ca; font: inherit; background: #203729; border: 1px solid #678957; border-radius: 3px; }
+.sleep-control, .language-control { grid-column: 1 / -1; justify-content: space-between; text-align: left; }
+.sleep-control select, .language-control select { min-width: 0; max-width: 56%; color: #dbf7ca; font: inherit; background: #203729; border: 1px solid #678957; border-radius: 3px; }
 .catalog-error, .noscript { color: #ffd7a5; font-size: .85rem; }
 
 .cinema-heading, .cinema-close, .cinema-channels { display: none; }

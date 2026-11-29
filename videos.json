@@ -6,10 +6,10 @@
     "noite": [1200, 360]
   },
   "modes": [
-    { "id": "classico", "label": "Clássico" },
-    { "id": "ao-vivo", "label": "Ao Vivo", "schedule": true },
-    { "id": "kids", "label": "Kids", "categories": ["desenhos", "infantil"] },
-    { "id": "musica", "label": "Música", "categories": ["musica"] }
+    { "id": "classico", "label": "Clássico", "labelEn": "Classic" },
+    { "id": "ao-vivo", "label": "Em direto", "labelEn": "Live", "schedule": true },
+    { "id": "kids", "label": "Infantil", "labelEn": "Kids", "categories": ["desenhos", "infantil"] },
+    { "id": "musica", "label": "Música", "labelEn": "Music", "categories": ["musica"] }
   ],
   "channels": [
     {
