@@ -403,6 +403,105 @@
           "category": "desenhos",
           "publisher": { "name": "Ambitare", "url": "https://www.youtube.com/@Ambitare" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "38FJS0iH27s",
+          "durationSeconds": 1275,
+          "title": "Telejornal — 1 de dezembro de 1997 (excerto)",
+          "year": 1997,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "JLiOjCFFR2o",
+          "durationSeconds": 1110,
+          "title": "Telejornal — 8 de outubro de 1999 (excerto)",
+          "year": 1999,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "v8jOXnKQL5A",
+          "durationSeconds": 1823,
+          "title": "Jornal da Tarde — 6 de outubro de 1999",
+          "year": 1999,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "EOcpku15vs0",
+          "durationSeconds": 746,
+          "title": "24 Horas — 23 de julho de 1997 (excerto)",
+          "year": 1997,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "HO9nrk1xRR0",
+          "durationSeconds": 355,
+          "title": "Intervalo da RTP Canal 1 — 16 de abril de 1993",
+          "year": 1993,
+          "category": "anuncio",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "QKolQtij_SA",
+          "durationSeconds": 320,
+          "title": "Intervalo da RTP1 — 1 de dezembro de 1997",
+          "year": 1997,
+          "category": "anuncio",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "hgsy8GFdG3Q",
+          "durationSeconds": 552,
+          "title": "Intervalo da RTP1 — 1 de abril de 2004",
+          "year": 2004,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "bYxE7e4bIxg",
+          "durationSeconds": 226,
+          "title": "Natal dos Hospitais — Herman José (excerto)",
+          "year": 1998,
+          "category": "programa",
+          "publisher": { "name": "thePariah2423", "url": "https://www.youtube.com/@pariah2423-n4y" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Tn_Oe7vr3s8",
+          "durationSeconds": 15,
+          "title": "Praça da Alegria — Genérico de abertura",
+          "year": 1995,
+          "category": "generico",
+          "publisher": { "name": "CP Grafismos", "url": "https://www.youtube.com/@CPGrafismos" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "tUwJ6RIFtXI",
+          "durationSeconds": 86,
+          "title": "1, 2, 3 — Genérico de abertura",
+          "year": 2004,
+          "category": "generico",
+          "publisher": { "name": "Canal Memória Portugal", "url": "https://www.youtube.com/@canalmemoriaportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "oC3v0w32OsI",
+          "durationSeconds": 438,
+          "title": "Expo 98 — Cerimónia de abertura (excerto)",
+          "year": 1998,
+          "category": "programa",
+          "publisher": { "name": "Francisco Duarte", "url": "https://www.youtube.com/@chiccoze" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
     },
@@ -491,6 +590,366 @@
           "category": "desenhos",
           "publisher": { "name": "Nostalgia Tuga", "url": "https://www.youtube.com/@avatarozai" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "6UgXxw58d6A",
+          "durationSeconds": 1627,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 01: Esteban, o filho do sol",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "kJw1kPsooaI",
+          "durationSeconds": 1683,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 02: A travessia do Atlântico",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "C7KIIn0Zyug",
+          "durationSeconds": 1649,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 03: Os novos heróis",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "sV8QCLMjjQY",
+          "durationSeconds": 1724,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 04: À deriva no mar",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "BPXyuI8OZCA",
+          "durationSeconds": 1539,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 06: O navio Solaris",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "UY5JuJYpXo4",
+          "durationSeconds": 1592,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 10: O segredo do templo",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ijdzyfKLOlk",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 12: O segredo dos medalhões",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "8vYxME3vzeo",
+          "durationSeconds": 1631,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 13: O mistério dos pais",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fCC-iFP4svY",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 15: O túnel secreto",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Ul-9RfgtUgk",
+          "durationSeconds": 1636,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 16: Os Urubus",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "BJZOZ5_89aE",
+          "durationSeconds": 1633,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 17: O grande Condor",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Md00BI-GMTU",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 18: O voo do grande Condor",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "m1v_pAxz-KI",
+          "durationSeconds": 1633,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 19: O planalto de Nazca",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "IXA6PHF7u7Y",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 21: As Amazonas",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "l7BhV1o2aYw",
+          "durationSeconds": 1633,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 22: O espelho da lua",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "wlwy4ChBTSs",
+          "durationSeconds": 1632,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 23: A máscara de jade",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fyjuJN5GDAg",
+          "durationSeconds": 1635,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 24: O manuscrito",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "cADIWZQkynE",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 25: O lago de ouro",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "PciiSYfHWZ4",
+          "durationSeconds": 1635,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 26: Os pântanos",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Czr8NdWlQQs",
+          "durationSeconds": 1635,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 27: A porta da noite",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "_zMo29he6qI",
+          "durationSeconds": 1635,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 28: A floresta das estátuas",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "wBxPkj-fgRA",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 30: A evasão",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "NLMwaEw50As",
+          "durationSeconds": 1634,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 31: A aldeia do novo sol",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "0qi5wA8aPFc",
+          "durationSeconds": 1636,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 32: O ataque dos Olmecas",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "e6vxSGcuUuI",
+          "durationSeconds": 1631,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 33: Zia encontra o pai",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "DtlZZsm2eg4",
+          "durationSeconds": 1633,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 35: A máquina voadora dos Olmecas",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ChqkvB2xehY",
+          "durationSeconds": 1633,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 36: Duelo aéreo",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "8xqLRQEx9Ic",
+          "durationSeconds": 1632,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 37: A cidade de ouro",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "UNugqYldmhQ",
+          "durationSeconds": 1604,
+          "title": "As Misteriosas Cidades de Ouro — Episódio 39: O fim da cidade de ouro",
+          "year": 1982,
+          "category": "desenhos",
+          "publisher": { "name": "Filmes e séries em PT", "url": "https://www.youtube.com/@Filmeses%C3%A9riesemPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "B96v00wG3Ls",
+          "durationSeconds": 759,
+          "title": "Jornal 2 — 8 de janeiro de 1999 (excerto)",
+          "year": 1999,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "0lBvEkQRo_A",
+          "durationSeconds": 525,
+          "title": "Jornal 2 — 2 de junho de 2003 (excerto)",
+          "year": 2003,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "W3Pxu4m6-OQ",
+          "durationSeconds": 561,
+          "title": "Jornal da Tarde — Redifusão de 25 de maio de 1999 (excerto)",
+          "year": 1999,
+          "category": "noticias",
+          "publisher": { "name": "VnTage", "url": "https://www.youtube.com/@vntage4722" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ytDAYXer9hQ",
+          "durationSeconds": 245,
+          "title": "Intervalo da RTP2 — 12 de janeiro de 1998",
+          "year": 1998,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "rrTUuB4ioy8",
+          "durationSeconds": 331,
+          "title": "Intervalo da RTP2 — 18 de maio de 2000",
+          "year": 2000,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ffUAU1gppeo",
+          "durationSeconds": 192,
+          "title": "Intervalo da RTP2 — 26 de setembro de 2003",
+          "year": 2003,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "_ypWe_d6ewA",
+          "durationSeconds": 297,
+          "title": "Acontece — Entrevista de Carlos Pinto Coelho a Pedro Paixão",
+          "year": 1999,
+          "category": "programa",
+          "publisher": { "name": "Pedro Paixão", "url": "https://www.youtube.com/@pedropaixao9770" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "m_3ZaMZDoL8",
+          "durationSeconds": 273,
+          "title": "Acontece — Carlos Pinto Coelho entrevista Helena Vaz da Silva",
+          "year": 1999,
+          "category": "programa",
+          "publisher": { "name": "Centro Nacional de Cultura", "url": "https://www.youtube.com/@centronacionaldecultura" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "uRxpMZ1wwRg",
+          "durationSeconds": 233,
+          "title": "Agora Escolha — 8 de dezembro de 1992 (excerto)",
+          "year": 1992,
+          "category": "programa",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "TPaxNg4mRpo",
+          "durationSeconds": 13,
+          "title": "Universidade Aberta — Genérico de abertura",
+          "year": 1992,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "dqOBQr3BL0g",
+          "durationSeconds": 16,
+          "title": "Cinco Noites, Cinco Filmes — Genérico de abertura",
+          "year": 1996,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
         }
       ]
     },
@@ -552,6 +1011,114 @@
           "category": "generico",
           "publisher": {"name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        },
+        {
+          "id": "M_j9rVWOYuo",
+          "durationSeconds": 1787,
+          "title": "Jornal da Noite — Expo 98, maio de 1998 (excerto)",
+          "year": 1998,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Tuice27Mlvg",
+          "durationSeconds": 892,
+          "title": "Jornal da Noite — 25 de dezembro de 1998 (excerto)",
+          "year": 1998,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "Dznkdj1QWWc",
+          "durationSeconds": 1122,
+          "title": "Último Jornal — 6 de março de 1995 (excerto)",
+          "year": 1995,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "KE55hdkT7jw",
+          "durationSeconds": 106,
+          "title": "Jornal da Noite — Estudo da Netsonda (excerto)",
+          "year": 2005,
+          "category": "noticias",
+          "publisher": { "name": "Netsonda", "url": "https://www.youtube.com/@netsonda" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "K9EHhGB-tas",
+          "durationSeconds": 439,
+          "title": "Intervalo da SIC — 13 de novembro de 1995",
+          "year": 1995,
+          "category": "anuncio",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "PBZo54Y-4Eo",
+          "durationSeconds": 100,
+          "title": "Intervalo da SIC — 18 de abril de 2000",
+          "year": 2000,
+          "category": "anuncio",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Zei6A5v7IaQ",
+          "durationSeconds": 638,
+          "title": "Intervalo da SIC — 28 de abril de 2002",
+          "year": 2002,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "URksWD0BrLM",
+          "durationSeconds": 863,
+          "title": "A Noite da Má Língua — 21 de dezembro de 1995 (excerto)",
+          "year": 1995,
+          "category": "programa",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "0Ns86iVXmX4",
+          "durationSeconds": 6874,
+          "title": "Herman SIC — Especial de fim da primeira temporada",
+          "year": 2000,
+          "category": "programa",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "CJg0Q6C1GrE",
+          "durationSeconds": 727,
+          "title": "Portugal Radical — 18 de abril de 2000 (excerto)",
+          "year": 2000,
+          "category": "programa",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "9ropfZHr1To",
+          "durationSeconds": 2220,
+          "title": "ABC da Televisão — Bastidores da SIC",
+          "year": 2001,
+          "category": "programa",
+          "publisher": { "name": "Máquina do Tempo", "url": "https://www.youtube.com/@MaquinaDoTempoVHS" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "KPgCfL5TH5M",
+          "durationSeconds": 104,
+          "title": "Dá-lhe Gás — Dezembro de 2000 (excerto)",
+          "year": 2000,
+          "category": "programa",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
     },
@@ -604,6 +1171,105 @@
           "category": "programa",
           "publisher": {"name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        },
+        {
+          "id": "a9GT4X3SzKU",
+          "durationSeconds": 1784,
+          "title": "Jornal Nacional — 2 de fevereiro de 2002",
+          "year": 2002,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "8rpBHk9Xa1I",
+          "durationSeconds": 3070,
+          "title": "Jornal Nacional — 24 de dezembro de 2005",
+          "year": 2005,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "rspGDGq2tBM",
+          "durationSeconds": 3539,
+          "title": "Jornal Nacional — 26 de maio de 2007",
+          "year": 2007,
+          "category": "noticias",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "0HyCrkHT-Y8",
+          "durationSeconds": 18,
+          "title": "Informação 4 — Genérico de abertura",
+          "year": 1993,
+          "category": "generico",
+          "publisher": { "name": "Grafismos Portugueses", "url": "https://www.youtube.com/@GrafismosPortugueses" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "soV5kNCh4vY",
+          "durationSeconds": 231,
+          "title": "Intervalo da TVI — 14 de abril de 1994",
+          "year": 1994,
+          "category": "anuncio",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "HopiyDlMFqc",
+          "durationSeconds": 790,
+          "title": "Intervalo da TVI — 22 de janeiro de 2002",
+          "year": 2002,
+          "category": "anuncio",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Q5-wEbmtwxA",
+          "durationSeconds": 342,
+          "title": "Intervalo da TVI — 13 de junho de 2004",
+          "year": 2004,
+          "category": "anuncio",
+          "publisher": { "name": "LUSITANIATV", "url": "https://www.youtube.com/@LUSITANIATV" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "HKCmmxhTnqo",
+          "durationSeconds": 508,
+          "title": "Olhos de Água — Luísa faz-se passar por Leonor (excerto)",
+          "year": 2001,
+          "category": "programa",
+          "publisher": { "name": "B’Ovo da Tiz", "url": "https://www.youtube.com/@bovodatiz5417" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ihkokOcZmIo",
+          "durationSeconds": 285,
+          "title": "Queridas Feras — Vítor Norte como vilão (excerto)",
+          "year": 2003,
+          "category": "programa",
+          "publisher": { "name": "QuidProQuo", "url": "https://www.youtube.com/@QuidProQuo2k6" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "8nSO1dzxM-k",
+          "durationSeconds": 43,
+          "title": "Saber Amar — Genérico de abertura",
+          "year": 2003,
+          "category": "generico",
+          "publisher": { "name": "Nostalgia da Caixinha Mágica", "url": "https://www.youtube.com/@NostalgiadaCaixinhaM%C3%A1gica" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "O_plQmH9w8Q",
+          "durationSeconds": 174,
+          "title": "Você na TV! — Primeiro genérico",
+          "year": 2004,
+          "category": "generico",
+          "publisher": { "name": "Ch_Soft.", "url": "https://www.youtube.com/@humor_curiosidades" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
         }
       ]
     },
@@ -701,6 +1367,159 @@
           "category": "musica",
           "publisher": {"name": "D'ZRT Oficial", "url": "https://www.youtube.com/@dzrt"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "cqHsPqOylQs",
+          "durationSeconds": 202,
+          "title": "GNR com Isabel Silvestre — Pronúncia do Norte",
+          "year": 1992,
+          "category": "musica",
+          "publisher": { "name": "Egasbegas", "url": "https://www.youtube.com/@Egasbegas" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "1wN4lK8cwGg",
+          "durationSeconds": 205,
+          "title": "Sara Tavares — Chamar a Música (Festival da Canção)",
+          "year": 1994,
+          "category": "musica",
+          "publisher": { "name": "RTP", "url": "https://www.youtube.com/@rtp" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "cJVTn9mXqVk",
+          "durationSeconds": 339,
+          "title": "Pedro Abrunhosa & Os Bandemónio — Se Eu Fosse Um Dia o Teu Olhar",
+          "year": 1996,
+          "category": "musica",
+          "publisher": { "name": "PedroAbrunhosaVEVO", "url": "https://www.youtube.com/@PedroAbrunhosaVEVO" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "drgdLU_Zht0",
+          "durationSeconds": 256,
+          "title": "João Pedro Pais — Ninguém (É de Ninguém)",
+          "year": 1997,
+          "category": "musica",
+          "publisher": { "name": "João Pedro Pais", "url": "https://www.youtube.com/@joaopedropaisoficial" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "K43kf3FJLfE",
+          "durationSeconds": 192,
+          "title": "Susana Félix — Mais Olhos (Que Barriga)",
+          "year": 1999,
+          "category": "musica",
+          "publisher": { "name": "Susana Félix - Fãs", "url": "https://www.youtube.com/@susanafelix-fas1310" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "MQQKkMJXwpc",
+          "durationSeconds": 209,
+          "title": "Mind da Gap — Todos Gordos",
+          "year": 2000,
+          "category": "musica",
+          "publisher": { "name": "MindDaGapOfficial", "url": "https://www.youtube.com/@MindDaGapOfficial" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "WpcburaKopA",
+          "durationSeconds": 258,
+          "title": "Ala dos Namorados — Solta-se o Beijo (ao vivo no São Luiz)",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "Ala dos Namorados", "url": "https://www.youtube.com/@aladosnamorados" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "n5xrIRKpyXQ",
+          "durationSeconds": 267,
+          "title": "Xutos & Pontapés — O Mundo ao Contrário",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "XutosAndPontapesVEVO", "url": "https://www.youtube.com/@XutosAndPontapesVEVO" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Wtrb_Z-koKg",
+          "durationSeconds": 219,
+          "title": "Mesa com Rui Reininho — Luz Vaga",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "Warner Music Portugal", "url": "https://www.youtube.com/@WarnerMusicPortugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "jjwRcarQFks",
+          "durationSeconds": 281,
+          "title": "Expensive Soul — Eu Não Sei",
+          "year": 2004,
+          "category": "musica",
+          "publisher": { "name": "Expensive Soul", "url": "https://www.youtube.com/@ExpensiveSoul1999" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "tgH-A2ArHKg",
+          "durationSeconds": 228,
+          "title": "Boss AC — Hip Hop (Sou Eu e És Tu)",
+          "year": 2005,
+          "category": "musica",
+          "publisher": { "name": "Edições Valentim de Carvalho", "url": "https://www.youtube.com/@ValentimdeCarvalhoPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "S2Ip-uUhaoI",
+          "durationSeconds": 438,
+          "title": "Mariza — Ó Gente da Minha Terra (ao vivo em Lisboa)",
+          "year": 2005,
+          "category": "musica",
+          "publisher": { "name": "Mariza", "url": "https://www.youtube.com/@marizaoficial" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "e85LOpHa8NI",
+          "durationSeconds": 238,
+          "title": "D’ZRT — Querer Voltar (ao vivo no Coliseu)",
+          "year": 2005,
+          "category": "musica",
+          "publisher": { "name": "Farol Musica", "url": "https://www.youtube.com/@FarolMusica" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "m-PgnBziPu8",
+          "durationSeconds": 339,
+          "title": "The Gift — Fácil de Entender",
+          "year": 2006,
+          "category": "musica",
+          "publisher": { "name": "The Gift", "url": "https://www.youtube.com/@TheGiftPT" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "tEscpZodqTc",
+          "durationSeconds": 336,
+          "title": "Sam the Kid — Poetas de Karaoke",
+          "year": 2006,
+          "category": "musica",
+          "publisher": { "name": "Goncalo Buracas", "url": "https://www.youtube.com/@raymenxd" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "OpYR7ilLbfo",
+          "durationSeconds": 252,
+          "title": "Buraka Som Sistema — Kalemba (Wegue Wegue)",
+          "year": 2008,
+          "category": "musica",
+          "publisher": { "name": "BURAKA", "url": "https://www.youtube.com/@BURAKA01" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "63g-JXFpGos",
+          "durationSeconds": 215,
+          "title": "Delfins — Saber Amar (ao vivo em Cascais)",
+          "year": 2009,
+          "category": "musica",
+          "publisher": { "name": "Vidisco", "url": "https://www.youtube.com/@Vidisco" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
         }
       ]
     },
@@ -709,7 +1528,8 @@
       "number": 6,
       "name": "Canal Panda",
       "marathons": [
-        { "day": "sab", "startDate": "2026-12-05", "series": ["oliver-original", "oliver-road-2002"] }
+        { "day": "sab", "startDate": "2026-12-05", "series": ["oliver-original", "oliver-road-2002"] },
+        { "day": "sex", "startDate": "2026-12-04", "series": ["nutri-ventures"], "completeSeries": true }
       ],
       "videos": [
         {
@@ -10162,6 +10982,566 @@
           "year": 2010,
           "category": "desenhos",
           "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "qqIE7-P_O6o",
+          "durationSeconds": 1333,
+          "title": "Nutri Ventures — Episódio 01",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "AdbeoroHwbo",
+          "durationSeconds": 1257,
+          "title": "Nutri Ventures — Episódio 02",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "VncAwa2xHP8",
+          "durationSeconds": 1335,
+          "title": "Nutri Ventures — Episódio 03",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Awau8SNYlAI",
+          "durationSeconds": 1433,
+          "title": "Nutri Ventures — Episódio 04",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "6sFq5iiA0VQ",
+          "durationSeconds": 1318,
+          "title": "Nutri Ventures — Episódio 05",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "RHUe3TC_LmU",
+          "durationSeconds": 1303,
+          "title": "Nutri Ventures — Episódio 06",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "3hXzHPdJPaY",
+          "durationSeconds": 1319,
+          "title": "Nutri Ventures — Episódio 07",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "efk7GtPezRw",
+          "durationSeconds": 1302,
+          "title": "Nutri Ventures — Episódio 08",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "cIE8-Bekveo",
+          "durationSeconds": 1327,
+          "title": "Nutri Ventures — Episódio 09",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "X4i8bPWPodc",
+          "durationSeconds": 1376,
+          "title": "Nutri Ventures — Episódio 10",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "NydtNFMsXLM",
+          "durationSeconds": 1363,
+          "title": "Nutri Ventures — Episódio 11",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "NC2100WAK0M",
+          "durationSeconds": 1321,
+          "title": "Nutri Ventures — Episódio 12",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "i85tK1FZNOc",
+          "durationSeconds": 1395,
+          "title": "Nutri Ventures — Episódio 13",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "3lkevj6R_Kk",
+          "durationSeconds": 1392,
+          "title": "Nutri Ventures — Episódio 14",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "10RnSrO-6rc",
+          "durationSeconds": 1364,
+          "title": "Nutri Ventures — Episódio 15",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "CAxVKF2nmPk",
+          "durationSeconds": 1369,
+          "title": "Nutri Ventures — Episódio 16",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "TtyLeJ1u4gQ",
+          "durationSeconds": 1368,
+          "title": "Nutri Ventures — Episódio 17",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fB4ICN2_QAA",
+          "durationSeconds": 1325,
+          "title": "Nutri Ventures — Episódio 18",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "7RjPj-7I4-U",
+          "durationSeconds": 1303,
+          "title": "Nutri Ventures — Episódio 19",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "i4HJ6F7ME2o",
+          "durationSeconds": 1317,
+          "title": "Nutri Ventures — Episódio 20",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "IPEi3YHsfLA",
+          "durationSeconds": 1323,
+          "title": "Nutri Ventures — Episódio 21",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "njJGXrfRrnM",
+          "durationSeconds": 1323,
+          "title": "Nutri Ventures — Episódio 22",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "XVXx-nhzqlo",
+          "durationSeconds": 1397,
+          "title": "Nutri Ventures — Episódio 23",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "-dW1U-NZJVE",
+          "durationSeconds": 1375,
+          "title": "Nutri Ventures — Episódio 24",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "U0-4S7FFLuM",
+          "durationSeconds": 1302,
+          "title": "Nutri Ventures — Episódio 25",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "BDQmshMg0l0",
+          "durationSeconds": 1391,
+          "title": "Nutri Ventures — Episódio 26",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fky1CzknWlA",
+          "durationSeconds": 1321,
+          "title": "Nutri Ventures — Episódio 27",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "CwF_8GJ9MhA",
+          "durationSeconds": 1295,
+          "title": "Nutri Ventures — Episódio 28",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "kBtZUusxWgA",
+          "durationSeconds": 1378,
+          "title": "Nutri Ventures — Episódio 29",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "EQb5HeRCNK8",
+          "durationSeconds": 1296,
+          "title": "Nutri Ventures — Episódio 30",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "rEfnW3EyQZs",
+          "durationSeconds": 1354,
+          "title": "Nutri Ventures — Episódio 31 (vídeo 1)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "VT0euzG6YJc",
+          "durationSeconds": 1316,
+          "title": "Nutri Ventures — Episódio 31 (vídeo 2)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "VI-VatKgm54",
+          "durationSeconds": 1353,
+          "title": "Nutri Ventures — Episódio 32",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "JDp4A702IZ4",
+          "durationSeconds": 1330,
+          "title": "Nutri Ventures — Episódio 33",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "ohf5B656N3I",
+          "durationSeconds": 1353,
+          "title": "Nutri Ventures — Episódio 34",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "PE1FV3VGlrs",
+          "durationSeconds": 1326,
+          "title": "Nutri Ventures — Episódio 35",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "QeanXELjk6g",
+          "durationSeconds": 1313,
+          "title": "Nutri Ventures — Episódio 36",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "p8jpJjguL1Y",
+          "durationSeconds": 1311,
+          "title": "Nutri Ventures — Episódio 37",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "9OqWdMzjsOI",
+          "durationSeconds": 1349,
+          "title": "Nutri Ventures — Episódio 38",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "Bb5vdgOrenE",
+          "durationSeconds": 1333,
+          "title": "Nutri Ventures — Episódio 39",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "5Kjz6vVBwiI",
+          "durationSeconds": 1336,
+          "title": "Nutri Ventures — Episódio 40",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "fApttb_hQHo",
+          "durationSeconds": 1348,
+          "title": "Nutri Ventures — Episódio 41",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "lX3mMKrMyRE",
+          "durationSeconds": 1365,
+          "title": "Nutri Ventures — Episódio 42: Reino Verde",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "J9SSWO-YD5Y",
+          "durationSeconds": 1294,
+          "title": "Nutri Ventures — Episódio 43",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "mlCRQKD6VCg",
+          "durationSeconds": 1343,
+          "title": "Nutri Ventures — Episódio 44",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "84Lo8n44ZFI",
+          "durationSeconds": 1381,
+          "title": "Nutri Ventures — Episódio 45",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "GqVA-SbHptI",
+          "durationSeconds": 1373,
+          "title": "Nutri Ventures — Episódio 46",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "etISuGT78vg",
+          "durationSeconds": 1381,
+          "title": "Nutri Ventures — Episódio 47",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "KAz2mu47Uz8",
+          "durationSeconds": 1322,
+          "title": "Nutri Ventures — Episódio 48",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "VkTeIg9CniI",
+          "durationSeconds": 1349,
+          "title": "Nutri Ventures — Episódio 49",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "40_qTVSr_GI",
+          "durationSeconds": 1329,
+          "title": "Nutri Ventures — Episódio 50",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "j1mg2gOwEZY",
+          "durationSeconds": 1327,
+          "title": "Nutri Ventures — Episódio 51",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "BPsiJecet1A",
+          "durationSeconds": 629,
+          "title": "Nutri Ventures — Episódio 52: O Regresso do Herói (1/4)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "VdE2I9rrtJ8",
+          "durationSeconds": 694,
+          "title": "Nutri Ventures — Episódio 53: O Regresso do Herói (2/4)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "cdwFk9B2YUo",
+          "durationSeconds": 570,
+          "title": "Nutri Ventures — Episódio 54: O Regresso do Herói (3/4)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "iepN_21CWJs",
+          "durationSeconds": 751,
+          "title": "Nutri Ventures — Episódio 55: O Regresso do Herói (4/4)",
+          "year": 2012,
+          "series": "nutri-ventures",
+          "category": "desenhos",
+          "publisher": { "name": "Nutri", "url": "https://www.youtube.com/@nutri5981" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]

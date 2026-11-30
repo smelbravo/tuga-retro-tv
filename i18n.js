@@ -58,6 +58,7 @@
     scheduleEvening: ['Noite', 'Evening'],
     scheduleMarathon: ['Maratona', 'Marathon'],
     scheduleAllDay: ['Todo o dia', 'All day'],
+    scheduleCompleteSeries: ['Série completa', 'Complete series'],
     scheduleTune: ['Sintonizar', 'Tune in'],
     scheduleTuneChannel: ['Sintonizar {channel}', 'Tune in to {channel}'],
     scheduleNote: ['Nos blocos regulares, os títulos são exemplos da programação em rotação.', 'Titles in regular time slots are examples from the programme rotation.'],

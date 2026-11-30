@@ -107,7 +107,10 @@
     position.setAttribute('aria-hidden', 'true');
     const details = element('div', 'schedule-details');
     const title = element('div', 'schedule-station', channel.name);
-    if (marathon) title.append(element('span', 'schedule-tag', `${t('scheduleMarathon')} · ${t('scheduleAllDay')}`));
+    if (marathon) {
+      const label = marathon.completeSeries ? 'scheduleCompleteSeries' : 'scheduleAllDay';
+      title.append(element('span', 'schedule-tag', `${t('scheduleMarathon')} · ${t(label)}`));
+    }
     const titles = [...new Set(videos.map(({ title }) => title.split(' — ')[0]))];
     const rotation = Math.floor(day.stamp.getTime() / 86_400_000) % titles.length;
     const programmes = marathon ? titles : [...titles.slice(rotation), ...titles.slice(0, rotation)].slice(0, 3);
