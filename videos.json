@@ -502,6 +502,15 @@
           "category": "programa",
           "publisher": { "name": "Francisco Duarte", "url": "https://www.youtube.com/@chiccoze" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "rblnuLucbL8",
+          "durationSeconds": 630,
+          "title": "11 de Setembro — Edição especial da RTP1 (imagens de arquivo)",
+          "year": 2001,
+          "category": "noticias",
+          "publisher": { "name": "RTP Notícias", "url": "https://www.youtube.com/@RTPNoticias" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
     },
@@ -1119,6 +1128,15 @@
           "category": "programa",
           "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "40PSsTmhbmI",
+          "durationSeconds": 254,
+          "title": "11 de Setembro — Primeiro aniversário (excerto da SIC)",
+          "year": 2002,
+          "category": "noticias",
+          "publisher": { "name": "TRAZ P'RÁ FRENTE", "url": "https://www.youtube.com/@TRAZPRAFRENTE" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
         }
       ]
     },
@@ -1270,6 +1288,24 @@
           "category": "generico",
           "publisher": { "name": "Ch_Soft.", "url": "https://www.youtube.com/@humor_curiosidades" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "qnYc-ZEp4Hg",
+          "durationSeconds": 308,
+          "title": "11 de Setembro — Direto da TVI (excerto)",
+          "year": 2001,
+          "category": "noticias",
+          "publisher": { "name": "ArquiTV Portugal", "url": "https://www.youtube.com/@arquitvportugal" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "KrxQw_685_Q",
+          "durationSeconds": 2164,
+          "title": "11 de Setembro — Noticiário da TVI de 11 ou 12 de setembro de 2001 (excerto)",
+          "year": 2001,
+          "category": "noticias",
+          "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
         }
       ]
     },
