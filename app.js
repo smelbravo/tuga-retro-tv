@@ -2,7 +2,7 @@
 
 const $ = (selector) => document.querySelector(selector);
 const { t } = window.retroLocale;
-const { lisbonTime, activeMarathon: scheduledMarathon, matchingVideos: programmeVideos, fetchCatalogue } = window.retroSchedule;
+const { lisbonTime, activeMarathon: scheduledMarathon, activeBroadcast, matchingVideos: programmeVideos, fetchCatalogue } = window.retroSchedule;
 const pageOptions = new URLSearchParams(location.search);
 const room = $('.room');
 const tv = $('#tv');
@@ -83,7 +83,8 @@ function matchingVideos(channel, time, marathon = activeMarathon(channel, time))
   return programmeVideos(channel, time, state.mode, state.catalog.periods, marathon);
 }
 
-function scheduleSignature(videos, marathon, time) {
+function scheduleSignature(videos, marathon, time, broadcast) {
+  if (broadcast) return `broadcast:${broadcast.start}`;
   return marathon ? `marathon:${time.date}` : videos.map(({ id }) => id).join(',');
 }
 
@@ -463,13 +464,16 @@ function tick() {
     }
     countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
-  const minute = `${time.date}T${time.display}`;
-  if (state.mode?.schedule && minute !== state.scheduleMinute) {
+  if (state.mode?.schedule) {
+    const broadcasts = state.catalog.channels.map((channel) => activeBroadcast(channel, time, state.mode));
+    const minute = `${time.date}T${time.display}:${broadcasts.map((broadcast) => broadcast?.start).join(',')}`;
+    if (minute === state.scheduleMinute) return;
     state.scheduleMinute = minute;
     const previousChannel = state.channel;
     renderChannels(time);
     const marathon = activeMarathon(state.channel, time);
-    const signature = scheduleSignature(matchingVideos(state.channel, time, marathon), marathon, time);
+    const broadcast = broadcasts[state.catalog.channels.indexOf(state.channel)];
+    const signature = scheduleSignature(matchingVideos(state.channel, time, marathon), marathon, time, broadcast);
     if (state.power && (state.channel !== previousChannel || signature !== state.lastSchedule)) void tune();
   }
 }
@@ -576,17 +580,24 @@ async function tune(preferredVideo = null) {
   }
   const time = lisbonTime();
   const marathon = activeMarathon(state.channel, time);
+  const broadcast = activeBroadcast(state.channel, time, state.mode);
   const candidates = matchingVideos(state.channel, time, marathon);
-  state.lastSchedule = scheduleSignature(candidates, marathon, time);
+  state.lastSchedule = scheduleSignature(candidates, marathon, time, broadcast);
   if (!candidates.length) {
     showNoSignal(state.mode.schedule ? 'noSchedule' : 'noModeVideos', false);
     return;
   }
   const selected = candidates.includes(preferredVideo) ? preferredVideo : null;
-  const { queue, offset } = marathon
-    ? marathonLineup(candidates, marathon, time, selected)
-    : { queue: shuffled(selected ? candidates.filter((video) => video !== selected) : candidates), offset: selected ? 0 : null };
-  if (!marathon) {
+  let queue;
+  let offset;
+  if (broadcast) {
+    queue = candidates;
+    offset = Math.floor((time.timestamp - broadcast.start) / 1_000);
+  } else if (marathon) {
+    ({ queue, offset } = marathonLineup(candidates, marathon, time, selected));
+  } else {
+    queue = shuffled(selected ? candidates.filter((video) => video !== selected) : candidates);
+    offset = selected ? 0 : null;
     if (selected) queue.unshift(selected);
     else if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
   }
@@ -595,7 +606,10 @@ async function tune(preferredVideo = null) {
   playStatic();
   try {
     const [api] = await Promise.all([loadYouTube(), new Promise((resolve) => setTimeout(resolve, 350))]);
-    if (generation === state.generation) playQueue(api, generation, queue, offset);
+    if (generation === state.generation) {
+      if (broadcast && Date.now() >= broadcast.end) void tune();
+      else playQueue(api, generation, queue, broadcast ? Math.floor((Date.now() - broadcast.start) / 1_000) : offset);
+    }
   } catch {
     if (generation === state.generation) {
       state.queuedVideo = null;
@@ -647,6 +661,16 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
     const hasFinished = played || !failure;
     if (!upcoming.length && hasFinished) {
       const time = lisbonTime();
+      if (state.lastSchedule.startsWith('broadcast:')) {
+        const broadcast = activeBroadcast(state.channel, time, state.mode);
+        if (broadcast && `broadcast:${broadcast.start}` === state.lastSchedule) {
+          clearPlayer();
+          showNoSignal('programmeEnded');
+        } else {
+          void tune();
+        }
+        return;
+      }
       if (activeMarathon(state.channel, time)) {
         void tune();
         return;

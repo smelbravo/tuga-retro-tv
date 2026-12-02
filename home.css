@@ -273,6 +273,9 @@
 .schedule-day:hover, .schedule-slot:hover { border-color: #b8ef8c; }
 #schedule-date { margin: 14px 0 7px; color: #cde8bd; font: 400 1.42rem/1.1 var(--crt); }
 #schedule-date::first-letter { text-transform: uppercase; }
+#schedule-broadcasts { margin-block: 14px; }
+#schedule-broadcasts h3 { margin: 0 0 8px; font: 400 1.25rem/1.1 var(--crt); color: #cde8bd; }
+#schedule-broadcasts .schedule-hours { font-variant-numeric: tabular-nums; }
 .schedule-slots { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); margin-bottom: 10px; }
 .schedule-hours { color: #bdcaba; font-size: 1rem; }
 .schedule-channels { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }

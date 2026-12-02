@@ -3,13 +3,15 @@
 (() => {
   const locale = window.retroLocale;
   const { t } = locale;
-  const { lisbonTime, activeMarathon, matchingVideos, fetchCatalogue } = window.retroSchedule;
+  const { lisbonTime, activeMarathon, broadcastWindow, matchingVideos, fetchCatalogue } = window.retroSchedule;
   const content = document.querySelector('#schedule-content');
   const message = document.querySelector('#schedule-message');
   const days = document.querySelector('#schedule-days');
   const times = document.querySelector('#schedule-slots');
   const dateHeading = document.querySelector('#schedule-date');
   const channels = document.querySelector('#schedule-channels');
+  const broadcastsSection = document.querySelector('#schedule-broadcasts');
+  const broadcastList = document.querySelector('#broadcast-list');
   const periodLabels = { 0: 'scheduleOvernight', 360: 'scheduleMorning', 720: 'scheduleAfternoon', 1200: 'scheduleEvening' };
   let catalog;
   let liveMode;
@@ -18,6 +20,7 @@
   let selectedDate;
   let selectedBlock;
   let week;
+  let broadcasts;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -120,13 +123,36 @@
     return row;
   }
 
+  function renderBroadcasts(day) {
+    const format = (timestamp) => {
+      const { display, seconds } = lisbonTime(new Date(timestamp));
+      return seconds ? `${display}:${String(seconds).padStart(2, '0')}` : display;
+    };
+    const entries = broadcasts.filter(({ firstDay, lastDay }) => firstDay <= day.date && day.date <= lastDay);
+    broadcastsSection.hidden = !entries.length;
+    broadcastList.replaceChildren(...entries.map(({ channel, video, start, end, firstDay, lastDay }) => {
+      const row = element('li', 'schedule-row');
+      const hour = element('span', 'schedule-hours',
+        `${firstDay < day.date ? '00:00' : format(start)}–${lastDay > day.date ? '00:00' : format(end)}`);
+      const details = element('div', 'schedule-details');
+      details.append(
+        element('div', 'schedule-station', channel.name),
+        element('p', 'schedule-programmes', video.title),
+      );
+      row.append(hour, details);
+      if (day.date === now.date && start <= now.timestamp && now.timestamp < end) row.append(tuneLink(channel));
+      return row;
+    }));
+  }
+
   function renderProgramme() {
     const day = week.find(({ date }) => date === selectedDate) ?? week[0];
     dateHeading.textContent = fullDate(day);
     for (const button of days.children) button.setAttribute('aria-pressed', button.dataset.date === day.date);
     for (const button of times.children) button.setAttribute('aria-pressed', Number(button.dataset.start) === selectedBlock.start);
     const isLive = day.date === now.date && selectedBlock === blockAt(now.minutes);
-    const time = { ...day, minutes: selectedBlock.start };
+    // The rotation is described separately from programmes with a fixed start time.
+    const time = { ...day, minutes: selectedBlock.start, timestamp: NaN };
     const rows = [];
     for (const channel of catalog.channels) {
       const marathon = activeMarathon(channel, time);
@@ -134,6 +160,7 @@
       if (videos.length) rows.push(programmeRow(channel, videos, marathon, isLive, day));
     }
     channels.replaceChildren(...(rows.length ? rows : [element('li', 'schedule-empty', t('noSchedule'))]));
+    renderBroadcasts(day);
   }
 
   async function start() {
@@ -142,6 +169,14 @@
       liveMode = catalog.modes.find(({ schedule }) => schedule);
       if (!liveMode) throw new Error('A grelha precisa de um modo com horários.');
       blocks = makeBlocks(catalog.periods);
+      broadcasts = catalog.channels.flatMap((channel) => (channel.broadcasts ?? []).flatMap((entry) => {
+        const window = broadcastWindow(channel, entry);
+        if (!window || (liveMode.categories?.length && !liveMode.categories.includes(window.video.category))) return [];
+        return [{
+          ...window, channel, firstDay: lisbonTime(new Date(window.start)).date,
+          lastDay: lisbonTime(new Date(window.end - 1)).date,
+        }];
+      })).sort((a, b) => a.start - b.start);
       now = lisbonTime();
       selectedDate = now.date;
       selectedBlock = blockAt(now.minutes);
@@ -158,7 +193,9 @@
       const time = lisbonTime();
       const previousBlock = blockAt(now.minutes);
       const newBlock = blockAt(time.minutes);
-      if (time.date === now.date && newBlock === previousBlock) return;
+      const broadcastChanged = broadcasts.some(({ start, end }) =>
+        (now.timestamp < start && start <= time.timestamp) || (now.timestamp < end && end <= time.timestamp));
+      if (time.date === now.date && newBlock === previousBlock && !broadcastChanged) return;
       const dayChanged = time.date !== now.date;
       if (selectedDate === now.date && selectedBlock === previousBlock) selectedBlock = newBlock;
       if (selectedDate < time.date) selectedDate = time.date;

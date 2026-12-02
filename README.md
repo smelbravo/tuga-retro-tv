@@ -35,11 +35,19 @@ HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame 
 
 ### Run locally
 
-1. Open the project directory in a terminal. To obtain a copy from GitHub, run `git clone https://github.com/smelbravo/tuga-retro-tv.git` and then `cd tuga-retro-tv`.
-2. Start a local HTTP server with `python -m http.server 8000`. If your Python command is `python3` or `py`, use that in place of `python`.
+1. Open the project directory in a terminal. To obtain a copy from GitHub, run `git clone https://github.com/tugaretrotv/tugaretrotv.github.io.git tuga-retro-tv` and then `cd tuga-retro-tv`.
+2. Start a local HTTP server with `python -m http.server 8000 --bind 127.0.0.1`. If your Python command is `python3` or `py`, use that in place of `python`.
 3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for YouTube playback.
 
-### Add videos, channels and modes
+### Manage the catalogue on your computer
+
+On Windows, double-click **Abrir painel.cmd** in the `_admin` folder. You can also run `python _admin/abrir.py` from the project directory. The launcher opens the panel using a private link for this session. Close the launcher window to end that session. GitHub Pages excludes the panel from the public site.
+
+Select a channel to add a YouTube video, edit its details or schedule it in the weekly Live rotation. **Programação** lets you set up a one-off broadcast on a channel. Enter the start time in mainland Portugal time and set the video's duration in the catalogue. The programme appears in the public guide for its day and takes precedence over the channel’s rotation and marathons while it runs.
+
+The panel loads the catalogue from `main` in [the main repository](https://github.com/tugaretrotv/tugaretrotv.github.io) and saves drafts in the current browser. In **Publicação**, export `videos.json` or publish using your existing Git sign-in with write access to both repositories. The panel checks the source version and pushes the same commit to both `main` branches. It runs Git in a temporary checkout. Pull from the main repository to bring a local copy up to date.
+
+### Edit the catalogue manually
 
 Edit [videos.json](videos.json). The catalogue order sets the zapping order.
 
@@ -63,12 +71,16 @@ For example, this RTP1 entry plays on Monday and Tuesday mornings in Live mode.
 
 ### Publish for free on GitHub Pages
 
+The project deploys from `main` in `tugaretrotv/tugaretrotv.github.io`. The [portfolio repository](https://github.com/smelbravo/tuga-retro-tv) shares the same `main` commits. Its Pages deployment is disabled.
+
+To publish your own copy:
+
 1. Create an empty public repository named `tuga-retro-tv` on GitHub. Leave the README, licence and gitignore options unselected. [Create a repository](https://github.com/new)
 2. From the project folder, run the commands below and replace `YOUR-USERNAME` with your GitHub username. If a command says your repository already has an `origin`, use `git remote set-url origin <new-url>` instead of adding it again. If the files are already committed, skip the commit step.
 
    ```console
    git init -b main
-   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md .nojekyll
+   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md _config.yml _admin/
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main
@@ -124,11 +136,19 @@ HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame 
 
 ### Correr localmente
 
-1. Abre a pasta do projeto num terminal. Para obteres uma cópia a partir do GitHub, corre `git clone https://github.com/smelbravo/tuga-retro-tv.git` e depois `cd tuga-retro-tv`.
-2. Inicia um servidor HTTP local com `python -m http.server 8000`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
+1. Abre a pasta do projeto num terminal. Para obteres uma cópia a partir do GitHub, corre `git clone https://github.com/tugaretrotv/tugaretrotv.github.io.git tuga-retro-tv` e depois `cd tuga-retro-tv`.
+2. Inicia um servidor HTTP local com `python -m http.server 8000 --bind 127.0.0.1`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
 3. Abre [http://localhost:8000](http://localhost:8000). A reprodução do YouTube precisa de uma ligação à Internet.
 
-### Adicionar vídeos, canais e modos
+### Gerir o catálogo no teu computador
+
+No Windows, abre **Abrir painel.cmd** na pasta `_admin` com um duplo clique. Também podes correr `python _admin/abrir.py` na pasta do projeto. O lançador abre o painel com uma ligação privada para essa sessão. Fecha a janela do lançador para terminares a sessão. O GitHub Pages exclui o painel do site público.
+
+Escolhe um canal para adicionar um vídeo do YouTube, editar os seus dados ou incluí-lo na rotação semanal de Em direto. Em **Programação**, podes marcar uma emissão pontual num canal. Indica a hora de início em Portugal continental e preenche a duração do vídeo no catálogo. A emissão aparece na grelha pública para esse dia e tem prioridade sobre a rotação e as maratonas enquanto estiver no ar.
+
+O painel carrega o catálogo da `main` do [repositório principal](https://github.com/tugaretrotv/tugaretrotv.github.io) e guarda os rascunhos no navegador atual. Em **Publicação**, podes exportar o `videos.json` ou publicar com a tua sessão Git, desde que tenha acesso de escrita aos dois repositórios. O painel confirma a versão do catálogo e envia o mesmo commit para as duas branches `main`. As operações Git correm numa cópia temporária. Para atualizares a tua cópia local, faz pull a partir do principal.
+
+### Editar o catálogo manualmente
 
 Edita o ficheiro [videos.json](videos.json). A ordem do catálogo define a ordem do zapping.
 
@@ -152,12 +172,16 @@ Por exemplo, esta entrada da RTP1 dá às segundas e terças de manhã no modo E
 
 ### Publicar gratuitamente no GitHub Pages
 
+O site é publicado a partir da `main` de `tugaretrotv/tugaretrotv.github.io`. O [repositório de portefólio](https://github.com/smelbravo/tuga-retro-tv) recebe os mesmos commits na `main` e tem o Pages desativado.
+
+Para publicares uma cópia tua:
+
 1. Cria no GitHub um repositório público vazio com o nome `tuga-retro-tv`. Deixa por selecionar as opções de README, licença e gitignore. [Criar um repositório](https://github.com/new)
 2. Na pasta do projeto, corre os comandos abaixo e substitui `YOUR-USERNAME` pelo teu nome de utilizador do GitHub. Se um comando indicar que já existe um `origin`, usa `git remote set-url origin <novo-url>` em vez de o adicionar novamente. Se os ficheiros já estiverem num commit, salta esse passo.
 
    ```console
    git init -b main
-   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md .nojekyll
+   git add index.html programacao.html tv.html comando.html tv/ *.css *.js videos.json sala-retro.webp favicon.png fonts/ vendor/ README.md _config.yml _admin/
    git commit -m "Build Tuga Retro TV"
    git remote add origin https://github.com/YOUR-USERNAME/tuga-retro-tv.git
    git push -u origin main

@@ -16,6 +16,7 @@
       minutes: Number(parts.hour) * 60 + Number(parts.minute),
       seconds: Number(parts.second),
       day: weekdays[dayNames.indexOf(parts.weekday)],
+      timestamp: date.getTime(),
     };
   }
 
@@ -23,8 +24,29 @@
     return channel?.marathons?.find(({ day, startDate }) => day === time.day && time.date >= startDate) ?? null;
   }
 
+  function broadcastWindow(channel, broadcast) {
+    const video = channel.videos.find(({ id }) => id === broadcast.videoId);
+    const start = Date.parse(broadcast.startsAt);
+    if (!video || !Number.isInteger(video.durationSeconds) || video.durationSeconds <= 0 || !Number.isFinite(start)) return null;
+    return { video, start, end: start + video.durationSeconds * 1_000 };
+  }
+
+  function activeBroadcast(channel, time, mode) {
+    if (!mode?.schedule || !Number.isFinite(time.timestamp)) return null;
+    for (const broadcast of channel?.broadcasts ?? []) {
+      const start = Date.parse(broadcast.startsAt);
+      if (!(start <= time.timestamp)) continue;
+      const window = broadcastWindow(channel, broadcast);
+      if (window && time.timestamp < window.end
+        && (!mode.categories?.length || mode.categories.includes(window.video.category))) return window;
+    }
+    return null;
+  }
+
   function matchingVideos(channel, time, mode, periods, marathon) {
     if (!channel) return [];
+    const broadcast = activeBroadcast(channel, time, mode);
+    if (broadcast) return [broadcast.video];
     const videos = marathon
       ? marathon.series.flatMap((series) => channel.videos.filter((video) =>
         video.series === series && Number.isInteger(video.durationSeconds) && video.durationSeconds > 0,
@@ -48,12 +70,12 @@
   }
 
   async function fetchCatalogue() {
-    const response = await fetch('./videos.json?v=10', { cache: 'no-cache' });
+    const response = await fetch('./videos.json?v=11', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
     if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
     return catalog;
   }
 
-  window.retroSchedule = { lisbonTime, activeMarathon, matchingVideos, fetchCatalogue };
+  window.retroSchedule = { lisbonTime, activeMarathon, activeBroadcast, broadcastWindow, matchingVideos, fetchCatalogue };
 })();

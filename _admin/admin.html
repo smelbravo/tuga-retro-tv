@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Administração · Tuga Retro TV</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./schedule.js?v=9" defer></script>
+  <script src="./admin-catalogue.js" defer></script>
+  <script src="./admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="admin-header">
+    <div class="admin-shell header-content">
+      <a class="brand" href="https://tugaretrotv.github.io/" target="_blank" rel="noopener">TUGA <strong>RETRO</strong> TV</a>
+      <div class="header-links">
+        <a href="https://tugaretrotv.github.io/programacao.html" target="_blank" rel="noopener">Grelha pública</a>
+        <a href="https://tugaretrotv.github.io/tv.html" target="_blank" rel="noopener">Ver TV</a>
+      </div>
+    </div>
+  </header>
+  <main class="admin-shell">
+    <div class="page-heading">
+      <div>
+        <h1>Administração</h1>
+        <p>Gere os canais, a biblioteca de vídeos e as emissões.</p>
+      </div>
+      <span class="draft-state" id="draft-state">A carregar catálogo…</span>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <noscript><p class="notice">Ativa o JavaScript para editar o catálogo.</p></noscript>
+    <div id="workspace" hidden>
+      <nav class="admin-tabs" aria-label="Secções do painel">
+        <button type="button" data-tab="catalogue" aria-controls="catalogue" aria-current="true">Catálogo</button>
+        <button type="button" data-tab="broadcasts" aria-controls="broadcasts">Programação</button>
+        <button type="button" data-tab="publish" aria-controls="publish">Publicação</button>
+      </nav>
+      <section id="catalogue" class="catalogue-layout" aria-label="Catálogo">
+        <aside class="admin-panel channel-panel">
+          <div class="panel-heading">
+            <h2>Canais <small id="channel-total"></small></h2>
+            <button type="button" id="new-channel" class="button compact">Novo canal</button>
+          </div>
+          <div id="channel-list" class="channel-list-admin" role="group" aria-label="Escolher canal"></div>
+        </aside>
+        <div class="admin-panel videos-panel">
+          <div class="panel-heading channel-heading">
+            <div>
+              <h2 id="channel-title">Vídeos</h2>
+              <p id="video-total"></p>
+            </div>
+            <div class="actions">
+              <button type="button" class="button" id="edit-channel">Editar canal</button>
+              <button type="button" class="button primary" id="new-video">Adicionar vídeo</button>
+            </div>
+          </div>
+          <div id="video-tools">
+            <label for="video-search" class="sr-only">Pesquisar vídeos</label>
+            <input id="video-search" type="search" placeholder="Pesquisar por título, ID, ano ou categoria…" autocomplete="off">
+            <ul id="video-list" class="record-list" aria-label="Vídeos do canal"></ul>
+            <div id="pagination" class="pagination" hidden>
+              <button type="button" class="button compact" id="previous-page">Anterior</button>
+              <span id="page-number" aria-live="polite"></span>
+              <button type="button" class="button compact" id="next-page">Seguinte</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="broadcasts" class="admin-panel" aria-labelledby="broadcasts-heading" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2 id="broadcasts-heading">Emissões agendadas</h2>
+            <p>Escolhe uma data e hora de Lisboa. O vídeo ocupa o canal durante a sua duração.</p>
+          </div>
+          <button type="button" class="button primary" id="new-broadcast">Agendar emissão</button>
+        </div>
+        <div class="broadcast-filters">
+          <label>Canal<select id="broadcast-filter"></select></label>
+          <label>Data<input id="broadcast-date" type="date"></label>
+        </div>
+        <ul class="record-list" id="broadcast-records" aria-label="Emissões agendadas"></ul>
+        <p class="panel-note">Para repetir um vídeo todas as semanas, edita-o no catálogo e escolhe os dias em “Grelha semanal”.</p>
+      </section>
+      <section id="publish" class="publish-layout" aria-label="Publicação" hidden>
+        <form id="publish-form" class="admin-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Publicar no GitHub</h2>
+              <p>Cria um commit na main do repositório principal e sincroniza esse mesmo commit com o portefólio. O Pages atualiza o site principal.</p>
+            </div>
+          </div>
+          <p class="panel-note">O painel usa a sessão Git deste computador para escrever nos dois repositórios.</p>
+          <div class="actions">
+            <button type="submit" class="button primary" id="publish-button">Publicar catálogo</button>
+            <a href="https://github.com/tugaretrotv/tugaretrotv.github.io" target="_blank" rel="noopener">Ver repositório principal</a>
+          </div>
+        </form>
+        <div class="admin-panel file-panel">
+          <h2>Ficheiro do catálogo</h2>
+          <p>Transfere o rascunho como <code>videos.json</code> ou importa outro catálogo para continuar a editar.</p>
+          <div class="actions">
+            <button type="button" class="button" id="export">Exportar JSON</button>
+            <button type="button" class="button" id="import">Importar JSON</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden>
+          </div>
+          <button type="button" class="text-button danger" id="discard">Descartar rascunho</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading"></dialog>
+  <template id="channel-template">
+    <form class="editor-form">
+      <header class="panel-heading"><h2 id="editor-heading"></h2><button type="button" class="button compact" data-close>Fechar</button></header>
+      <div class="form-grid">
+        <label class="full">Nome do canal<input name="name" required maxlength="80"></label>
+        <label>Número<input name="number" type="number" required min="1" step="1"></label>
+        <label>Identificador<input name="id" required pattern="[a-z0-9]+(?:\x2D[a-z0-9]+)*" maxlength="80" spellcheck="false"></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <footer class="editor-actions"><button type="button" class="text-button danger" data-delete hidden>Remover canal</button><button type="submit" class="button primary">Guardar canal</button></footer>
+    </form>
+  </template>
+  <template id="video-template">
+    <form class="editor-form">
+      <header class="panel-heading"><div><h2 id="editor-heading"></h2><p data-editor-context></p></div><button type="button" class="button compact" data-close>Fechar</button></header>
+      <div class="form-grid">
+        <label class="full">Ligação ou ID do YouTube<input name="youtube" required spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label class="full">Título<input name="title" required maxlength="250"></label>
+        <label>Ano<input name="year" type="number" min="1" max="9999" step="1" required></label>
+        <label>Categoria<input name="category" required list="categories" maxlength="60" placeholder="Escolhe ou escreve uma categoria"></label>
+        <datalist id="categories"></datalist>
+        <label>Duração em segundos<input name="duration" type="number" min="1" max="604800" step="1" placeholder="Opcional para a rotação"></label>
+        <label>Série<input name="series" list="video-series" placeholder="Opcional"></label>
+        <datalist id="video-series"></datalist>
+        <label>Nome nos créditos<input name="publisher" placeholder="Opcional"></label>
+        <label>Ligação para os créditos<input name="publisherUrl" type="url" placeholder="https://…"></label>
+      </div>
+      <fieldset class="weekly">
+        <legend>Grelha semanal</legend>
+        <p>Escolhe quando este vídeo pode passar na rotação de Em direto.</p>
+        <div data-rules></div>
+        <button type="button" class="button compact" data-add-rule>Adicionar horário semanal</button>
+      </fieldset>
+      <p class="form-error" role="alert" hidden></p>
+      <footer class="editor-actions"><button type="button" class="text-button danger" data-delete hidden>Remover vídeo</button><button type="submit" class="button primary">Guardar vídeo</button></footer>
+    </form>
+  </template>
+  <template id="broadcast-template">
+    <form class="editor-form">
+      <header class="panel-heading"><h2 id="editor-heading"></h2><button type="button" class="button compact" data-close>Fechar</button></header>
+      <div class="form-grid">
+        <label>Canal<select name="channel" required></select></label>
+        <label>Data e hora de Lisboa<input name="startsAt" type="datetime-local" required></label>
+        <label class="full">Pesquisar vídeo<input name="searchVideo" type="search" placeholder="Título ou ID do YouTube"></label>
+        <label class="full">Vídeo<select name="video" required></select></label>
+      </div>
+      <p class="panel-note" data-broadcast-info></p>
+      <p class="form-error" role="alert" hidden></p>
+      <footer class="editor-actions"><button type="button" class="text-button danger" data-delete hidden>Remover emissão</button><button type="submit" class="button primary">Guardar emissão</button></footer>
+    </form>
+  </template>
+</body>
+</html>
