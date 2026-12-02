@@ -669,6 +669,7 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
   };
   const stopWaiting = () => clearTimeout(state.timer);
   const showPlaybackButton = () => {
+    if (!current()) return;
     stopWaiting();
     state.playing = false;
     state.needsPlayback = true;
@@ -739,9 +740,16 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
         state.playerReady = true;
         syncPlayerSound();
         setCaptionsDefault(target);
-        if (target.getPlayerState() === api.PlayerState.PLAYING) onPlaying(target);
-        else if (state.menuOpen) state.resumeAfterMenu = true;
-        else if (!autoplay) showPlaybackButton();
+        const playerState = target.getPlayerState();
+        if (playerState === api.PlayerState.PLAYING) {
+          onPlaying(target);
+        } else if (state.needsPlayback || !autoplay) {
+          showPlaybackButton();
+        } else {
+          state.timer = setTimeout(showPlaybackButton, 8_000);
+          if (state.menuOpen) state.resumeAfterMenu = true;
+          else if (playerState !== api.PlayerState.BUFFERING) target.playVideo();
+        }
       },
       onApiChange: ({ target }) => {
         if (current()) setCaptionsDefault(target);
@@ -760,7 +768,7 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
         }
       },
       onAutoplayBlocked: () => {
-        if (current()) showPlaybackButton();
+        showPlaybackButton();
       },
       onError: ({ data }) => {
         if (!current()) return;
@@ -930,12 +938,6 @@ for (const button of menu.querySelectorAll('[data-menu-target]')) {
 }
 autoplayRetry.addEventListener('click', () => {
   if (!state.playerReady || !state.needsPlayback) return;
-  if (screenText.type === 'loading') {
-    state.needsPlayback = false;
-    screenText.status = 'loading';
-    setScreenType('loading');
-    renderScreenText();
-  }
   state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
