@@ -82,7 +82,13 @@ def item_metadata(item):
     ]
     if not files:
         raise ValueError("Este item não tem ficheiros MP4 públicos.")
-    files.sort(key=lambda file: (not file["name"].lower().endswith(".ia.mp4"), file["name"].casefold()))
+    def file_order(file):
+        name = file["name"].casefold()
+        parts = re.split(r"([0-9]+)", name)
+        natural_order = [int(part) if index % 2 else part for index, part in enumerate(parts)]
+        return not name.endswith(".ia.mp4"), natural_order
+
+    files.sort(key=file_order)
     date = str(metadata.get("year") or metadata.get("date") or "")
     year = re.match(r"[1-9]\d{3}(?:-|$)", date)
     creator = metadata.get("creator")
