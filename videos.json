@@ -25085,7 +25085,7 @@
           "year": 2000,
           "category": "desenhos",
           "publisher": {"name": "Tugaanime", "url": "https://www.youtube.com/@Tugaanime"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "m2DLjPlLigk",
@@ -25094,7 +25094,7 @@
           "year": 1992,
           "category": "desenhos",
           "publisher": {"name": "g88allx", "url": "https://www.youtube.com/@g88allx"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "o9oYi_Nq1n0",
@@ -25103,7 +25103,7 @@
           "year": 2002,
           "category": "desenhos",
           "publisher": {"name": "DisneyPT Songs", "url": "https://www.youtube.com/@disneyptsongs3188"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "DuQPZ9iGxNw",
@@ -25130,7 +25130,7 @@
           "year": 1995,
           "category": "desenhos",
           "publisher": {"name": "ZigZAG2016", "url": "https://www.youtube.com/@ZigZAG-jd6re"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Svh7qudY7_Y",
@@ -25679,7 +25679,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Al68e8qATEE",
@@ -25688,7 +25688,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "y_p5cb6w3Bc",
@@ -25697,7 +25697,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "HWdrLu9Glfg",
@@ -25706,7 +25706,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "58lRaqO2cCQ",
@@ -25715,7 +25715,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "DlVlL8ke9ww",
@@ -25724,7 +25724,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "SGnInJo1lqc",
@@ -25733,7 +25733,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "JuPkyKaBC50",
@@ -25742,7 +25742,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "_BLLwWUz9hw",
@@ -25751,7 +25751,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "TrdmGjJZjXw",
@@ -25760,7 +25760,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "MNf03X21f2c",
@@ -25769,7 +25769,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "urcwBJszFb8",
@@ -25778,7 +25778,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "goCXvlVyeL0",
@@ -25787,7 +25787,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "_6L1hGNOQus",
@@ -25796,7 +25796,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "o-6oGiZcXnY",
@@ -25805,7 +25805,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "5rEVhDzRWHQ",
@@ -25814,7 +25814,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "GeED69K2MM0",
@@ -25823,7 +25823,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Pgpo4Ba9DXg",
@@ -25832,7 +25832,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "0_DtZmaybg4",
@@ -25841,7 +25841,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "9xuelmNUQXc",
@@ -25850,7 +25850,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "98NZXYQTEIc",
@@ -25859,7 +25859,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "EcHr4xXQhsc",
@@ -25868,7 +25868,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "dzX6mkV4aDk",
@@ -25877,7 +25877,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "cnjygH21NEs",
@@ -25886,7 +25886,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "_6f4YqyjINg",
@@ -25895,7 +25895,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "n-T0BISxBHM",
@@ -25904,7 +25904,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "XtPxHPzSqr8",
@@ -25913,7 +25913,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "hfU6NeINhaI",
@@ -25922,7 +25922,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "1oj7aJWhbPA",
@@ -25931,7 +25931,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "M5rADVw9ujI",
@@ -25940,7 +25940,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "tjoKMISv7Zo",
@@ -25949,7 +25949,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "TmucUVvHOgA",
@@ -25958,7 +25958,7 @@
           "year": 1994,
           "category": "desenhos",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "RIq-P1Sf7_I",
@@ -26227,7 +26227,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "fy6zHINgFTw",
@@ -26236,7 +26236,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "H-rWiwNFzRA",
@@ -26245,7 +26245,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "yOgSYrjo0bw",
@@ -26254,7 +26254,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Mg8n9HWexWo",
@@ -26263,7 +26263,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "0yfA6s0b4vc",
@@ -26272,7 +26272,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "nhXsuZ_M4o0",
@@ -26281,7 +26281,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "QupxZpO8ae8",
@@ -26290,7 +26290,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "cQcGlyk7Ynw",
@@ -26299,7 +26299,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "niMjS6A8CKg",
@@ -26308,7 +26308,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "7x9XjwgqhkA",
@@ -26317,7 +26317,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "n5jW02RRcVQ",
@@ -26326,7 +26326,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "UBpo1khBvyg",
@@ -26335,7 +26335,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "lXOgGAB_ARE",
@@ -26344,7 +26344,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "bK88FGVtGq0",
@@ -26353,7 +26353,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "eTf52lbRj5w",
@@ -26362,7 +26362,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "hUTZAoUNOVU",
@@ -26371,7 +26371,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "sKzBiI8AY_8",
@@ -26380,7 +26380,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "qmOqCfMtpvc",
@@ -26389,7 +26389,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "dqXvHhwONv0",
@@ -26398,7 +26398,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "tPfCo_tKwN8",
@@ -26407,7 +26407,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "DAwzbzOlu9U",
@@ -26416,7 +26416,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "fdA4f-M09i4",
@@ -26425,7 +26425,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "lAUMAikepJQ",
@@ -26434,7 +26434,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "NZpBpYhRaPU",
@@ -26443,7 +26443,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "xohn9UedswQ",
@@ -26452,7 +26452,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "K0fAjwlKI30",
@@ -26461,7 +26461,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "z0czFGLggVg",
@@ -26470,7 +26470,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "T1tEJa4ktNY",
@@ -26479,7 +26479,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "J42xjTrMj7s",
@@ -26488,7 +26488,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "HhqTA6vjllA",
@@ -26497,7 +26497,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "t0gKvq6-ffc",
@@ -26506,7 +26506,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Y-PoWKPbrV8",
@@ -26515,7 +26515,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "-9px1tEGObU",
@@ -26524,7 +26524,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "9WJzQSj3NhI",
@@ -26533,7 +26533,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Tz811GHY4Rs",
@@ -26542,7 +26542,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "d4mfiMzWPDc",
@@ -26551,7 +26551,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "ha-omR3l8oE",
@@ -26560,7 +26560,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "UnADW4Gvw7Q",
@@ -26569,7 +26569,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "0R0QMmKgmGY",
@@ -26578,7 +26578,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "EpxyiqVbjMk",
@@ -26587,7 +26587,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "92GWE0m_VEI",
@@ -26596,7 +26596,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "C-YqjVSAOP8",
@@ -26605,7 +26605,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "1e37mw4v-iU",
@@ -26614,7 +26614,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Cy1ltxSARwA",
@@ -26623,7 +26623,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "imjzZcChViI",
@@ -26632,7 +26632,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "uDaik5sZcdI",
@@ -26641,7 +26641,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "bMO49kY4kbA",
@@ -26650,7 +26650,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "sFlhztb92uk",
@@ -26659,7 +26659,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "j8ON6MHk6aA",
@@ -26668,7 +26668,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "miguel unas", "url": "https://www.youtube.com/@miguelunas" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "ATiea9k8XaU",
@@ -26911,7 +26911,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": { "name": "Jaime Ambrosio", "url": "https://www.youtube.com/@jaimeambrosio6466" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "JpvsJOFnTI0",
@@ -26920,7 +26920,7 @@
           "year": 2007,
           "category": "desenhos",
           "publisher": { "name": "Anima Soda", "url": "https://www.youtube.com/@animasoda7681" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "lQ0DBez2Lx4",
@@ -26929,7 +26929,7 @@
           "year": 1933,
           "category": "desenhos",
           "publisher": { "name": "Unsorted Videos", "url": "https://www.youtube.com/@unsortedvideos1396" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Vn7fpFlVYUI",
@@ -26938,7 +26938,7 @@
           "year": 1983,
           "category": "desenhos",
           "publisher": { "name": "Desenhos Animados PT", "url": "https://www.youtube.com/@desenhosanimadospt5574" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "je9VR-u1kPE",
@@ -27550,7 +27550,7 @@
           "year": 2006,
           "category": "desenhos",
           "publisher": {"name": "Canal+ Animado", "url": "https://www.youtube.com/@canalmaisanimado"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "SukkcWOwFss",
@@ -27595,7 +27595,7 @@
           "year": 1999,
           "category": "desenhos",
           "publisher": { "name": "Spongebob Squarepants Portugal", "url": "https://www.youtube.com/@spongebobsquarepantsportug5773" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "B2UJk5Z92sA",
@@ -27613,7 +27613,7 @@
           "year": 2015,
           "category": "desenhos",
           "publisher": { "name": "Multi Canais Wabbit Brasil", "url": "https://www.youtube.com/@multicanaiswabbitbrasil4367" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:os-smurfs-09/Os Smurfs - 02.mp4",
@@ -27626,7 +27626,7 @@
           "category": "desenhos",
           "series": "os-smurfs",
           "publisher": {"name": "dr_molasses", "url": "https://archive.org/details/@dr_molasses"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:os-smurfs-09/Os Smurfs - 03.mp4",
@@ -27639,7 +27639,7 @@
           "category": "desenhos",
           "series": "os-smurfs",
           "publisher": {"name": "dr_molasses", "url": "https://archive.org/details/@dr_molasses"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:os-smurfs-09/Os Smurfs - 04.mp4",
@@ -27652,7 +27652,7 @@
           "category": "desenhos",
           "series": "os-smurfs",
           "publisher": {"name": "dr_molasses", "url": "https://archive.org/details/@dr_molasses"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:os-smurfs-09/Os Smurfs - 05.mp4",
@@ -27665,7 +27665,7 @@
           "category": "desenhos",
           "series": "os-smurfs",
           "publisher": {"name": "dr_molasses", "url": "https://archive.org/details/@dr_molasses"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:os-smurfs-09/Os Smurfs - 06.mp4",
@@ -27678,7 +27678,7 @@
           "category": "desenhos",
           "series": "os-smurfs",
           "publisher": {"name": "dr_molasses", "url": "https://archive.org/details/@dr_molasses"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As Aventuras de Sonic - O Nascimento do Scratch e do Grounder.mp4",
@@ -27691,7 +27691,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As Aventuras de Sonic - Sonic Subterrâneo.mp4",
@@ -27704,7 +27704,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep03 - Sonic Apaixonado.ia.mp4",
@@ -27717,7 +27717,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_4_[Portugal].mp4",
@@ -27730,7 +27730,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep05 - A Grande Parada.ia.mp4",
@@ -27743,7 +27743,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep06 - A Fuga.ia.mp4",
@@ -27756,7 +27756,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep07 - A Lenda do Tails Perdido.ia.mp4",
@@ -27769,7 +27769,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep08 - Encontros Imediatos do Grau Sonic.ia.mp4",
@@ -27782,7 +27782,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep09 - O Aniversário da Mamã Robotnik.ia.mp4",
@@ -27795,7 +27795,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_17_[Portugal].mp4",
@@ -27808,7 +27808,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_21_[Portugal].mp4",
@@ -27821,7 +27821,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_24_[Portugal].mp4",
@@ -27834,7 +27834,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_27_[Portugal].mp4",
@@ -27847,7 +27847,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP28 - Sarilhos de Fraldas.ia.mp4",
@@ -27860,7 +27860,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP29 - Robotnik Júnior.ia.mp4",
@@ -27873,7 +27873,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP30 - Tails Super-Sónico.ia.mp4",
@@ -27886,7 +27886,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP31 - Mac Hopper.ia.mp4",
@@ -27899,7 +27899,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP32 - O Regresso da Mamã Robotnik.ia.mp4",
@@ -27912,7 +27912,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP33 - Sonic no Espaço.ia.mp4",
@@ -27925,7 +27925,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP34 - Sonic e os Ursos Guerreiros.ia.mp4",
@@ -27938,7 +27938,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep35 - As Férias Radicais do Sonic.ia.mp4",
@@ -27951,7 +27951,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS Ep36 - O Rival do Robotnik.ia.mp4",
@@ -27964,7 +27964,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP37 - Confusões Mágicas.ia.mp4",
@@ -27977,7 +27977,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP38 - Sonic o Casamenteiro.ia.mp4",
@@ -27990,7 +27990,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/AAdS EP39 - Um Tails Robótico.ia.mp4",
@@ -28003,7 +28003,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/As_Aventuras_de_Sonic_o_Ouriço_-_Episódio_41_[Portugal].mp4",
@@ -28016,7 +28016,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:as-aventuras-de-sonic-sonic-o-ourico/SONIC_NATAL.mp4",
@@ -28029,7 +28029,7 @@
           "category": "desenhos",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         }
       ]
     },
@@ -28045,7 +28045,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "0EjDWqnuB2M",
@@ -28054,7 +28054,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "tOvKuDOvlEY",
@@ -28063,7 +28063,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "zCGnIdSZW7s",
@@ -28072,7 +28072,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "r1B-9bTGB00",
@@ -28081,7 +28081,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "PtQtTlqAI7k",
@@ -28090,7 +28090,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "joQj0N2FlZM",
@@ -28099,7 +28099,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "wj49jO-oi3s",
@@ -28108,7 +28108,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "zhf-u8bM7aQ",
@@ -28117,7 +28117,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "PDvTansYgpQ",
@@ -28126,7 +28126,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "sBk309Hbf-4",
@@ -28135,7 +28135,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "D_ocqpmFNPE",
@@ -28144,7 +28144,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "m3ZXzxQidyo",
@@ -28153,7 +28153,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "tu28ChCfkIE",
@@ -28162,7 +28162,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "4TfGWR5PPAM",
@@ -28171,7 +28171,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "8b89u7Aped4",
@@ -28180,7 +28180,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Z0t0Rl3NG10",
@@ -28189,7 +28189,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "-bXDyhYNENs",
@@ -28198,7 +28198,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "62y9jbUZbYg",
@@ -28207,7 +28207,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "KCIfNIVfUcc",
@@ -28216,7 +28216,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "IH1YRPo3BWU",
@@ -28225,7 +28225,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "gTsBgehK7a4",
@@ -28234,7 +28234,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "uKf_HMPBgWE",
@@ -28243,7 +28243,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "MaNshhx_4vg",
@@ -28252,7 +28252,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "N21sqfPh2Lo",
@@ -28261,7 +28261,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "ErWSveM6eRM",
@@ -28270,7 +28270,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "aODp4rO-5v0",
@@ -28279,7 +28279,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "NNSbgIMSBoE",
@@ -28288,7 +28288,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "MVoFNs5O-sI",
@@ -28297,7 +28297,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "LKrZ5CB_ih4",
@@ -28306,7 +28306,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "XpyRFY9Y4bE",
@@ -28315,7 +28315,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "YqS1NGJMtcA",
@@ -28324,7 +28324,7 @@
           "year": 2007,
           "category": "infantil",
           "publisher": {"name": "Tuga Archive", "url": "https://www.youtube.com/@TugaArchive"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "NP9HJy8Tt5c",
@@ -28351,7 +28351,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "XalmSt5BoN0",
@@ -28360,7 +28360,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "F6D0qBieKho",
@@ -28369,7 +28369,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "dsU7Ryd0Cwo",
@@ -28378,7 +28378,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "sn-UIHa5-m8",
@@ -28387,7 +28387,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "6nY-U9XFOgo",
@@ -28396,7 +28396,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "YxVIb6XeCYc",
@@ -28405,7 +28405,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "TKzzMCwAQOE",
@@ -28414,7 +28414,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "zAQeJJGdIlA",
@@ -28423,7 +28423,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "812d5-_gE5w",
@@ -28432,7 +28432,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "OPYDATyKkLU",
@@ -28441,7 +28441,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "Gph2YC7x6pw",
@@ -28450,7 +28450,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "bCLBdopQdU8",
@@ -28459,7 +28459,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "0UQwKXyad5c",
@@ -28468,7 +28468,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "AxRhrVLMFyc",
@@ -28477,7 +28477,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "5X4kv0RReWI",
@@ -28486,7 +28486,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "madglert1xI",
@@ -28495,7 +28495,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "dMlftwsXXl0",
@@ -28504,7 +28504,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "dtFStlRJxhw",
@@ -28513,7 +28513,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "KeBwLqjsN_w",
@@ -28522,7 +28522,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "w7tDqwUmrI8",
@@ -28531,7 +28531,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "KxdQQ2KoWgU",
@@ -28540,7 +28540,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "g4ZaUPAzr9k",
@@ -28549,7 +28549,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "iL8DZxSq0bo",
@@ -28558,7 +28558,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "yFCC5CPkgfY",
@@ -28567,7 +28567,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "KN7xw2XAu0Q",
@@ -28576,7 +28576,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": { "name": "Code Lyoko Evolution Portugal", "url": "https://www.youtube.com/@codelyokoevolutionportugal" },
-          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
         {
           "id": "archive:mega-med-versao-portuguesa-sic-kapa-2017/Mega Med - Os Teus Filmes Tuga.mp4",
@@ -28588,7 +28588,7 @@
           "year": 2013,
           "category": "infantil",
           "publisher": {"name": "Os Teus Filmes Tuga", "url": "https://archive.org/details/mega-med-versao-portuguesa-sic-kapa-2017"},
-          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}]
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         }
       ]
     }
