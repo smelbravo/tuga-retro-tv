@@ -7,6 +7,7 @@ const pageOptions = new URLSearchParams(location.search);
 const room = $('.room');
 const tv = $('#tv');
 const slot = $('#player-slot');
+const { archiveId, archiveMediaUrl, watchUrl: videoWatchUrl } = window.retroVideoSource;
 const screenAction = $('#screen-action');
 const menu = $('#tv-menu');
 const menuButton = $('#menu-button');
@@ -604,21 +605,15 @@ async function tune(preferredVideo = null) {
   state.queuedVideo = queue[0];
   showScreen('tuning', 'tuning', '', 'tuning', '', true);
   playStatic();
-  try {
-    const [api] = await Promise.all([loadYouTube(), new Promise((resolve) => setTimeout(resolve, 350))]);
-    if (generation === state.generation) {
-      if (broadcast && Date.now() >= broadcast.end) void tune();
-      else playQueue(api, generation, queue, broadcast ? Math.floor((Date.now() - broadcast.start) / 1_000) : offset);
-    }
-  } catch {
-    if (generation === state.generation) {
-      state.queuedVideo = null;
-      showNoSignal('youtubeUnavailable');
-    }
+  if (queue[0].source !== 'archive') void loadYouTube().catch(() => {});
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  if (generation === state.generation) {
+    if (broadcast && Date.now() >= broadcast.end) void tune();
+    else void playQueue(generation, queue, offset, false, broadcast?.start);
   }
 }
 
-function playQueue(api, generation, queue, startAt = null, played = false) {
+async function playQueue(generation, queue, startAt = null, played = false, broadcastStart) {
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
@@ -632,30 +627,16 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
   const visibleWidth = Math.max(0, Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0));
   const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
   const autoplay = visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
-  const iframe = document.createElement('iframe');
-  const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
-  embedUrl.search = new URLSearchParams({
-    enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
-    autoplay: Number(autoplay), controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
-    mute: 1,
-  });
-  const start = startAt ?? (duration > 4 ? randomPosition(duration) : 0);
-  if (start > 0) embedUrl.searchParams.set('start', start);
-  iframe.title = `${video.title} — YouTube`;
-  iframe.tabIndex = -1;
-  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  iframe.src = embedUrl.href;
-  slot.append(iframe);
-
+  const start = startAt ?? (duration === null ? null : duration > 4 ? randomPosition(duration) : 0);
+  const livePosition = () => broadcastStart === undefined ? start : Math.max(0, Math.floor((Date.now() - broadcastStart) / 1_000));
   let player;
   const current = () => generation === state.generation && state.player === player;
   reloadPicture = () => {
     if (!current() || state.menuOpen || screenText.type !== 'player') return;
     const position = player.getCurrentTime();
-    clearPlayer();
-    playQueue(api, generation, queue, Number.isFinite(position) ? Math.floor(position) : start, played);
+    void playQueue(generation, queue, Number.isFinite(position) ? Math.floor(position) : start, played);
   };
-  const next = (failure = false) => {
+  const next = (failure = false, reason = 'noChannelVideos') => {
     if (!current()) return;
     const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
     const hasFinished = played || !failure;
@@ -679,7 +660,7 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
     }
     clearPlayer();
     if (!upcoming.length) {
-      showNoSignal(hasFinished ? 'programmeEnded' : 'noChannelVideos');
+      showNoSignal(hasFinished ? 'programmeEnded' : reason);
       return;
     }
     state.queuedVideo = upcoming[0];
@@ -687,7 +668,7 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
     state.timer = setTimeout(() => {
       if (generation === state.generation) {
         const nextStart = failure && startAt === null ? null : 0;
-        playQueue(api, generation, upcoming, nextStart, hasFinished);
+        void playQueue(generation, upcoming, nextStart, hasFinished);
       }
     }, 350);
   };
@@ -704,6 +685,47 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
     }
     syncScreen();
   };
+  const revealVideo = () => {
+    stopWaiting();
+    state.playing = true;
+    state.needsPlayback = false;
+    screenText.video = video;
+    setScreenType('player');
+    syncPlayerSound();
+    renderScreenText();
+  };
+  if (video.source === 'archive') {
+    player = mountArchive(video, {
+      livePosition, randomPosition, autoplay, current, next, revealVideo, showPlaybackButton,
+    });
+    state.player = player;
+    return;
+  }
+  let api;
+  try {
+    api = await loadYouTube();
+  } catch {
+    if (generation === state.generation && state.video === video) {
+      player = state.player;
+      next(true, 'youtubeUnavailable');
+    }
+    return;
+  }
+  if (generation !== state.generation || state.video !== video) return;
+  const iframe = document.createElement('iframe');
+  const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
+  embedUrl.search = new URLSearchParams({
+    enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
+    autoplay: Number(autoplay), controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3,
+    mute: 1,
+  });
+  const position = livePosition();
+  if (position > 0) embedUrl.searchParams.set('start', position);
+  iframe.title = `${video.title} — YouTube`;
+  iframe.tabIndex = -1;
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.src = embedUrl.href;
+  slot.append(iframe);
   let seekPending = startAt === null && duration === null;
   let captionsConfigured = false;
   const setCaptionsDefault = (target) => {
@@ -711,12 +733,6 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
     if (captionsConfigured || !target.getOptions('captions')?.includes('track')) return;
     captionsConfigured = true;
     target.setOption('captions', 'track', {});
-  };
-  const revealVideo = () => {
-    screenText.video = video;
-    setScreenType('player');
-    syncPlayerSound();
-    renderScreenText();
   };
   const onPlaying = (target) => {
     if (state.menuOpen) {
@@ -809,10 +825,95 @@ function playQueue(api, generation, queue, startAt = null, played = false) {
   state.timer = setTimeout(() => next(true), 18_000);
 }
 
+function mountArchive(video, { livePosition, randomPosition, autoplay, current, next, revealVideo, showPlaybackButton }) {
+  const media = document.createElement('video');
+  media.playsInline = true;
+  media.muted = true;
+  media.preload = 'auto';
+  media.setAttribute('aria-label', video.title);
+  const failed = () => next(true, 'archiveUnavailable');
+  const waitForPicture = () => {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(failed, 18_000);
+  };
+  const playVideo = () => {
+    if (!current()) return;
+    waitForPicture();
+    media.play().catch((error) => {
+      if (!current() || state.menuOpen || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') showPlaybackButton();
+      else failed();
+    });
+  };
+  media.addEventListener('loadedmetadata', () => {
+    if (!current()) return;
+    state.playerReady = true;
+    if (Number.isFinite(media.duration) && media.duration > 0) {
+      const position = livePosition() ?? (media.duration > 4 ? randomPosition(media.duration) : 0);
+      if (position > 0) media.currentTime = Math.min(position, Math.max(0, media.duration - .25));
+    }
+    if (!autoplay) showPlaybackButton();
+    else if (state.menuOpen) {
+      clearTimeout(state.timer);
+      state.resumeAfterMenu = true;
+    } else playVideo();
+  }, { once: true });
+  media.addEventListener('playing', () => {
+    if (!current()) return;
+    if (state.menuOpen) {
+      state.resumeAfterMenu = true;
+      media.pause();
+    } else if (screenText.type !== 'player' || state.needsPlayback) revealVideo();
+    else {
+      state.playing = true;
+      clearTimeout(state.timer);
+    }
+  });
+  media.addEventListener('pause', () => {
+    if (!current()) return;
+    clearTimeout(state.timer);
+    state.playing = false;
+    if (!media.ended && !state.menuOpen) showPlaybackButton();
+  });
+  media.addEventListener('waiting', () => {
+    if (current() && !state.menuOpen && !media.paused) waitForPicture();
+  });
+  media.addEventListener('ended', () => next());
+  media.addEventListener('error', failed);
+  slot.append(media);
+  if (archiveId(video.archiveItem, video.archiveFile) === video.id) {
+    media.src = archiveMediaUrl(video.archiveItem, video.archiveFile);
+    waitForPicture();
+  } else {
+    state.timer = setTimeout(failed, 0);
+  }
+  return {
+    playVideo,
+    pauseVideo: () => {
+      if (!media.paused) {
+        state.resumeAfterMenu = true;
+        media.pause();
+      }
+    },
+    getCurrentTime: () => media.currentTime,
+    mute: () => { media.muted = true; },
+    unMute: () => { media.muted = false; },
+    setVolume: (volume) => { media.volume = volume / 100; },
+    destroy: () => {
+      media.pause();
+      media.removeAttribute('src');
+      media.load();
+    },
+  };
+}
+
 function updateFeedbackLinks() {
   const video = state.video;
   const watch = $('#watch-current');
-  const watchUrl = video ? `https://www.youtube.com/watch?v=${video.id}` : '';
+  const watchKey = video?.source === 'archive' ? 'watchArchive' : 'watchCurrent';
+  const watchUrl = video ? videoWatchUrl(video) : '';
+  watch.dataset.i18n = watchKey;
+  watch.textContent = t(watchKey);
   watch.hidden = !watchUrl;
   if (watchUrl) watch.href = watchUrl;
   else watch.removeAttribute('href');

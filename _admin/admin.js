@@ -2,8 +2,9 @@
 
 (() => {
   const { lisbonTime, broadcastWindow } = window.retroSchedule;
+  const { archiveId, parseArchive, watchUrl } = window.retroVideoSource;
   const { weekdays, parseYouTube, lisbonInput, fromLisbon, validateCatalogue,
-    catalogueVersion, getPublishedCatalogue, publishCatalogue, serializeCatalogue } = window.retroAdmin;
+    catalogueVersion, getPublishedCatalogue, getArchiveMetadata, publishCatalogue, serializeCatalogue } = window.retroAdmin;
   const $ = (selector) => document.querySelector(selector);
   const workspace = $('#workspace');
   const dialog = $('#editor');
@@ -159,8 +160,8 @@
     const list = videos.slice((page - 1) * pageSize, page * pageSize).map((video) => {
       const schedule = video.schedule?.length ? 'Grelha semanal' : '';
       const metadata = [video.year, video.category, schedule].filter(Boolean).join(' · ');
-      const watch = node('a', 'text-button', 'YouTube');
-      watch.href = `https://www.youtube.com/watch?v=${video.id}`;
+      const watch = node('a', 'text-button', video.source === 'archive' ? 'Internet Archive' : 'YouTube');
+      watch.href = watchUrl(video);
       watch.target = '_blank';
       watch.rel = 'noopener';
       const scheduleButton = button('Agendar', () => editBroadcast({ channelId: channel.id, videoId: video.id }));
@@ -307,6 +308,93 @@
     return select;
   }
 
+  function archiveEditor(form, video) {
+    const { sourceUrl, archiveFile, title, year, duration } = form.elements;
+    const container = form.querySelector('[data-archive]');
+    const fileLabel = form.querySelector('[data-archive-files]');
+    const load = form.querySelector('[data-load-archive]');
+    const status = form.querySelector('[data-archive-status]');
+    let activeItem = video?.archiveItem;
+    let files = video?.source === 'archive' ? [{ name: video.archiveFile, durationSeconds: video.durationSeconds }] : [];
+    let request;
+    let chosenId = video?.id;
+
+    function renderFiles(selected = '') {
+      fileLabel.hidden = !files.length;
+      archiveFile.replaceChildren(new Option('Escolhe o ficheiro MP4', ''), ...files.map(({ name }) => new Option(name, name)));
+      archiveFile.value = files.some(({ name }) => name === selected) ? selected : files.length === 1 ? files[0].name : '';
+    }
+
+    function fillDuration() {
+      const id = archiveId(activeItem, archiveFile.value);
+      if (id !== chosenId || !duration.value) {
+        duration.value = files.find(({ name }) => name === archiveFile.value)?.durationSeconds ?? '';
+      }
+      chosenId = id;
+    }
+
+    sourceUrl.addEventListener('input', () => {
+      request?.abort();
+      load.disabled = false;
+      const reference = parseArchive(sourceUrl.value.trim());
+      container.hidden = !reference;
+      status.textContent = '';
+      if (reference?.item !== activeItem || (reference?.file && reference.file !== archiveFile.value)) {
+        files = [];
+        renderFiles();
+      }
+    });
+    archiveFile.addEventListener('change', fillDuration);
+    load.addEventListener('click', async () => {
+      const reference = parseArchive(sourceUrl.value.trim());
+      if (!reference) return;
+      request?.abort();
+      const controller = new AbortController();
+      request = controller;
+      load.disabled = true;
+      status.textContent = 'A consultar o Internet Archive…';
+      try {
+        const result = await getArchiveMetadata(reference.item, controller.signal);
+        if (controller.signal.aborted || !dialog.open || !form.isConnected) return;
+        const previous = activeItem === reference.item ? archiveFile.value : '';
+        activeItem = reference.item;
+        files = result.files;
+        renderFiles(previous || reference.file);
+        if (reference.file && !previous && !files.some(({ name }) => name === reference.file)) {
+          archiveFile.value = '';
+          status.textContent = 'O ficheiro da ligação já não está disponível. Escolhe outro MP4 público.';
+        } else {
+          status.textContent = result.license ? 'O item indica uma licença. Confirma-a na página original.'
+            : 'O item não indica uma licença.';
+        }
+        title.value ||= result.title;
+        year.value ||= result.year ?? '';
+        fillDuration();
+      } catch (error) {
+        if (!controller.signal.aborted && form.isConnected) status.textContent = error.message;
+      } finally {
+        if (request === controller) load.disabled = false;
+      }
+    });
+    if (files.length) {
+      container.hidden = false;
+      renderFiles(video.archiveFile);
+    }
+    return () => {
+      const value = sourceUrl.value.trim();
+      const reference = parseArchive(value);
+      if (!reference) {
+        const id = parseYouTube(value);
+        if (!id) throw new Error('Introduz uma ligação válida do YouTube ou do Internet Archive.');
+        return { id };
+      }
+      const file = archiveFile.value;
+      const id = reference.item === activeItem && archiveId(reference.item, file);
+      if (!id) throw new Error('Consulta o Internet Archive e escolhe um ficheiro MP4.');
+      return { id, source: 'archive', archiveItem: reference.item, archiveFile: file };
+    };
+  }
+
   function editVideo(channel, video) {
     const form = showEditor('video', video ? 'Editar vídeo' : 'Adicionar vídeo');
     const fields = form.elements;
@@ -318,7 +406,7 @@
     fillDatalist('#categories', catalogue.channels.flatMap(({ videos }) => videos.map(({ category }) => category)));
     fillDatalist('#video-series', channel.videos.map(({ series }) => series));
     if (video) {
-      fields.youtube.value = video.id;
+      fields.sourceUrl.value = video.source === 'archive' ? watchUrl(video) : video.id;
       fields.title.value = video.title;
       fields.year.value = video.year;
       fields.category.value = video.category;
@@ -328,20 +416,26 @@
       fields.publisherUrl.value = video.publisher?.url ?? '';
       for (const rule of video.schedule ?? []) addRule(rules, rule);
     }
+    const readSource = archiveEditor(form, video);
     form.querySelector('[data-add-rule]').addEventListener('click', () => {
       if (Object.keys(catalogue.periods).length) addRule(rules).focus();
     });
     form.addEventListener('submit', () => formAction(form, () => {
-      const id = parseYouTube(fields.youtube.value.trim());
-      if (!id) throw new Error('Introduz um ID ou uma ligação de vídeo do YouTube válida.');
+      const source = readSource();
+      const { id } = source;
       const schedule = Array.from(rules.children, (rule) => ({
         period: rule.querySelector('select').value,
         days: [...rule.querySelectorAll('input:checked')].map(({ value }) => value),
       }));
       if (schedule.some(({ days }) => !days.length)) throw new Error('Seleciona pelo menos um dia em cada horário semanal.');
       const values = {
-        ...video, id, title: fields.title.value.trim(), year: Number(fields.year.value), category: fields.category.value.trim(),
+        ...video, ...source, title: fields.title.value.trim(), year: Number(fields.year.value), category: fields.category.value.trim(),
       };
+      if (!source.source) {
+        delete values.source;
+        delete values.archiveItem;
+        delete values.archiveFile;
+      }
       const publisher = fields.publisher.value.trim();
       const publisherUrl = fields.publisherUrl.value.trim();
       const optional = {
@@ -380,7 +474,7 @@
         target.videos = target.videos.filter(({ id }) => id !== video.id);
       });
     });
-    (video ? fields.title : fields.youtube).focus();
+    (video ? fields.title : fields.sourceUrl).focus();
   }
 
   function editBroadcast({ channelId, entry, videoId = entry?.videoId } = {}) {

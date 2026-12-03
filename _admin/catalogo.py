@@ -28,6 +28,7 @@ def git(directory, *args, check=True):
     try:
         result = subprocess.run(
             ["git", "-C", str(directory), *args], env=env, capture_output=True, timeout=60,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except FileNotFoundError as error:
         raise GitError("Instala o Git para abrir o catálogo.") from error

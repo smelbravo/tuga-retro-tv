@@ -7,9 +7,11 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from catalogo import Catalogue, CatalogueConflict, GitError, version
+from desktop_catalogue import validate
+from internet_archive import item_metadata
 
 
 ADMIN = Path(__file__).resolve().parent
@@ -23,7 +25,7 @@ PANEL_FILES = {
 PANEL_FILES.update({
     name: SITE / name
     for name in (
-        "schedule.js", "style.css", "favicon.png",
+        "schedule.js", "video-source.js", "style.css", "favicon.png",
         "fonts/vt323.woff2", "fonts/barlow-condensed-700.woff2",
         "fonts/barlow-condensed-800.woff2",
     )
@@ -47,6 +49,14 @@ class AdminHandler(SimpleHTTPRequestHandler):
                 self.respond(200, data, version(data))
             except (GitError, OSError) as error:
                 self.respond_json(502, {"error": str(error)})
+        elif route == "archive-metadata":
+            item = parse_qs(urlsplit(self.path).query).get("item", [""])[0]
+            try:
+                self.respond_json(200, item_metadata(item))
+            except ValueError as error:
+                self.respond_json(400, {"error": str(error)})
+            except OSError as error:
+                self.respond_json(502, {"error": str(error)})
         elif route in PANEL_FILES:
             return super().send_head()
         else:
@@ -65,12 +75,9 @@ class AdminHandler(SimpleHTTPRequestHandler):
             if self.headers.get_content_type() != "application/json" or not 0 < length <= 16_000_000:
                 raise ValueError()
             data = self.rfile.read(length)
-            payload = json.loads(data)
-            if (not isinstance(payload, dict) or not isinstance(payload.get("channels"), list)
-                    or not isinstance(payload.get("modes"), list) or not isinstance(payload.get("periods"), dict)):
-                raise ValueError()
-        except ValueError:
-            self.respond_json(400, {"error": "Catálogo inválido."})
+            validate(json.loads(data))
+        except ValueError as error:
+            self.respond_json(400, {"error": str(error) or "Catálogo inválido."})
             return
         try:
             result = self.server.catalogue.publish(self.headers.get("If-Match"), data)

@@ -18,12 +18,12 @@ Tuga Retro TV is a browser-based simulation of Portuguese television from the 19
 - The **Schedule** link on the home page opens a separate guide to the next seven days of programming in Lisbon time. Select a day and time slot to see the stations, examples from the regular rotation, and any marathons. The current slot links directly to each station in Live mode.
 - Tuning joins the programme in progress. The TV skips failed embeds and tunes to the next channel with programming when the current channel’s regular queue ends.
 - European Portuguese and English interfaces. Choose a language on the home page or in **Menu → Picture and sound**. The video catalogue stays in Portuguese.
-- **CH+**, **CH−**, the up and down arrow keys, and swiping on the screen, frame or status strip change channels within the active mode. If only one channel is available, the same controls change videos. Select a station directly under **Channels**. Open **Menu → About → Watch on YouTube** to view the current video on YouTube.
+- **CH+**, **CH−**, the up and down arrow keys, and swiping on the screen, frame or status strip change channels within the active mode. If only one channel is available, the same controls change videos. Select a station directly under **Channels**. Open **Menu → About** to watch the current video on YouTube or the Internet Archive.
 - Video suggestions and fault reports open pre-filled drafts in GitHub Issues.
 
 ### Technology
 
-HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame Player API. Runs on a static host with no build step. The phone remote uses WebRTC data channels and PeerJS Cloud for signaling. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) · [PeerJS Cloud](https://peerjs.com/server/cloud)
+HTML, CSS, vanilla JavaScript and a JSON catalogue. The TV uses the official YouTube IFrame Player API and plays public Internet Archive MP4s using HTML video. Runs on a static host with no build step. The phone remote uses WebRTC data channels and PeerJS Cloud for signaling. [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) · [Internet Archive API](https://archive.org/developers/md-read.html) · [PeerJS Cloud](https://peerjs.com/server/cloud)
 
 ### Screenshots
 
@@ -37,13 +37,15 @@ HTML, CSS, vanilla JavaScript, a JSON catalogue and the official YouTube IFrame 
 
 1. Open the project directory in a terminal. To obtain a copy from GitHub, run `git clone https://github.com/tugaretrotv/tugaretrotv.github.io.git tuga-retro-tv` and then `cd tuga-retro-tv`.
 2. Start a local HTTP server with `python -m http.server 8000 --bind 127.0.0.1`. If your Python command is `python3` or `py`, use that in place of `python`.
-3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for YouTube playback.
+3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for playback.
 
 ### Manage the catalogue on your computer
 
 On Windows, double-click **Abrir painel.cmd** in the `_admin` folder. You can also run `python _admin/abrir.py` from the project directory. The launcher opens the panel using a private link for this session. Close the launcher window to end that session. GitHub Pages excludes the panel from the public site.
 
-Select a channel to add a YouTube video, edit its details or schedule it in the weekly Live rotation. **Programação** lets you set up a one-off broadcast on a channel. Enter the start time in mainland Portugal time and set the video's duration in the catalogue. The programme appears in the public guide for its day and takes precedence over the channel’s rotation and marathons while it runs.
+For the Windows desktop app, double-click **Abrir app.cmd** in the same folder. It opens its own window and requires Python 3.11 or newer with Tkinter, plus Git. The app and browser panel use the same published catalogue and keep local drafts separately. You can use JSON export and import to move a draft between them.
+
+Select a channel to add a YouTube or Internet Archive video. In either admin panel, paste an Internet Archive item or MP4 link and select **Consultar Internet Archive**. Choose the file and review the title, year and duration filled in from the metadata. **Programação** lets you set up a one-off broadcast on a channel. Enter the start time in mainland Portugal time and set the video's duration in the catalogue. The programme takes precedence over the channel’s rotation and marathons while it runs.
 
 The panel loads the catalogue from `main` in [the main repository](https://github.com/tugaretrotv/tugaretrotv.github.io) and saves drafts in the current browser. In **Publicação**, export `videos.json` or publish using your existing Git sign-in with write access to both repositories. The panel checks the source version and pushes the same commit to both `main` branches. It runs Git in a temporary checkout. Pull from the main repository to bring a local copy up to date.
 
@@ -53,6 +55,7 @@ Edit [videos.json](videos.json). The catalogue order sets the zapping order.
 
 - **Channel.** Add an object to `channels` with a unique `id`, a display `number`, a `name` and a `videos` array.
 - **Video.** Add an object to the channel's `videos` array with the 11-character YouTube `id`, `title`, `year` and `category`. Use the original release year or the premiere year for episodes grouped by series. Check for existing IDs and other uploads of the same episode or opening. Choose versions with European Portuguese audio and embedding enabled. Add `publisher.name` and `publisher.url` to list the uploader in the credits. The optional `durationSeconds` field lets the TV start at the tuning point immediately.
+- **Internet Archive video.** Set `source` to `"archive"`, `archiveItem` to the item identifier and `archiveFile` to the exact public MP4 filename. Set `id` to `archive:<item>/<file>` using the unencoded values. Include the same title, year, category, duration and credit fields as for a YouTube video.
 - **Schedule.** Add one or more `schedule` entries with a `period` defined in `periods` and `days` chosen from `seg`, `ter`, `qua`, `qui`, `sex`, `sab` and `dom` (Monday to Sunday). Periods are pairs of minutes since midnight, with an inclusive start and an exclusive end. For example, `[360, 720]` means 06:00–12:00. A period that crosses midnight belongs to the day it starts. Videos without a schedule can play in the other modes.
 - **Marathon.** Add an entry to the channel's `marathons` array with the weekday in `day`, the matching first broadcast date in `startDate` (YYYY-MM-DD), and an ordered list of series IDs in `series`. On that weekday, the marathon takes over the channel in Live from midnight. Give each episode a matching `series` ID and its `durationSeconds`, then put episodes in order in `videos`. A marathon longer than 24 hours resumes at the next episode or point in the same episode on the following week's broadcast day.
 - **Mode.** Add an object to `modes` with a unique `id` and a Portuguese `label`. Add `labelEn` for the English interface. Set `categories` to filter the catalogue and `schedule: true` to apply the timetable. The first entry is the default mode.
@@ -97,7 +100,7 @@ VT323 and Barlow Condensed are served with the site under the SIL Open Font Lice
 
 ### Legal notice
 
-Tuga Retro TV is an independent project with no affiliation with the broadcasters or YouTube. Videos are embedded using the official YouTube player. This project does not host, download or re-upload them. Rights to the videos, programmes and trademarks belong to their respective owners. Availability depends on the uploader's settings and YouTube. Use **Reportar vídeo** on the site to flag a problem. [YouTube Terms of Service](https://www.youtube.com/t/terms)
+Tuga Retro TV is an independent project. Videos play directly from YouTube and the Internet Archive. Rights to the videos, programmes and trademarks belong to their respective owners. Availability depends on the uploader and hosting service. Use **Reportar vídeo** on the site to flag a problem. [YouTube Terms of Service](https://www.youtube.com/t/terms) · [Internet Archive rights guidance](https://help.archive.org/help/rights/)
 
 ---
 
@@ -119,12 +122,12 @@ A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 q
 - A ligação **Programação** na página inicial abre uma grelha dos próximos sete dias à hora de Lisboa. Escolhe um dia e um horário para ver os canais, exemplos da programação regular e as maratonas. O horário atual permite sintonizar diretamente cada estação em Em direto.
 - Ao sintonizar, apanhas a emissão em curso. A televisão salta as incorporações que falham e sintoniza o canal seguinte com programação quando termina a fila regular do canal atual.
 - Interface em português de Portugal e inglês. Escolhe o idioma na página inicial ou em **Menu → Imagem e som**. O catálogo de vídeos fica em português.
-- Usa **CH+**, **CH−**, as setas para cima e para baixo ou desliza no ecrã, na moldura ou na faixa de estado para mudar de canal no modo ativo. Se só houver um canal disponível, os mesmos controlos mudam de vídeo. Escolhe uma emissora diretamente em **Canais**. Abre **Menu → Informações → Ver no YouTube** para ver o vídeo atual no YouTube.
+- Usa **CH+**, **CH−**, as setas para cima e para baixo ou desliza no ecrã, na moldura ou na faixa de estado para mudar de canal no modo ativo. Se só houver um canal disponível, os mesmos controlos mudam de vídeo. Escolhe uma emissora diretamente em **Canais**. Abre **Menu → Informações** para veres o vídeo atual no YouTube ou no Internet Archive.
 - As sugestões de vídeos e os relatos de problemas abrem rascunhos pré-preenchidos no GitHub Issues.
 
 ### Tecnologias
 
-HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame Player. Funciona em alojamento estático, sem compilação. O comando usa canais de dados WebRTC e o PeerJS Cloud para estabelecer a ligação. [API YouTube IFrame](https://developers.google.com/youtube/iframe_api_reference) · [PeerJS Cloud](https://peerjs.com/server/cloud)
+HTML, CSS, JavaScript simples e um catálogo JSON. A TV usa a API oficial YouTube IFrame Player e reproduz os MP4 públicos do Internet Archive com o leitor de vídeo HTML. Funciona em alojamento estático, sem compilação. O comando usa canais de dados WebRTC e o PeerJS Cloud para estabelecer a ligação. [API YouTube IFrame](https://developers.google.com/youtube/iframe_api_reference) · [API do Internet Archive](https://archive.org/developers/md-read.html) · [PeerJS Cloud](https://peerjs.com/server/cloud)
 
 ### Capturas de ecrã
 
@@ -138,13 +141,15 @@ HTML, CSS, JavaScript simples, um catálogo JSON e a API oficial YouTube IFrame 
 
 1. Abre a pasta do projeto num terminal. Para obteres uma cópia a partir do GitHub, corre `git clone https://github.com/tugaretrotv/tugaretrotv.github.io.git tuga-retro-tv` e depois `cd tuga-retro-tv`.
 2. Inicia um servidor HTTP local com `python -m http.server 8000 --bind 127.0.0.1`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
-3. Abre [http://localhost:8000](http://localhost:8000). A reprodução do YouTube precisa de uma ligação à Internet.
+3. Abre [http://localhost:8000](http://localhost:8000). A reprodução de vídeos precisa de uma ligação à Internet.
 
 ### Gerir o catálogo no teu computador
 
 No Windows, abre **Abrir painel.cmd** na pasta `_admin` com um duplo clique. Também podes correr `python _admin/abrir.py` na pasta do projeto. O lançador abre o painel com uma ligação privada para essa sessão. Fecha a janela do lançador para terminares a sessão. O GitHub Pages exclui o painel do site público.
 
-Escolhe um canal para adicionar um vídeo do YouTube, editar os seus dados ou incluí-lo na rotação semanal de Em direto. Em **Programação**, podes marcar uma emissão pontual num canal. Indica a hora de início em Portugal continental e preenche a duração do vídeo no catálogo. A emissão aparece na grelha pública para esse dia e tem prioridade sobre a rotação e as maratonas enquanto estiver no ar.
+Para usar a aplicação de secretária no Windows, abre **Abrir app.cmd** na mesma pasta. Abre numa janela própria e usa Python 3.11 ou superior com Tkinter, além do Git. A aplicação e o painel no navegador leem o mesmo catálogo publicado e guardam os rascunhos em separado. Podes usar a exportação e a importação de JSON para passar um rascunho entre os dois.
+
+Escolhe um canal para adicionar um vídeo do YouTube ou do Internet Archive. Em qualquer um dos painéis, cola a ligação do item ou do MP4 e carrega em **Consultar Internet Archive**. Escolhe o ficheiro e revê o título, o ano e a duração preenchidos a partir dos metadados. Em **Programação**, podes marcar uma emissão pontual. Indica a hora de início em Portugal continental e preenche a duração do vídeo no catálogo. A emissão tem prioridade sobre a rotação e as maratonas enquanto estiver no ar.
 
 O painel carrega o catálogo da `main` do [repositório principal](https://github.com/tugaretrotv/tugaretrotv.github.io) e guarda os rascunhos no navegador atual. Em **Publicação**, podes exportar o `videos.json` ou publicar com a tua sessão Git, desde que tenha acesso de escrita aos dois repositórios. O painel confirma a versão do catálogo e envia o mesmo commit para as duas branches `main`. As operações Git correm numa cópia temporária. Para atualizares a tua cópia local, faz pull a partir do principal.
 
@@ -154,6 +159,7 @@ Edita o ficheiro [videos.json](videos.json). A ordem do catálogo define a ordem
 
 - **Canal.** Acrescenta um objeto a `channels` com um `id` único, um número de apresentação em `number`, um nome em `name` e uma lista `videos`.
 - **Vídeo.** Acrescenta um objeto à lista `videos` do canal com o `id` de 11 caracteres do YouTube, o título em `title`, o ano em `year` e a categoria em `category`. Usa o ano de lançamento original ou o de estreia para episódios agrupados por série. Verifica se o ID, o episódio ou o genérico já está no catálogo. Escolhe versões com áudio em português de Portugal e incorporação autorizada. Preenche `publisher.name` e `publisher.url` para identificar nos créditos o canal que publicou o vídeo. O campo opcional `durationSeconds` permite arrancar logo no ponto de sintonização.
+- **Vídeo do Internet Archive.** Usa `"archive"` em `source`, o identificador do item em `archiveItem` e o nome exato do MP4 público em `archiveFile`. Preenche `id` com `archive:<item>/<file>` sem codificar os valores. Usa os mesmos campos de título, ano, categoria, duração e créditos que num vídeo do YouTube.
 - **Grelha.** Acrescenta uma ou mais entradas a `schedule` com um `period` definido em `periods` e escolhe os `days` entre `seg`, `ter`, `qua`, `qui`, `sex`, `sab` e `dom`. Cada período é um par de valores em minutos desde a meia-noite, com início incluído e fim excluído. Por exemplo, `[360, 720]` corresponde a 06:00–12:00. Um período que atravessa a meia-noite pertence ao dia em que começa. Os vídeos sem grelha podem ser reproduzidos nos outros modos.
 - **Maratona.** Acrescenta uma entrada a `marathons` no canal com o dia da semana em `day`, a data da primeira emissão nesse dia em `startDate` (AAAA-MM-DD) e a lista ordenada de IDs das séries em `series`. Nesse dia da semana, a maratona ocupa o canal em Em direto a partir da meia-noite. Dá a cada episódio o ID da série em `series` e a duração em `durationSeconds`, e ordena os episódios em `videos`. Se a maratona durar mais de 24 horas, retoma no episódio seguinte ou no mesmo ponto do episódio na emissão da semana seguinte.
 - **Modo.** Acrescenta um objeto a `modes` com um `id` único e um nome em português em `label`. Acrescenta `labelEn` para a interface em inglês. Preenche `categories` para filtrar o catálogo e usa `schedule: true` para aplicar a grelha. A primeira entrada é o modo predefinido.
@@ -198,4 +204,4 @@ As fontes VT323 e Barlow Condensed são servidas com o site ao abrigo da SIL Ope
 
 ### Aviso legal
 
-A Tuga Retro TV é um projeto independente, sem afiliação às emissoras ou ao YouTube. Os vídeos são incorporados através do leitor oficial do YouTube. O projeto não aloja, descarrega nem republica vídeos. Os direitos sobre os vídeos, programas e marcas pertencem aos respetivos titulares. A disponibilidade depende das definições de quem publicou o vídeo e do YouTube. Usa **Reportar vídeo** no site para assinalar um problema. [Termos de Serviço do YouTube](https://www.youtube.com/t/terms)
+A Tuga Retro TV é um projeto independente. Os vídeos são reproduzidos diretamente a partir do YouTube e do Internet Archive. Os direitos sobre os vídeos, programas e marcas pertencem aos respetivos titulares. A disponibilidade depende de quem publicou o vídeo e do serviço que o aloja. Usa **Reportar vídeo** no site para assinalar um problema. [Termos de Serviço do YouTube](https://www.youtube.com/t/terms) · [Guia de direitos do Internet Archive](https://help.archive.org/help/rights/)

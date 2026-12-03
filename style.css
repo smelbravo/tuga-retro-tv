@@ -337,6 +337,15 @@ a { color: inherit; }
   overflow: hidden;
   background: #000;
 }
+.player-slot video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  pointer-events: none;
+}
+
 /* Centre the picture while placing the player's top and bottom chrome outside the glass. */
 .player-slot iframe {
   position: absolute;

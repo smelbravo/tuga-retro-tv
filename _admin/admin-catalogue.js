@@ -2,6 +2,7 @@
 
 (() => {
   const { lisbonTime, broadcastWindow } = window.retroSchedule;
+  const { archiveId } = window.retroVideoSource;
   const weekdays = ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'];
   const youtubeId = /^[A-Za-z0-9_-]{11}$/;
   const channelId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -93,7 +94,10 @@
       requireValue(object(channel) && text(channel.name) && text(channel.id) && channelId.test(channel.id)
         && positive(channel.number) && Array.isArray(channel.videos), 'Há um canal com nome, número, identificador ou lista de vídeos inválidos.');
       for (const video of channel.videos) {
-        requireValue(object(video) && text(video.id) && youtubeId.test(video.id) && text(video.title)
+        const source = video?.source;
+        const validId = source === 'archive' ? video.id === archiveId(video.archiveItem, video.archiveFile)
+          : (source === undefined || source === 'youtube') && youtubeId.test(video?.id);
+        requireValue(object(video) && text(video.id) && validId && text(video.title)
           && positive(video.year) && text(video.category), `Há um vídeo com dados inválidos em ${channel.name}.`);
         requireValue(video.durationSeconds === undefined || (positive(video.durationSeconds) && video.durationSeconds <= 604800),
           `A duração de “${video.title}” tem de estar entre 1 e 604800 segundos.`);
@@ -135,6 +139,13 @@
     return { catalogue: validateCatalogue(catalogue), version: response.headers.get('ETag') };
   }
 
+  async function getArchiveMetadata(item, signal) {
+    const response = await fetch(`./archive-metadata?${new URLSearchParams({ item })}`, { signal });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error ?? `HTTP ${response.status}`);
+    return result;
+  }
+
   async function publishCatalogue(baseVersion, catalogue) {
     const response = await fetch('./publish', {
       method: 'POST',
@@ -151,5 +162,5 @@
   }
 
   window.retroAdmin = { weekdays, parseYouTube, lisbonInput, fromLisbon, validateCatalogue,
-    catalogueVersion, getPublishedCatalogue, publishCatalogue, serializeCatalogue };
+    catalogueVersion, getPublishedCatalogue, getArchiveMetadata, publishCatalogue, serializeCatalogue };
 })();

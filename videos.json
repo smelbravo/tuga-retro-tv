@@ -15939,6 +15939,49 @@
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         }
       ]
+    },
+    {
+      "id": "arquivo-portugues",
+      "number": 11,
+      "name": "Arquivo Português",
+      "videos": [
+        {
+          "id": "archive:capelinhos_simas/capelinhos_simas_512kb.mp4",
+          "source": "archive",
+          "archiveItem": "capelinhos_simas",
+          "archiveFile": "capelinhos_simas_512kb.mp4",
+          "durationSeconds": 320,
+          "title": "Erupção do Vulcão dos Capelinhos — filmagem em 8 mm",
+          "year": 1957,
+          "category": "programa",
+          "publisher": { "name": "Alzira Neves Simas", "url": "https://archive.org/details/capelinhos_simas" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha" }]
+        },
+        {
+          "id": "archive:antonwithagenLisboaharbour/haven_512kb.mp4",
+          "source": "archive",
+          "archiveItem": "antonwithagenLisboaharbour",
+          "archiveFile": "haven_512kb.mp4",
+          "durationSeconds": 125,
+          "title": "Porto de Lisboa — filmagem de 2002",
+          "year": 2002,
+          "category": "programa",
+          "publisher": { "name": "Anton Withagen", "url": "https://archive.org/details/antonwithagenLisboaharbour" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
+        },
+        {
+          "id": "archive:luxvj/luxvj_512kb.mp4",
+          "source": "archive",
+          "archiveItem": "luxvj",
+          "archiveFile": "luxvj_512kb.mp4",
+          "durationSeconds": 268,
+          "title": "Lux VJ 4 DJs",
+          "year": 2006,
+          "category": "musica",
+          "publisher": { "name": "João Pedro Gomes", "url": "https://archive.org/details/luxvj" },
+          "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        }
+      ]
     }
   ]
 }

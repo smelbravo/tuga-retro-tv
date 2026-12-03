@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./style.css?v=14">
   <link rel="stylesheet" href="./admin.css">
   <script src="./schedule.js?v=9" defer></script>
+  <script src="./video-source.js?v=1" defer></script>
   <script src="./admin-catalogue.js" defer></script>
   <script src="./admin.js" defer></script>
 </head>
@@ -130,7 +131,12 @@
     <form class="editor-form">
       <header class="panel-heading"><div><h2 id="editor-heading"></h2><p data-editor-context></p></div><button type="button" class="button compact" data-close>Fechar</button></header>
       <div class="form-grid">
-        <label class="full">Ligação ou ID do YouTube<input name="youtube" required spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <label class="full">Ligação do YouTube ou do Internet Archive, ou ID do YouTube<input name="sourceUrl" required spellcheck="false" placeholder="https://archive.org/details/…"></label>
+        <div class="full" data-archive hidden>
+          <button type="button" class="button compact" data-load-archive>Consultar Internet Archive</button>
+          <p data-archive-status role="status"></p>
+        </div>
+        <label class="full" data-archive-files hidden>Ficheiro do Internet Archive<select name="archiveFile"></select></label>
         <label class="full">Título<input name="title" required maxlength="250"></label>
         <label>Ano<input name="year" type="number" min="1" max="9999" step="1" required></label>
         <label>Categoria<input name="category" required list="categories" maxlength="60" placeholder="Escolhe ou escreve uma categoria"></label>
@@ -157,7 +163,7 @@
       <div class="form-grid">
         <label>Canal<select name="channel" required></select></label>
         <label>Data e hora de Lisboa<input name="startsAt" type="datetime-local" required></label>
-        <label class="full">Pesquisar vídeo<input name="searchVideo" type="search" placeholder="Título ou ID do YouTube"></label>
+        <label class="full">Pesquisar vídeo<input name="searchVideo" type="search" placeholder="Título ou identificador"></label>
         <label class="full">Vídeo<select name="video" required></select></label>
       </div>
       <p class="panel-note" data-broadcast-info></p>
