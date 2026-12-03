@@ -85,9 +85,13 @@ def item_metadata(item):
     files.sort(key=lambda file: (not file["name"].lower().endswith(".ia.mp4"), file["name"].casefold()))
     date = str(metadata.get("year") or metadata.get("date") or "")
     year = re.match(r"[1-9]\d{3}(?:-|$)", date)
+    creator = metadata.get("creator")
+    names = [creator] if isinstance(creator, str) else creator if isinstance(creator, list) else []
+    credit = ", ".join(name.strip() for name in names if isinstance(name, str) and name.strip())
     return {
         "title": metadata.get("title") if isinstance(metadata.get("title"), str) else "",
         "year": int(date[:4]) if year else None,
         "files": files,
+        "credit": {"name": credit, "url": watch_url({"source": "archive", "archiveItem": item})} if credit else None,
         "license": metadata.get("licenseurl") if isinstance(metadata.get("licenseurl"), str) else None,
     }

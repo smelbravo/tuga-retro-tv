@@ -20,8 +20,22 @@
     };
   }
 
-  function activeMarathon(channel, time) {
-    return channel?.marathons?.find(({ day, startDate }) => day === time.day && time.date >= startDate) ?? null;
+  function matchesMode(video, mode) {
+    if (mode.categories?.length && !mode.categories.includes(video.category)) return false;
+    return !mode.decade || (Number.isInteger(video.year) && video.year >= mode.decade && video.year < mode.decade + 10);
+  }
+
+  function marathonVideos(channel, marathon, mode) {
+    return marathon.series.flatMap((series) => channel.videos.filter((video) =>
+      video.series === series && Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
+      && matchesMode(video, mode),
+    ));
+  }
+
+  function activeMarathon(channel, time, mode) {
+    const marathon = channel?.marathons?.find(({ day, startDate }) => day === time.day && time.date >= startDate);
+    if (marathon && mode?.decade && !marathonVideos(channel, marathon, mode).length) return null;
+    return marathon ?? null;
   }
 
   function broadcastWindow(channel, broadcast) {
@@ -37,8 +51,7 @@
       const start = Date.parse(broadcast.startsAt);
       if (!(start <= time.timestamp)) continue;
       const window = broadcastWindow(channel, broadcast);
-      if (window && time.timestamp < window.end
-        && (!mode.categories?.length || mode.categories.includes(window.video.category))) return window;
+      if (window && time.timestamp < window.end && matchesMode(window.video, mode)) return window;
     }
     return null;
   }
@@ -47,14 +60,10 @@
     if (!channel) return [];
     const broadcast = activeBroadcast(channel, time, mode);
     if (broadcast) return [broadcast.video];
-    const videos = marathon
-      ? marathon.series.flatMap((series) => channel.videos.filter((video) =>
-        video.series === series && Number.isInteger(video.durationSeconds) && video.durationSeconds > 0,
-      ))
-      : channel.videos;
-    return videos.filter((video) => {
-      if (mode.categories?.length && !mode.categories.includes(video.category)) return false;
-      if (!mode.schedule || marathon) return true;
+    if (marathon) return marathonVideos(channel, marathon, mode);
+    return channel.videos.filter((video) => {
+      if (!matchesMode(video, mode)) return false;
+      if (!mode.schedule) return true;
       return video.schedule?.some(({ days, period }) => {
         const hours = periods[period];
         if (!hours) return false;

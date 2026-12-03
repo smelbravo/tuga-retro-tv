@@ -309,7 +309,7 @@
   }
 
   function archiveEditor(form, video) {
-    const { sourceUrl, archiveFile, title, year, duration } = form.elements;
+    const { sourceUrl, archiveFile, title, year, duration, publisher, publisherUrl } = form.elements;
     const container = form.querySelector('[data-archive]');
     const fileLabel = form.querySelector('[data-archive-files]');
     const load = form.querySelector('[data-load-archive]');
@@ -318,6 +318,7 @@
     let files = video?.source === 'archive' ? [{ name: video.archiveFile, durationSeconds: video.durationSeconds }] : [];
     let request;
     let chosenId = video?.id;
+    let filledCredit;
 
     function renderFiles(selected = '') {
       fileLabel.hidden = !files.length;
@@ -339,6 +340,13 @@
       const reference = parseArchive(sourceUrl.value.trim());
       container.hidden = !reference;
       status.textContent = '';
+      if (filledCredit && reference?.item !== filledCredit.item) {
+        if (publisher.value === filledCredit.name && publisherUrl.value === filledCredit.url) {
+          publisher.value = '';
+          publisherUrl.value = '';
+        }
+        filledCredit = null;
+      }
       if (reference?.item !== activeItem || (reference?.file && reference.file !== archiveFile.value)) {
         files = [];
         renderFiles();
@@ -369,6 +377,11 @@
         }
         title.value ||= result.title;
         year.value ||= result.year ?? '';
+        if (result.credit && !publisher.value.trim() && !publisherUrl.value.trim()) {
+          publisher.value = result.credit.name;
+          publisherUrl.value = result.credit.url;
+          filledCredit = { ...result.credit, item: reference.item };
+        }
         fillDuration();
       } catch (error) {
         if (!controller.signal.aborted && form.isConnected) status.textContent = error.message;

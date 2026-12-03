@@ -491,6 +491,56 @@ a { color: inherit; }
 .tv-controls .expand-button { min-width: 36px; color: #dcf5c3; font: 600 1.04rem var(--mono); }
 .control-pair { display: grid; justify-items: center; gap: 3px; color: #eae9d5; font: 500 .58rem/1 var(--mono); letter-spacing: .11em; }
 .control-pair > div { display: flex; gap: 3px; }
+.tv-decades {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  padding: 4px;
+  border: 1px solid #252b22;
+  border-radius: 6px;
+  background: #222820;
+  box-shadow: inset 0 1px 3px #10160e, 0 1px #92978251;
+}
+.tv-decades > span {
+  padding-inline: 5px;
+  color: #d3ddc6;
+  font: .67rem/1 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.tv-decades button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 58px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid #656f5c;
+  border-radius: 4px;
+  background: linear-gradient(#485143, #313a2d);
+  color: #edf2dd;
+  font: 700 1rem/1 var(--display);
+  letter-spacing: .06em;
+}
+.tv-decades button:hover { background: #52614a; }
+.tv-decades button[aria-pressed='true'] {
+  border-color: #9dc27a;
+  background: #293d23;
+  color: #d8ffbc;
+  box-shadow: inset 0 1px 4px #0f190c;
+}
+.tv-decades button::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #839475;
+}
+.tv-decades button[aria-pressed='true']::before { background: var(--green); box-shadow: 0 0 5px #9bff6f; }
 
 .tv-menu {
   display: flex;
@@ -537,9 +587,12 @@ a { color: inherit; }
 .channel-led { width: 5px; height: 5px; flex-shrink: 0; margin-left: auto; border-radius: 50%; background: #768d6b; }
 .channel[aria-pressed='true'] .channel-led { background: var(--green); box-shadow: 0 0 6px #a7ff80; }
 .mode-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.menu-decades { min-width: 0; margin: 0 0 9px; padding: 0; border: 0; }
+.menu-decades legend { padding: 0 0 5px; }
+.decade-help { margin: 5px 0 0; color: #c9deb4; font-size: .99rem; }
 .mode-options span { cursor: pointer; }
 .mode-options input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
-.mode-options input:checked + span, .tv-menu .channel[aria-pressed='true'] { border-color: #b7e798; background: #456342; color: #f0ffe3; }
+.mode-options input:checked + span, .tv-menu :is(.channel, [data-decade])[aria-pressed='true'] { border-color: #b7e798; background: #456342; color: #f0ffe3; }
 .options button[aria-pressed='true']::before, .options button[aria-pressed='false']::before { content: ''; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #75876d; }
 .options button[aria-pressed='true']::before { background: var(--green); box-shadow: 0 0 5px #b9ff9199; }
 .sleep-control, .language-control { grid-column: 1 / -1; justify-content: space-between; text-align: left; }
@@ -549,7 +602,7 @@ a { color: inherit; }
 .cinema-heading, .cinema-close, .cinema-channels { display: none; }
 .tv.is-expanded {
   display: grid;
-  grid-template: auto minmax(0, 1fr) auto / minmax(42px, 1fr) minmax(0, 12fr) minmax(42px, 1fr);
+  grid-template: auto minmax(0, 1fr) auto auto / minmax(42px, 1fr) minmax(0, 12fr) minmax(42px, 1fr);
   align-items: stretch;
   width: 100%;
   height: 100%;
@@ -575,9 +628,10 @@ a { color: inherit; }
 }
 .cinema-close:hover, .cinema-channels button:hover { background: #283124; }
 .tv.is-expanded .tv-inset { grid-area: 2 / 2; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
-.tv.is-expanded .glass { max-width: max(200px, calc((100dvh - 79px) * 4 / 3)); max-height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #000; box-shadow: none; }
+.tv.is-expanded .glass { max-width: max(200px, calc((100dvh - 123px) * 4 / 3)); max-height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #000; box-shadow: none; }
 .tv.is-expanded .screen-art { border-radius: 0; }
 .tv.is-expanded .tv-bottom { grid-area: 3 / 2; grid-template-columns: minmax(0, 1fr) auto; min-height: 37px; }
+.tv.is-expanded .tv-decades { grid-area: 4 / 2; margin-bottom: 0; }
 .tv.is-expanded .cinema-channels { display: contents; }
 .cinema-channels button { align-self: end; justify-self: center; grid-row: 2; min-width: 41px; min-height: 40px; margin: 0 3px 10px; padding: 4px; white-space: nowrap; }
 .cinema-channels button:first-child { grid-column: 1; }
@@ -627,6 +681,8 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
   .tuner-led { width: 5px; height: 5px; flex-basis: 5px; }
   .tv-menu { border-radius: 14px / 12px; }
   .menu-grid { min-height: 0; }
+  .tv-menu:has([data-menu-page='modes']:not([hidden])) .menu-head h2 { font-size: clamp(1.05rem, 4vw, 1.5rem); }
+  .tv-menu .mode-options :is(button, span) { min-height: 30px; padding-block: 4px; }
 }
 @media (max-width: 360px) {
   .room { padding-inline: 8px; }
@@ -640,13 +696,19 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
   .tv-controls .menu-button { min-width: 42px; }
   .tv-controls .expand-button { min-width: 27px; }
   .control-pair > div { gap: 2px; }
+  .tv-menu:has([data-menu-page='modes']:not([hidden])) { padding: 7px; }
+  .tv-menu:has([data-menu-page='modes']:not([hidden])) .menu-head { margin-bottom: 5px; }
+  .menu-decades { margin-bottom: 6px; }
+  [data-menu-page='modes'] .mode-options { gap: 4px; }
+  [data-menu-page='modes'] .mode-options :is(button, span) { min-height: 28px; }
 }
 @media (max-width: 570px) and (orientation: portrait) {
-  .tv.is-expanded { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .tv.is-expanded { grid-template: auto minmax(0, 1fr) auto auto auto / minmax(0, 1fr) minmax(0, 1fr); }
   .tv.is-expanded .cinema-heading { grid-area: 1 / 1 / 2 / 3; }
   .tv.is-expanded .cinema-close { grid-area: 1 / 2; }
   .tv.is-expanded .tv-inset { grid-area: 2 / 1 / 3 / 3; }
   .tv.is-expanded .tv-bottom { grid-area: 3 / 1 / 4 / 3; }
+  .tv.is-expanded .tv-decades { grid-area: 5 / 1 / 6 / 3; }
   .cinema-channels button { grid-row: 4; margin-bottom: 5px; }
   .cinema-channels button:last-child { grid-column: 2; }
 }

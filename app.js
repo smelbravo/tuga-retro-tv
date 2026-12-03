@@ -18,6 +18,8 @@ const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
 const secondsPerDay = 86_400;
 const preferenceKey = 'tuga-retro-tv';
+const decades = [1990, 2000];
+const decadeButtons = document.querySelectorAll('[data-decade]');
 
 function readPreferences() {
   try {
@@ -30,6 +32,7 @@ function readPreferences() {
 const preferences = readPreferences();
 const state = {
   catalog: null, mode: null, channels: [], channel: null, power: false,
+  decade: decades.includes(preferences.decade) ? preferences.decade : null,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
@@ -68,20 +71,24 @@ function publishRemoteState() {
 }
 
 function rememberPreferences() {
-  const { volume, muted, retro, clock } = state;
+  const { volume, muted, retro, clock, decade } = state;
   try {
-    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock }));
+    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock, decade }));
   } catch {
     // Os comandos continuam disponíveis quando o navegador bloqueia o armazenamento local.
   }
 }
 
-function activeMarathon(channel, time) {
-  return state.mode.schedule ? scheduledMarathon(channel, time) : null;
+function tuningMode() {
+  return state.decade ? { ...state.mode, decade: state.decade } : state.mode;
 }
 
-function matchingVideos(channel, time, marathon = activeMarathon(channel, time)) {
-  return programmeVideos(channel, time, state.mode, state.catalog.periods, marathon);
+function activeMarathon(channel, time, mode = tuningMode()) {
+  return mode.schedule ? scheduledMarathon(channel, time, mode) : null;
+}
+
+function matchingVideos(channel, time, mode = tuningMode(), marathon = activeMarathon(channel, time, mode)) {
+  return programmeVideos(channel, time, mode, state.catalog.periods, marathon);
 }
 
 function scheduleSignature(videos, marathon, time, broadcast) {
@@ -150,11 +157,28 @@ function selectMode(mode) {
   tune();
 }
 
+function renderDecade() {
+  for (const button of decadeButtons) {
+    button.setAttribute('aria-pressed', Number(button.dataset.decade) === state.decade);
+  }
+}
+
+function selectDecade(decade) {
+  state.decade = state.decade === decade ? null : decade;
+  renderDecade();
+  rememberPreferences();
+  if (!state.catalog) return;
+  if (state.power) prepareStaticSound();
+  renderChannels();
+  void tune();
+}
+
 function renderChannels(time = lisbonTime()) {
-  const channels = state.catalog.channels.filter((channel) => matchingVideos(channel, time).length);
+  const mode = tuningMode();
+  const channels = state.catalog.channels.filter((channel) => matchingVideos(channel, time, mode).length);
+  if (!channels.includes(state.channel)) state.channel = channels[0] ?? null;
   if (channels.length === state.channels.length && channels.every((channel, index) => channel === state.channels[index])) return;
   state.channels = channels;
-  if (!state.channels.includes(state.channel)) state.channel = state.channels[0] ?? null;
   $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
   for (const list of [$('#channels'), $('#remote-channels')]) {
     list.replaceChildren(...state.channels.map(makeChannelButton));
@@ -466,15 +490,16 @@ function tick() {
     countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
   if (state.mode?.schedule) {
-    const broadcasts = state.catalog.channels.map((channel) => activeBroadcast(channel, time, state.mode));
+    const mode = tuningMode();
+    const broadcasts = state.catalog.channels.map((channel) => activeBroadcast(channel, time, mode));
     const minute = `${time.date}T${time.display}:${broadcasts.map((broadcast) => broadcast?.start).join(',')}`;
     if (minute === state.scheduleMinute) return;
     state.scheduleMinute = minute;
     const previousChannel = state.channel;
     renderChannels(time);
-    const marathon = activeMarathon(state.channel, time);
+    const marathon = activeMarathon(state.channel, time, mode);
     const broadcast = broadcasts[state.catalog.channels.indexOf(state.channel)];
-    const signature = scheduleSignature(matchingVideos(state.channel, time, marathon), marathon, time, broadcast);
+    const signature = scheduleSignature(matchingVideos(state.channel, time, mode, marathon), marathon, time, broadcast);
     if (state.power && (state.channel !== previousChannel || signature !== state.lastSchedule)) void tune();
   }
 }
@@ -580,12 +605,13 @@ async function tune(preferredVideo = null) {
     return;
   }
   const time = lisbonTime();
-  const marathon = activeMarathon(state.channel, time);
-  const broadcast = activeBroadcast(state.channel, time, state.mode);
-  const candidates = matchingVideos(state.channel, time, marathon);
+  const mode = tuningMode();
+  const marathon = activeMarathon(state.channel, time, mode);
+  const broadcast = activeBroadcast(state.channel, time, mode);
+  const candidates = matchingVideos(state.channel, time, mode, marathon);
   state.lastSchedule = scheduleSignature(candidates, marathon, time, broadcast);
   if (!candidates.length) {
-    showNoSignal(state.mode.schedule ? 'noSchedule' : 'noModeVideos', false);
+    showNoSignal(state.decade ? 'noDecadeVideos' : mode.schedule ? 'noSchedule' : 'noModeVideos', false);
     return;
   }
   const selected = candidates.includes(preferredVideo) ? preferredVideo : null;
@@ -643,7 +669,7 @@ async function playQueue(generation, queue, startAt = null, played = false, broa
     if (!upcoming.length && hasFinished) {
       const time = lisbonTime();
       if (state.lastSchedule.startsWith('broadcast:')) {
-        const broadcast = activeBroadcast(state.channel, time, state.mode);
+        const broadcast = activeBroadcast(state.channel, time, tuningMode());
         if (broadcast && `broadcast:${broadcast.start}` === state.lastSchedule) {
           clearPlayer();
           showNoSignal('programmeEnded');
@@ -933,13 +959,15 @@ function updateFeedbackLinks() {
 }
 
 function renderCredits() {
-  const publishers = new Map();
-  for (const { videos } of state.catalog.channels) {
-    for (const { publisher } of videos) {
-      if (publisher) publishers.set(publisher.name, publisher.url);
+  const credits = new Map();
+  for (const { videos } of state.catalog?.channels ?? []) {
+    for (const video of videos) {
+      const { name, url } = video.publisher ?? { name: video.title, url: videoWatchUrl(video) };
+      credits.set(`${name}\n${url}`, { name, url });
     }
   }
-  for (const [name, url] of [...publishers].sort(([a], [b]) => a.localeCompare(b, 'pt-PT'))) {
+  const sorted = [...credits.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-PT'));
+  $('#credit-list').replaceChildren(...sorted.map(({ name, url }) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
@@ -947,8 +975,8 @@ function renderCredits() {
     link.rel = 'noopener noreferrer';
     link.textContent = name;
     item.append(link);
-    $('#credit-list').append(item);
-  }
+    return item;
+  }));
 }
 
 const exitButton = $('.cinema-close');
@@ -1036,6 +1064,10 @@ window.retroTV = {
 for (const button of document.querySelectorAll('[data-command]')) {
   button.addEventListener('click', commands[button.dataset.command]);
 }
+for (const button of decadeButtons) {
+  button.addEventListener('click', () => selectDecade(Number(button.dataset.decade)));
+}
+renderDecade();
 screenAction.addEventListener('click', () => {
   $('.tv-power').focus({ preventScroll: true });
   if (screenAction.dataset.action === 'power') commands.power();
@@ -1066,7 +1098,10 @@ autoplayRetry.addEventListener('click', () => {
   state.player.playVideo();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
-  trigger.addEventListener('click', () => document.getElementById(trigger.dataset.dialog).showModal());
+  trigger.addEventListener('click', () => {
+    if (trigger.dataset.dialog === 'credits-dialog') renderCredits();
+    document.getElementById(trigger.dataset.dialog).showModal();
+  });
 }
 
 const shortcuts = {

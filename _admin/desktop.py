@@ -430,7 +430,8 @@ class Desktop:
             data["channels"] = [item for item in data["channels"] if item["id"] != channel["id"]]
             self.safely(lambda: self.change(data))
 
-    def archive_fields(self, form, video, source, title, year, duration):
+    def archive_fields(self, form, video, source, title, year, duration, credit_fields):
+        publisher, publisher_url = credit_fields
         controls = ttk.Frame(form.frame)
         controls.grid(row=form.row, column=1, sticky="ew", pady=(0, 4))
         form.row += 1
@@ -444,6 +445,7 @@ class Desktop:
         active_files = ({video["archiveFile"]: video.get("durationSeconds")} if video.get("source") == "archive" else {})
         chosen_id = video.get("id")
         pending = None
+        filled_credit = None
 
         def display_files(preferred=""):
             file_select.configure(values=list(active_files))
@@ -462,6 +464,7 @@ class Desktop:
             chosen_id = identifier
 
         def refresh(*_):
+            nonlocal filled_credit
             reference = parse_archive(source.get())
             lookup.configure(state="normal" if pending is None else "disabled")
             if reference:
@@ -469,12 +472,18 @@ class Desktop:
             else:
                 controls.grid_remove()
             notice.set("")
+            if filled_credit and (not reference or reference[0] != filled_credit[0]):
+                _, name, url = filled_credit
+                if publisher.get() == name and publisher_url.get() == url:
+                    publisher.set("")
+                    publisher_url.set("")
+                filled_credit = None
             if not reference or reference[0] != active_item or (reference[1] and reference[1] != file.get()):
                 active_files.clear()
             display_files(file.get())
 
         def complete(reference):
-            nonlocal pending, active_item, active_files
+            nonlocal pending, active_item, active_files, filled_credit
             if not form.window.winfo_exists():
                 return
             if not pending.done():
@@ -504,6 +513,11 @@ class Desktop:
                 title.set(result["title"])
             if not year.get().strip() and result["year"]:
                 year.set(result["year"])
+            credit = result.get("credit")
+            if credit and not publisher.get().strip() and not publisher_url.get().strip():
+                publisher.set(credit["name"])
+                publisher_url.set(credit["url"])
+                filled_credit = (item, credit["name"], credit["url"])
             select_file()
 
         def load():
@@ -550,11 +564,11 @@ class Desktop:
         categories = sorted({item["category"] for item in self.catalogue["channels"] for item in item["videos"]})
         category, _ = form.field("Categoria", video.get("category", ""), categories)
         duration, _ = form.field("Duração em segundos", video.get("durationSeconds", ""))
-        read_source = self.archive_fields(form, video, source, title, year, duration)
         series, _ = form.field("Série", video.get("series", ""))
         credit = video.get("publisher", {})
         publisher, _ = form.field("Nome nos créditos", credit.get("name", ""))
         publisher_url, _ = form.field("Ligação para os créditos", credit.get("url", ""))
+        read_source = self.archive_fields(form, video, source, title, year, duration, (publisher, publisher_url))
         weekly = ttk.LabelFrame(form.frame, text="Grelha semanal", padding=8)
         weekly.grid(row=form.row, column=0, columnspan=2, sticky="ew", pady=(10, 0))
         form.row += 1
