@@ -111,7 +111,7 @@
       requireValue(unique(channel.videos.map(({ id }) => id)), `Já existe um vídeo com esse ID em ${channel.name}.`);
       if (channel.marathons !== undefined) {
         requireValue(Array.isArray(channel.marathons) && channel.marathons.every((marathon) =>
-          object(marathon) && dateOnly.test(marathon.startDate)
+          object(marathon) && (marathon.title === undefined || text(marathon.title)) && dateOnly.test(marathon.startDate)
           && Number.isFinite(Date.parse(marathon.startDate))
           && lisbonTime(new Date(`${marathon.startDate}T12:00:00Z`)).day === marathon.day
           && Array.isArray(marathon.series) && marathon.series.length && marathon.series.every((series) =>

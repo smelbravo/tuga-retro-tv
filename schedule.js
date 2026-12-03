@@ -38,6 +38,12 @@
     return marathon ?? null;
   }
 
+  function marathonTitle(channel, marathon) {
+    if (marathon.title) return marathon.title;
+    const titles = marathonVideos(channel, marathon, {}).map(({ title }) => title.split(' — ')[0]);
+    return [...new Set(titles)].join(' · ');
+  }
+
   function broadcastWindow(channel, broadcast) {
     const video = channel.videos.find(({ id }) => id === broadcast.videoId);
     const start = Date.parse(broadcast.startsAt);
@@ -86,5 +92,5 @@
     return catalog;
   }
 
-  window.retroSchedule = { lisbonTime, activeMarathon, activeBroadcast, broadcastWindow, matchingVideos, fetchCatalogue };
+  window.retroSchedule = { lisbonTime, activeMarathon, marathonTitle, activeBroadcast, broadcastWindow, matchingVideos, fetchCatalogue };
 })();

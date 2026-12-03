@@ -165,6 +165,7 @@ def validate(data):
         require(isinstance(marathons, list), f"As maratonas de {name} são inválidas.")
         for entry in marathons:
             require(isinstance(entry, dict) and text(entry.get("startDate")) and isinstance(entry.get("series"), list)
+                    and ("title" not in entry or text(entry["title"]))
                     and entry["series"] and all(text(item) and item in available_series for item in entry["series"]),
                     f"Uma maratona de {name} ficaria sem episódios com duração.")
             try:

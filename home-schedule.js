@@ -117,7 +117,7 @@
     const titles = [...new Set(videos.map(({ title }) => title.split(' — ')[0]))];
     const rotation = Math.floor(day.stamp.getTime() / 86_400_000) % titles.length;
     const programmes = marathon ? titles : [...titles.slice(rotation), ...titles.slice(0, rotation)].slice(0, 3);
-    details.append(title, element('p', 'schedule-programmes', programmes.join(' · ')));
+    details.append(title, element('p', 'schedule-programmes', marathon?.title ?? programmes.join(' · ')));
     row.append(position, details);
     if (isLive) row.append(tuneLink(channel));
     return row;

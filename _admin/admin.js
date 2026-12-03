@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  const { lisbonTime, broadcastWindow } = window.retroSchedule;
+  const { lisbonTime, broadcastWindow, marathonTitle } = window.retroSchedule;
   const { archiveId, parseArchive, watchUrl } = window.retroVideoSource;
   const { weekdays, parseYouTube, lisbonInput, fromLisbon, validateCatalogue,
     catalogueVersion, getPublishedCatalogue, getArchiveMetadata, publishCatalogue, serializeCatalogue } = window.retroAdmin;
@@ -182,8 +182,9 @@
   function renderBroadcasts() {
     const filter = $('#broadcast-filter').value;
     const date = $('#broadcast-date').value;
+    const channels = catalogue.channels.filter(({ id }) => !filter || filter === id);
     $('#new-broadcast').disabled = !catalogue.channels.some(({ videos }) => videos.length);
-    const all = catalogue.channels.filter(({ id }) => !filter || filter === id).flatMap((channel) =>
+    const all = channels.flatMap((channel) =>
       (channel.broadcasts ?? []).map((entry) => ({ channel, entry, ...broadcastWindow(channel, entry) })));
     const entries = all.filter(({ start, end }) => !date
       || (lisbonTime(new Date(start)).date <= date && date <= lisbonTime(new Date(end - 1)).date));
@@ -194,6 +195,12 @@
       return record(video.title, details, button('Editar emissão', () => editBroadcast({ channelId: channel.id, entry })));
     });
     $('#broadcast-records').replaceChildren(...(rows.length ? rows : [empty('Nenhuma emissão pontual para esta seleção.')]));
+    const day = date ? lisbonTime(new Date(`${date}T12:00:00Z`)).day : null;
+    const marathons = channels.flatMap((channel) => (channel.marathons ?? [])
+      .filter((marathon) => !day || (marathon.day === day && marathon.startDate <= date))
+      .map((marathon) => record(marathonTitle(channel, marathon),
+        `${channel.name} · ${dayLabels[weekdays.indexOf(marathon.day)]} · Desde ${marathon.startDate.split('-').reverse().join('/')}`)));
+    $('#marathon-records').replaceChildren(...(marathons.length ? marathons : [empty('Nenhuma maratona para esta seleção.')]));
   }
 
   function render() {

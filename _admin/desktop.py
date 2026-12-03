@@ -248,6 +248,10 @@ class Desktop:
         self.broadcasts = table(parent, [("title", "Vídeo", 330), ("channel", "Canal", 145),
                                          ("start", "Início", 145), ("end", "Fim", 145)])
         self.broadcasts.bind("<Double-1>", lambda _: self.edit_broadcast(edit=True))
+        ttk.Label(parent, text="Maratonas semanais", style="Muted.TLabel").pack(anchor="w", pady=(12, 8))
+        self.marathons = table(parent, [("title", "Maratona", 405), ("channel", "Canal", 145),
+                                        ("day", "Dia", 80), ("start", "Desde", 110)])
+        self.marathons.configure(height=5)
 
     def idle(self, need_catalogue=True):
         return self.operation is None and (self.catalogue is not None or not need_catalogue)
@@ -351,9 +355,16 @@ class Desktop:
 
     def render_broadcasts(self):
         self.broadcasts.delete(*self.broadcasts.get_children())
+        self.marathons.delete(*self.marathons.get_children())
         rows = []
         for channel in self.catalogue["channels"]:
             videos = {video["id"]: video for video in channel["videos"]}
+            for marathon in channel.get("marathons", []):
+                titles = dict.fromkeys(video["title"].split(" — ", 1)[0] for series in marathon["series"]
+                                       for video in videos.values() if video.get("series") == series and video.get("durationSeconds"))
+                start_date = datetime.fromisoformat(marathon["startDate"]).strftime("%d/%m/%Y")
+                self.marathons.insert("", "end", values=(marathon.get("title") or " · ".join(titles),
+                                      channel["name"], DAY_LABELS[DAYS.index(marathon["day"])], start_date))
             for entry in channel.get("broadcasts", []):
                 video = videos[entry["videoId"]]
                 start, end = broadcast_window(entry, video)
