@@ -9,6 +9,7 @@ const tv = $('#tv');
 const slot = $('#player-slot');
 const { archiveId, archiveMediaUrl, watchUrl: videoWatchUrl } = window.retroVideoSource;
 const screenAction = $('#screen-action');
+const recordingSource = $('#recording-source');
 const menu = $('#tv-menu');
 const menuButton = $('#menu-button');
 const remotePanel = $('#remote-panel');
@@ -439,7 +440,18 @@ function renderScreenText() {
     screenAction.setAttribute('aria-label', label);
     screenAction.dataset.action = action;
   }
-  const statusText = video ? `${video.title} (${video.year})` : t(status);
+  const unavailable = type === 'no-signal' && isRecordings() ? selectedRecording()?.video : null;
+  recordingSource.hidden = !unavailable;
+  if (unavailable) {
+    const archive = unavailable.source === 'archive';
+    recordingSource.href = archive && archiveId(unavailable.archiveItem, unavailable.archiveFile) === unavailable.id
+      ? archiveMediaUrl(unavailable.archiveItem, unavailable.archiveFile) : videoWatchUrl(unavailable);
+    recordingSource.textContent = t(archive ? 'recordingOpenArchive' : 'recordingOpenYouTube');
+  } else {
+    recordingSource.removeAttribute('href');
+  }
+  const statusText = video ? `${video.title} (${video.year})`
+    : unavailable ? `${unavailable.title} · ${t(status)}` : t(status);
   $('#screen-status').textContent = [withChannel && station?.name, statusText].filter(Boolean).join(' · ');
   publishRemoteState();
 }
@@ -708,7 +720,7 @@ async function tune(preferredVideo = null) {
   if (isRecordings()) {
     const entry = selectedRecording();
     if (entry) {
-      void playQueue(generation, [entry.video], 0);
+      void playQueue(generation, [entry.video], { startAt: 0 });
     } else {
       showScreen('recording-ready', 'recordings', 'recordingStandby', 'recordings', 'recordings');
     }
@@ -745,11 +757,11 @@ async function tune(preferredVideo = null) {
   await new Promise((resolve) => setTimeout(resolve, 350));
   if (generation === state.generation) {
     if (broadcast && Date.now() >= broadcast.end) void tune();
-    else void playQueue(generation, queue, offset, false, broadcast?.start);
+    else void playQueue(generation, queue, { startAt: offset, broadcastStart: broadcast?.start });
   }
 }
 
-async function playQueue(generation, queue, startAt = null, played = false, broadcastStart) {
+async function playQueue(generation, queue, { startAt = null, played = false, broadcastStart, retried = false } = {}) {
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
@@ -770,17 +782,27 @@ async function playQueue(generation, queue, startAt = null, played = false, broa
   reloadPicture = () => {
     if (!current() || state.menuOpen || screenText.type !== 'player') return;
     const position = player.getCurrentTime();
-    void playQueue(generation, queue, Number.isFinite(position) ? Math.floor(position) : start, played);
+    void playQueue(generation, queue, { startAt: Number.isFinite(position) ? Math.floor(position) : start, played });
   };
-  const next = (failure = false, reason = 'noChannelVideos') => {
+  const next = (failure = false, reason = 'noChannelVideos', retryable = true) => {
     if (!current()) return;
     if (isRecordings()) {
+      if (failure && retryable && !retried) {
+        const time = player?.getCurrentTime();
+        const resumeAt = Number.isFinite(time) ? Math.max(startAt ?? 0, Math.floor(time)) : startAt;
+        clearPlayer();
+        showScreen('loading', '', '', 'recordingRetry', '', true);
+        state.timer = setTimeout(() => {
+          if (generation === state.generation) void playQueue(generation, queue, { startAt: resumeAt, retried: true });
+        }, 700);
+        return;
+      }
       if (!failure && state.recording.series && canStepRecording(1)) {
         stepRecording(1);
         return;
       }
       clearPlayer();
-      if (failure) showNoSignal('recordingUnavailable');
+      if (failure) showNoSignal(reason === 'youtubeReferrer' ? reason : 'recordingUnavailable');
       else showScreen('recording-ready', 'recordingEnded', '', 'recordingEnded', 'recordings');
       return;
     }
@@ -814,7 +836,7 @@ async function playQueue(generation, queue, startAt = null, played = false, broa
     state.timer = setTimeout(() => {
       if (generation === state.generation) {
         const nextStart = failure && startAt === null ? null : 0;
-        void playQueue(generation, upcoming, nextStart, hasFinished);
+        void playQueue(generation, upcoming, { startAt: nextStart, played: hasFinished });
       }
     }, 350);
   };
@@ -958,12 +980,12 @@ async function playQueue(generation, queue, startAt = null, played = false, broa
       },
       onError: ({ data }) => {
         if (!current()) return;
-        if (data === 153) {
+        if (data === 153 && !isRecordings()) {
           clearPlayer();
           showNoSignal('youtubeReferrer');
           return;
         }
-        next(true);
+        next(true, data === 153 ? 'youtubeReferrer' : 'noChannelVideos', false);
       },
     },
   });

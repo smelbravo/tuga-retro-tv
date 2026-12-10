@@ -37,6 +37,14 @@
 .is-recordings .tuner { border-color: #897449; }
 .is-recordings #tuner-number { color: #ffcc78; text-shadow: 0 0 7px #c88d415e; }
 .is-recordings .tuning-status { color: #ffe3a8; }
+#recording-source {
+  display: block;
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 3px 6px;
+  color: #ffe1a0;
+  font: 1.05rem/1.1 var(--crt);
+}
 .is-recordings :is(.tv-decades, .menu-decades, .decade-help, .remote-channels, [data-menu-target="channels"]) { display: none; }
 .is-recordings button[data-command^="channel-"]:disabled { cursor: default; opacity: .46; }
 .tv.is-expanded .tape-deck { display: none; grid-area: 4 / 2; }

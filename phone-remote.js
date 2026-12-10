@@ -60,7 +60,10 @@
       : channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
     $('#phone-programme').textContent = programme || t(status);
     $('#phone-volume').textContent = muted ? t('muted') : t('volumeMeter', { level: String(volume).padStart(2, '0') });
-    $('#phone-playback-help').hidden = !needsPlayback;
+    const playbackHelp = $('#phone-playback-help');
+    playbackHelp.hidden = !needsPlayback;
+    playbackHelp.dataset.i18n = recordings ? 'recordingPlayOnTV' : 'remoteStartOnTV';
+    playbackHelp.textContent = t(playbackHelp.dataset.i18n);
     $('[data-phone-action="reload-picture"]').disabled = !canReloadPicture;
     const fullscreenButton = $('[data-phone-action="fullscreen"]');
     fullscreenButton.disabled = typeof fullscreen !== 'boolean';
