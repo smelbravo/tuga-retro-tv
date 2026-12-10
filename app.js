@@ -150,7 +150,8 @@ function shuffled(items) {
 
 function renderModes() {
   for (const container of document.querySelectorAll('[data-modes]')) {
-    container.replaceChildren(...availableModes().map((mode) => {
+    const modes = container.id === 'remote-modes' ? state.catalog.modes : availableModes();
+    container.replaceChildren(...modes.map((mode) => {
       const label = document.createElement('label');
       const radio = document.createElement('input');
       radio.type = 'radio';

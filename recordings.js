@@ -48,11 +48,21 @@
     const list = dialog.querySelector('#recording-list');
     const more = dialog.querySelector('#recording-more');
     const close = dialog.querySelector('[data-recordings-close]');
+    const touch = window.matchMedia('(pointer: coarse)');
+    const viewport = window.visualViewport;
     let catalogue = null;
     let entries = [];
     let results = [];
     let limit = pageSize;
     let error = false;
+
+    function fitDialog() {
+      if (!dialog.open || !touch.matches) return;
+      const height = viewport?.height ?? window.innerHeight;
+      dialog.classList.toggle('recordings-compact', height < 460);
+      dialog.style.setProperty('--recordings-window-height', `${height}px`);
+      dialog.style.setProperty('--recordings-window-top', `${viewport?.offsetTop ?? 0}px`);
+    }
 
     function fillFilters() {
       const selectedType = type.value;
@@ -137,6 +147,16 @@
       list.children[start]?.firstElementChild.focus();
     });
     close.addEventListener('click', () => window.retroTVDialog.close(dialog));
+    search.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      const first = list.querySelector('.recording-result');
+      if (first) first.focus();
+      else search.blur();
+    });
+    window.addEventListener('resize', fitDialog);
+    viewport?.addEventListener('resize', fitDialog);
+    viewport?.addEventListener('scroll', fitDialog);
     dialog.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !dialog.showModal) window.retroTVDialog.close(dialog);
       if (!event.target.matches('.recording-result')) return;
@@ -174,7 +194,10 @@
       },
       open() {
         render();
+        search.autofocus = !touch.matches;
+        close.autofocus = touch.matches;
         window.retroTVDialog.open(dialog);
+        fitDialog();
       },
     };
   }

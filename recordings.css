@@ -1,5 +1,5 @@
 .tape-deck {
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
@@ -8,6 +8,7 @@
   padding: 4px 0 0;
   font: 1.15rem/1 var(--crt);
 }
+.tv.is-recordings .tape-deck { display: flex; }
 .tape-library, .tape-transport {
   display: inline-flex;
   min-height: 36px;
@@ -47,8 +48,7 @@
 }
 .is-recordings :is(.tv-decades, .menu-decades, .decade-help, .remote-channels, [data-menu-target="channels"]) { display: none; }
 .is-recordings button[data-command^="channel-"]:disabled { cursor: default; opacity: .46; }
-.tv.is-expanded .tape-deck { display: none; grid-area: 4 / 2; }
-.tv.is-expanded.is-recordings .tape-deck { display: flex; padding: 0; }
+.tv.is-expanded .tape-deck { grid-area: 4 / 2; padding: 0; }
 .tv.is-expanded.is-recordings .cinema-channels button { color: #ffd790; border-color: #82724a; }
 
 .recordings-dialog {
@@ -121,5 +121,59 @@
   .recordings-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .recordings-search { grid-column: 1 / -1; }
   .recording-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 570px) and (orientation: portrait) {
   .tv.is-expanded.is-recordings .tape-deck { grid-area: 5 / 1 / 6 / 3; }
+}
+
+@media (pointer: coarse) {
+  .tape-library, .tape-transport,
+  .recordings-dialog :is(input, select, [data-recordings-close], #recording-more),
+  .is-recordings :is(.tv-controls, .remote, .cinema-channels) button[data-command^="channel-"] { min-height: 44px; }
+  .recordings-dialog [data-recordings-close],
+  .is-recordings :is(.tv-controls, .remote, .cinema-channels) button[data-command^="channel-"] { min-width: 44px; }
+
+  .recordings-dialog.recordings-compact {
+    position: fixed;
+    inset-block: calc(var(--recordings-window-top, 0px) + 8px) auto;
+    max-height: calc(var(--recordings-window-height, 100dvh) - 16px);
+    margin-block: 0;
+    padding: 10px 12px;
+  }
+  .recordings-compact .recordings-head { padding-bottom: 5px; }
+  .recordings-compact .recordings-head h2 { font-size: 1.65rem; }
+  .recordings-compact .recordings-filters { gap: 5px 8px; padding-top: 6px; }
+  .recordings-compact .recordings-filters label { gap: 2px; }
+  .recordings-compact #recording-count { margin-block: 6px 4px; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 500px) and (max-height: 500px) {
+  .room.is-recordings { padding: 38px 12px 6px; }
+  .room.is-recordings .tv:not(.is-expanded) {
+    --landscape-picture: clamp(112px, calc(100dvh - 213px), 230px);
+    width: min(100%, max(308px, calc(var(--landscape-picture) * 4 / 3 + 54px)));
+    padding: 7px 9px 0;
+  }
+  .room.is-recordings .tv:not(.is-expanded) .player-watch-tv { top: -36px; min-height: 33px; }
+  .room.is-recordings .tv:not(.is-expanded) .tv-inset {
+    width: min(100%, calc(var(--landscape-picture) * 4 / 3 + 40px));
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 8px;
+    margin-inline: auto;
+  }
+  .room.is-recordings .tv:not(.is-expanded) .glass { --tube-inset: 6px; border-radius: 17px / 14px; }
+  .room.is-recordings .tv:not(.is-expanded) .tv-bottom { gap: 5px; min-height: 30px; font-size: .94rem; }
+  .room.is-recordings .tv:not(.is-expanded) .tv-controls { gap: 5px; padding-block: 2px 6px; }
+  .room.is-recordings .tv-controls :is(.tv-power, .expand-button, [data-command^="volume-"]) { min-width: 30px; min-height: 32px; }
+  .room.is-recordings .tv-controls .menu-button { min-width: 42px; min-height: 38px; }
+  .room.is-recordings .tv-switch { gap: 4px; }
+  .room.with-remote.is-recordings .viewing-layout {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr) minmax(175px, 220px);
+    align-items: end;
+    gap: 12px;
+  }
+  .room.with-remote.is-recordings .remote-panel { display: block; max-height: calc(100dvh - 46px); overflow: auto; }
+  .recordings-compact .recordings-filters { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .recordings-compact .recordings-search { grid-column: auto; }
 }
