@@ -54,6 +54,7 @@
       <a class="tv-mode-address" data-tv-address href="./tv/"></a>
     </section>
     <a class="tv-link-button" data-enter-tv href="./tv/" data-i18n="openTVMode"></a>
+    <a class="tv-link-button secondary" data-recording-on-tv data-i18n="recordingOnTV" hidden></a>
     <section class="tv-link-option">
       <h3>Chromecast / Google Cast</h3>
       <p data-i18n="castInstructions"></p>
@@ -79,7 +80,14 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (window.retroTVPairing?.active) window.retroTVPairing.open();
-      else open(dialog);
+      else {
+        const recording = window.retroTV?.recordingUrl?.();
+        const shortcut = dialog.querySelector('[data-recording-on-tv]');
+        shortcut.hidden = !recording;
+        if (recording) shortcut.href = recording.href;
+        else shortcut.removeAttribute('href');
+        open(dialog);
+      }
     });
   }
 

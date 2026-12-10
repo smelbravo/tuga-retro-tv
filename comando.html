@@ -9,9 +9,9 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./tv-remote.css?v=3">
-  <script src="./i18n.js?v=11" defer></script>
+  <script src="./i18n.js?v=17" defer></script>
   <script src="./tv-link.js?v=1" defer></script>
-  <script src="./phone-remote.js?v=3" defer></script>
+  <script src="./phone-remote.js?v=4" defer></script>
 </head>
 <body class="phone-remote-page">
   <main class="phone-remote-shell">
@@ -37,8 +37,8 @@
             <button type="button" data-phone-action="mute" aria-pressed="false" data-i18n="mute">Silenciar</button>
           </div>
           <div class="remote-keys">
-            <div class="remote-key-group" role="group" aria-label="Mudar de canal" data-i18n-label="channelNavigation">
-              <span aria-hidden="true" data-i18n="channelMark">CANAL</span>
+            <div class="remote-key-group" id="phone-navigation" role="group" aria-label="Mudar de canal" data-i18n-label="channelNavigation">
+              <span id="phone-navigation-label" aria-hidden="true">CANAL</span>
               <button type="button" data-phone-action="channel-down" aria-label="Canal anterior" data-i18n-label="previousChannel">−</button>
               <button type="button" data-phone-action="channel-up" aria-label="Canal seguinte" data-i18n-label="nextChannel">+</button>
             </div>

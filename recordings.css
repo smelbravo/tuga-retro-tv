@@ -1,0 +1,117 @@
+.tape-deck {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 auto;
+  padding: 4px 0 0;
+  font: 1.15rem/1 var(--crt);
+}
+.tape-library, .tape-transport {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #6f7250;
+  border-radius: 4px;
+  padding: 4px 11px;
+}
+.tape-library { color: #ffdd93; background: linear-gradient(#3a3827, #242517); }
+.tape-library:hover { border-color: #e2bd73; background: #4a412b; }
+.tape-transport { color: #ffca65; background: #16160e; font-variant-numeric: tabular-nums; }
+.tape-transport[hidden] { display: none; }
+.tape-lamp { width: 7px; height: 7px; border-radius: 50%; background: #9c7537; }
+.is-on .tape-lamp { background: #ffbc58; box-shadow: 0 0 8px #f4a956a8; }
+.tape-icon {
+  width: 23px;
+  height: 15px;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 30% 43%, currentColor 2px, transparent 2.5px),
+    radial-gradient(circle at 70% 43%, currentColor 2px, transparent 2.5px),
+    linear-gradient(currentColor, currentColor) center 82% / 10px 1px no-repeat;
+}
+.is-recordings .tuner { border-color: #897449; }
+.is-recordings #tuner-number { color: #ffcc78; text-shadow: 0 0 7px #c88d415e; }
+.is-recordings .tuning-status { color: #ffe3a8; }
+.is-recordings :is(.tv-decades, .menu-decades, .decade-help, .remote-channels, [data-menu-target="channels"]) { display: none; }
+.is-recordings button[data-command^="channel-"]:disabled { cursor: default; opacity: .46; }
+.tv.is-expanded .tape-deck { display: none; grid-area: 4 / 2; }
+.tv.is-expanded.is-recordings .tape-deck { display: flex; padding: 0; }
+.tv.is-expanded.is-recordings .cinema-channels button { color: #ffd790; border-color: #82724a; }
+
+.recordings-dialog {
+  width: min(840px, calc(100% - 24px));
+  max-height: min(84dvh, 810px);
+  padding: clamp(13px, 3vw, 26px);
+  border-color: #817654;
+  background: #201f19;
+  color: #f5ebd7;
+  scrollbar-color: #817654 #201f19;
+}
+.recordings-dialog::backdrop { background: #0c0d0ada; }
+.recordings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #524a34;
+}
+.recordings-head h2 { margin: 0; font: 2rem/1 var(--crt); color: #ffda95; }
+.recordings-head button, #recording-more {
+  min-height: 38px;
+  border: 1px solid #77674a;
+  border-radius: 4px;
+  background: #393023;
+  color: #ffe4ab;
+}
+.recordings-head button { width: 40px; font-size: 1.4rem; }
+.recordings-filters { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding-top: 16px; }
+.recordings-filters label { display: grid; gap: 4px; min-width: 0; color: #e3c88f; font: 1.12rem/1.1 var(--crt); }
+.recordings-filters :is(input, select) {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 9px;
+  border: 1px solid #75674c;
+  border-radius: 4px;
+  background: #13140f;
+  color: #fff3d8;
+  font: inherit;
+}
+.recordings-dialog :focus-visible { outline: 2px solid #ffca65; outline-offset: 3px; }
+#recording-count { min-height: 1.3em; margin: 14px 0 9px; color: #e0cba6; font: 1.12rem/1.15 var(--crt); }
+.recording-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
+.recording-result {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+  min-height: 57px;
+  padding: 8px 10px 8px 7px;
+  border: 1px solid #61563e;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #332e22, #29261d);
+  color: #f9f0dc;
+  text-align: left;
+}
+.recording-result:hover { border-color: #bf9c5e; background: #40382a; }
+.recording-result .tape-icon { justify-self: center; color: #e3b46b; }
+.recording-result strong, .recording-result small { display: block; overflow-wrap: anywhere; }
+.recording-result strong { font: 700 1rem/1.2 var(--display); letter-spacing: .02em; }
+.recording-result small { margin-top: 3px; color: #d3ba8e; font-size: .73rem; }
+.recording-result .recording-play { color: #e7b766; font-size: .72rem; }
+#recording-more { display: block; margin: 13px auto 0; padding: 4px 14px; font: 1.15rem var(--crt); }
+#recording-more[hidden] { display: none; }
+
+@media (max-width: 580px) {
+  .recordings-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recordings-search { grid-column: 1 / -1; }
+  .recording-list { grid-template-columns: minmax(0, 1fr); }
+  .tv.is-expanded.is-recordings .tape-deck { grid-area: 5 / 1 / 6 / 3; }
+}

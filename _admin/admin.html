@@ -10,10 +10,10 @@
   <link rel="icon" href="./favicon.png">
   <link rel="stylesheet" href="./style.css?v=14">
   <link rel="stylesheet" href="./admin.css">
-  <script src="./schedule.js?v=14" defer></script>
+  <script src="./schedule.js?v=15" defer></script>
   <script src="./video-source.js?v=1" defer></script>
   <script src="./admin-catalogue.js" defer></script>
-  <script src="./admin.js" defer></script>
+  <script src="./admin.js?v=2" defer></script>
 </head>
 <body class="admin">
   <header class="admin-header">
@@ -142,6 +142,7 @@
         <label class="full">Título<input name="title" required maxlength="250"></label>
         <label>Ano<input name="year" type="number" min="1" max="9999" step="1" required></label>
         <label>Categoria<input name="category" required list="categories" maxlength="60" placeholder="Escolhe ou escreve uma categoria"></label>
+        <label>Tipo em Gravações<select name="recordingType"><option value="">Usar a categoria</option><option value="filme">Filme ou especial</option></select></label>
         <datalist id="categories"></datalist>
         <label>Duração em segundos<input name="duration" type="number" min="1" max="604800" step="1" placeholder="Opcional para a rotação"></label>
         <label>Série<input name="series" list="video-series" placeholder="Opcional"></label>

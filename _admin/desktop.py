@@ -574,6 +574,10 @@ class Desktop:
         year, _ = form.field("Ano", video.get("year", ""))
         categories = sorted({item["category"] for item in self.catalogue["channels"] for item in item["videos"]})
         category, _ = form.field("Categoria", video.get("category", ""), categories)
+        film = tk.BooleanVar(form.window, value=video.get("recordingType") == "filme")
+        ttk.Checkbutton(form.frame, text="Filme ou especial em Gravações", variable=film).grid(
+            row=form.row, column=0, columnspan=2, sticky="w")
+        form.row += 1
         duration, _ = form.field("Duração em segundos", video.get("durationSeconds", ""))
         series, _ = form.field("Série", video.get("series", ""))
         credit = video.get("publisher", {})
@@ -605,6 +609,7 @@ class Desktop:
                         for period, days in rules.items()]
             optional = {
                 "durationSeconds": integer(duration.get(), "A duração") if duration.get().strip() else None,
+                "recordingType": "filme" if film.get() else None,
                 "series": series.get().strip() or None,
                 "publisher": {**credit, "name": publisher.get().strip(), "url": publisher_url.get().strip()}
                 if publisher.get().strip() or publisher_url.get().strip() else None,

@@ -430,6 +430,7 @@
       fields.title.value = video.title;
       fields.year.value = video.year;
       fields.category.value = video.category;
+      fields.recordingType.value = video.recordingType ?? '';
       fields.duration.value = video.durationSeconds ?? '';
       fields.series.value = video.series ?? '';
       fields.publisher.value = video.publisher?.name ?? '';
@@ -460,6 +461,7 @@
       const publisherUrl = fields.publisherUrl.value.trim();
       const optional = {
         durationSeconds: Number(fields.duration.value),
+        recordingType: fields.recordingType.value,
         series: fields.series.value.trim(),
         publisher: publisher || publisherUrl ? { ...video?.publisher, name: publisher, url: publisherUrl } : null,
         schedule: schedule.length ? schedule : null,

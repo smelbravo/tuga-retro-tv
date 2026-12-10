@@ -9147,6 +9147,7 @@
           "title": "Clube Winx — Aventura Mágica",
           "year": 2010,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": { "name": "sueli7986", "url": "https://www.youtube.com/@sueli7986" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         },
@@ -15124,6 +15125,7 @@
           "title": "As Espias — O Filme",
           "year": 2009,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": { "name": "Jitso Gamer", "url": "https://www.youtube.com/@jitsogamer5949" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }]
         },
@@ -22112,6 +22114,7 @@
           "title": "Shin Chan e a Invasão",
           "year": 1993,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "EvenTeam", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22124,6 +22127,7 @@
           "title": "Shin Chan na Ilha do Tesouro",
           "year": 1994,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "EVO", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22136,6 +22140,7 @@
           "title": "Shin Chan — Aventuras em Henderland",
           "year": 1996,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "TST", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22148,6 +22153,7 @@
           "title": "Shin Chan — Operação Resgate",
           "year": 1998,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "PMiguel", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22160,6 +22166,7 @@
           "title": "Shin Chan — O Pequeno Samurai",
           "year": 2002,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "EvenTeam", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22172,6 +22179,7 @@
           "title": "Shin Chan — Ao Ritmo do Samba",
           "year": 2006,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "EVO", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22184,6 +22192,7 @@
           "title": "Shin Chan e a Bomba Cantilena dos Rabões",
           "year": 2007,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "PMiguel", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22196,6 +22205,7 @@
           "title": "Shin Chan e a Espada de Ouro",
           "year": 2008,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Shin Chan — compilação PT-PT", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22208,6 +22218,7 @@
           "title": "Shin Chan — Transformação Animal",
           "year": 2009,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Shin Chan — compilação PT-PT", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22220,6 +22231,7 @@
           "title": "Shin Chan — A Namorada do Futuro",
           "year": 2010,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Danno", "url": "https://archive.org/details/shin-chan-filmes-episodios-portugues-de-portugal"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -22414,6 +22426,7 @@
           "title": "Dragon Ball Z — A Zona Morta",
           "year": 1989,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "GC TV / BarnacleManBB", "url": "https://archive.org/details/dragon-ball-z-a-zona-morta-tvrip-pt-pt-gc-tv_20260918_2244"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         }
@@ -25008,6 +25021,7 @@
           "title": "Tomás e Amigos — A Todo o Vapor",
           "year": 2005,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "HIT Entertainment / JimJam", "url": "https://archive.org/details/tomas-e-amigos-a-todo-o-vapor-pt-pt-2005"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -25020,6 +25034,7 @@
           "title": "Thomas e os Seus Amigos — A Lenda do Tesouro Perdido de Sodor",
           "year": 2015,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Somnorte / JimJam", "url": "https://archive.org/details/thomas-e-a-lenda-do-tesouro-perdido-de-sodor"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -25032,6 +25047,7 @@
           "title": "Bob, o Construtor — A Grande Escavação",
           "year": 2011,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "HIT Entertainment / JimJam", "url": "https://archive.org/details/bob-o-construtor-a-grande-escavacao"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -25044,6 +25060,7 @@
           "title": "Bob, o Construtor — Uma Corrida Até à Meta",
           "year": 2008,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "AAP / JimJam Portugal", "url": "https://archive.org/details/bob.o.-construtor.-uma.-corrida.-ate.a.-meta.-2008.-tvrip.-jim-jam.-aap.mkv"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -25056,6 +25073,7 @@
           "title": "As Aventuras de Chuck e Amigos — O Grande Desafio no Ar",
           "year": 2011,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Hasbro / JimJam", "url": "https://archive.org/details/aventuras-de-chuck-e-amigos-desafio-do-ar-grande-2011"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         }
@@ -26627,6 +26645,7 @@
           "title": "Tintin — O Caso Girassol",
           "year": 1992,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Danno / O Caso Girassol", "url": "https://archive.org/details/tintin-o-caso-girassol-pt-pt"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -26639,6 +26658,7 @@
           "title": "Tintin e o Templo do Sol",
           "year": 1969,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Danno / O Templo do Sol", "url": "https://archive.org/details/tintin-e-o-templo-do-sol-1969-pt-pt"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -26651,6 +26671,7 @@
           "title": "Dartacão e os Três Moscãoteiros — O Filme",
           "year": 2021,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": {"name": "Apolo Films / Dartacão", "url": "https://archive.org/details/dartacao-e-os-tres-moscaoteiros-2021-pt-pt"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -27604,6 +27625,7 @@
           "title": "E Não Viveram Felizes para Sempre",
           "year": 2006,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": { "name": "Jaime Ambrosio", "url": "https://www.youtube.com/@jaimeambrosio6466" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -27613,6 +27635,7 @@
           "title": "O Patinho Feio e a Grande Corrida",
           "year": 2007,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": { "name": "Anima Soda", "url": "https://www.youtube.com/@animasoda7681" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -27622,6 +27645,7 @@
           "title": "Os Três Porquinhos",
           "year": 1933,
           "category": "desenhos",
+          "recordingType": "filme",
           "publisher": { "name": "Unsorted Videos", "url": "https://www.youtube.com/@unsortedvideos1396" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde" }, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         },
@@ -28721,6 +28745,7 @@
           "title": "As Aventuras de Sonic — Especial de Natal",
           "year": 1996,
           "category": "desenhos",
+          "recordingType": "filme",
           "series": "aventuras-de-sonic",
           "publisher": {"name": "As Aventuras de Sonic — arquivo PT-PT", "url": "https://archive.org/details/as-aventuras-de-sonic-sonic-o-ourico"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]

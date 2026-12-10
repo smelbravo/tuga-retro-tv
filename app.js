@@ -20,6 +20,8 @@ const secondsPerDay = 86_400;
 const preferenceKey = 'tuga-retro-tv';
 const decades = [1990, 2000];
 const decadeButtons = document.querySelectorAll('[data-decade]');
+const recordingsMode = { id: 'gravacoes', label: 'Gravações', labelEn: 'Recordings' };
+const recordingsDialog = $('#recordings-dialog');
 
 function readPreferences() {
   try {
@@ -31,7 +33,7 @@ function readPreferences() {
 
 const preferences = readPreferences();
 const state = {
-  catalog: null, mode: null, channels: [], channel: null, power: false,
+  catalog: null, mode: null, channels: [], channel: null, power: false, recording: null,
   decade: decades.includes(preferences.decade) ? preferences.decade : null,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
@@ -47,16 +49,38 @@ let reloadPicture;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 const remoteListeners = new Set();
 let remoteUpdatePending = false;
+const recordings = window.retroRecordings.makeLibrary(recordingsDialog, selectRecording);
+
+function isRecordings() {
+  return state.mode === recordingsMode;
+}
+
+function selectedRecording() {
+  return state.recording?.items[state.recording.index];
+}
+
+function currentStation() {
+  return isRecordings() ? selectedRecording()?.channel : state.channel;
+}
+
+function canStepRecording(step) {
+  return Boolean(state.power && state.recording?.items[state.recording.index + step]);
+}
+
+function availableModes() {
+  return state.catalog ? [...state.catalog.modes, recordingsMode] : [];
+}
 
 function readRemoteState() {
   return {
     power: state.power, muted: state.muted, volume: state.volume,
-    channel: state.channel?.id, mode: state.mode?.id,
+    channel: currentStation()?.id, mode: state.mode?.id,
     programme: screenText.video?.title, status: screenText.status, needsPlayback: state.needsPlayback,
+    recordingPrevious: isRecordings() && canStepRecording(-1), recordingNext: isRecordings() && canStepRecording(1),
     canReloadPicture: screenText.type === 'player' && !state.menuOpen && !state.needsPlayback,
     fullscreen: tv.classList.contains('is-expanded'),
     channels: state.channels.map(({ id, number, name }) => ({ id, number, name })),
-    modes: (state.catalog?.modes ?? []).map(({ id, label, labelEn }) => ({ id, label, labelEn })),
+    modes: availableModes().map(({ id, label, labelEn }) => ({ id, label, labelEn })),
   };
 }
 
@@ -125,7 +149,7 @@ function shuffled(items) {
 
 function renderModes() {
   for (const container of document.querySelectorAll('[data-modes]')) {
-    container.replaceChildren(...state.catalog.modes.map((mode) => {
+    container.replaceChildren(...availableModes().map((mode) => {
       const label = document.createElement('label');
       const radio = document.createElement('input');
       radio.type = 'radio';
@@ -146,15 +170,54 @@ function modeLabel(mode) {
   return (window.retroLocale.language === 'en' && mode.labelEn) || mode.label;
 }
 
-function selectMode(mode) {
-  if (mode === state.mode) return;
+function setMode(mode) {
   state.mode = mode;
   for (const input of document.querySelectorAll('[data-modes] input')) {
     input.checked = input.value === mode.id;
   }
   $('#cinema-mode').textContent = modeLabel(mode);
   renderChannels();
-  tune();
+  showChannel();
+}
+
+function selectMode(mode) {
+  if (mode !== state.mode) {
+    setMode(mode);
+    void tune();
+  }
+  if (isRecordings() && !selectedRecording()) openRecordings();
+}
+
+function openRecordings() {
+  if (recordingsDialog.hasAttribute('open')) return;
+  setMenu(true);
+  recordings.open();
+}
+
+function selectRecording(recording, powerOn = true) {
+  state.recording = recording;
+  setMode(recordingsMode);
+  if (powerOn && !state.power) setPower(true);
+  else void tune();
+}
+
+function stepRecording(step) {
+  if (!canStepRecording(step)) return;
+  state.recording.index += step;
+  void tune();
+}
+
+function recordingUrl() {
+  const entry = isRecordings() && selectedRecording();
+  if (!entry) return null;
+  const address = new URL('./tv.html', location.href);
+  const fields = new URLSearchParams(state.recording.filters);
+  fields.set('modo-tv', '1');
+  fields.set('modo', recordingsMode.id);
+  fields.set('canal', entry.channel.id);
+  fields.set('gravacao', entry.video.id);
+  address.search = fields;
+  return address;
 }
 
 function renderDecade() {
@@ -175,8 +238,8 @@ function selectDecade(decade) {
 
 function renderChannels(time = lisbonTime()) {
   const mode = tuningMode();
-  const channels = state.catalog.channels.filter((channel) => matchingVideos(channel, time, mode).length);
-  if (!channels.includes(state.channel)) state.channel = channels[0] ?? null;
+  const channels = isRecordings() ? [] : state.catalog.channels.filter((channel) => matchingVideos(channel, time, mode).length);
+  if (!isRecordings() && !channels.includes(state.channel)) state.channel = channels[0] ?? null;
   if (channels.length === state.channels.length && channels.every((channel, index) => channel === state.channels[index])) return;
   state.channels = channels;
   $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
@@ -214,11 +277,43 @@ function selectChannel(channel) {
 }
 
 function showChannel() {
-  $('#tuner-number').textContent = state.channel ? number(state.channel.number) : '––';
+  renderTapeControls();
   for (const button of document.querySelectorAll('[data-channel]')) {
     button.setAttribute('aria-pressed', button.dataset.channel === state.channel?.id);
   }
   publishRemoteState();
+}
+
+function renderTapeControls() {
+  const active = isRecordings();
+  const position = active && selectedRecording() ? state.recording.index + 1 : 0;
+  tv.classList.toggle('is-recordings', active);
+  room.classList.toggle('is-recordings', active);
+  $('#tuner-label').textContent = active ? 'VHS' : 'CH';
+  $('#tuner-number').textContent = active ? (position > 99 ? '▶' : position ? number(position) : '––')
+    : state.channel ? number(state.channel.number) : '––';
+  $('.tuner').dataset.i18nTitle = active ? 'recordings' : 'selectedChannel';
+  $('.tuner').title = t($('.tuner').dataset.i18nTitle);
+  $('#tape-transport').hidden = !active;
+  $('#tape-position').textContent = position
+    ? t('recordingPosition', { current: position, total: state.recording.items.length }) : 'VHS';
+  autoplayRetry.dataset.i18n = active ? 'recordingPlay' : 'startBroadcast';
+  autoplayRetry.textContent = t(autoplayRetry.dataset.i18n);
+  for (const indicator of document.querySelectorAll('[data-channel-indicator]')) {
+    indicator.dataset.i18n = active ? 'tapeMark' : 'channelMark';
+    indicator.textContent = t(indicator.dataset.i18n);
+  }
+  for (const navigation of document.querySelectorAll('[data-tv-navigation]')) {
+    navigation.dataset.i18nLabel = active ? 'recordingNavigation' : 'channelNavigation';
+    navigation.setAttribute('aria-label', t(navigation.dataset.i18nLabel));
+  }
+  for (const [command, label, direction] of [['channel-down', 'previous', -1], ['channel-up', 'next', 1]]) {
+    for (const button of document.querySelectorAll(`[data-command="${command}"]`)) {
+      button.dataset.i18nLabel = active ? (direction === -1 ? 'recordingPrevious' : 'recordingNext') : `${label}Channel`;
+      button.setAttribute('aria-label', t(button.dataset.i18nLabel));
+      button.disabled = active && !canStepRecording(direction);
+    }
+  }
 }
 
 const menuTitles = {
@@ -332,19 +427,20 @@ function showScreen(type, title, copy, status, action = '', withChannel = false)
 
 function renderScreenText() {
   const { type, title, copy, status, action, withChannel, video } = screenText;
-  $('#screen-kicker').textContent = type === 'off' ? t('tvEra') : (state.channel?.name ?? 'TUGA RETRO TV');
+  const station = currentStation();
+  $('#screen-kicker').textContent = type === 'off' ? t('tvEra') : (station?.name ?? 'TUGA RETRO TV');
   $('#screen-title').textContent = t(title);
   $('#screen-copy').textContent = t(copy);
   screenAction.hidden = !action;
   if (action) {
-    const label = t(action === 'power' ? 'powerOn' : 'retry');
+    const label = t(action === 'power' ? 'powerOn' : action === 'recordings' ? 'recordingChoose' : 'retry');
     $('#screen-action-icon').hidden = action !== 'power';
     $('#screen-action-label').textContent = label;
     screenAction.setAttribute('aria-label', label);
     screenAction.dataset.action = action;
   }
   const statusText = video ? `${video.title} (${video.year})` : t(status);
-  $('#screen-status').textContent = [withChannel && state.channel?.name, statusText].filter(Boolean).join(' · ');
+  $('#screen-status').textContent = [withChannel && station?.name, statusText].filter(Boolean).join(' · ');
   publishRemoteState();
 }
 
@@ -358,6 +454,7 @@ function renderPowerControls() {
     button.setAttribute('aria-label', t(state.power ? 'powerOff' : 'powerOn'));
   }
   $('.remote-power [data-power-label]').textContent = t(state.power ? 'powerOffShort' : 'powerOnShort');
+  renderTapeControls();
   publishRemoteState();
 }
 
@@ -394,6 +491,10 @@ function stepThrough(items, current, step) {
 
 function changeChannel(step) {
   if (!state.power || !state.mode || powerTimer) return;
+  if (isRecordings()) {
+    stepRecording(step);
+    return;
+  }
   const time = lisbonTime();
   const previousChannel = state.channel;
   renderChannels(time);
@@ -604,6 +705,15 @@ async function tune(preferredVideo = null) {
     showNoSignal('noProgramme');
     return;
   }
+  if (isRecordings()) {
+    const entry = selectedRecording();
+    if (entry) {
+      void playQueue(generation, [entry.video], 0);
+    } else {
+      showScreen('recording-ready', 'recordings', 'recordingStandby', 'recordings', 'recordings');
+    }
+    return;
+  }
   const time = lisbonTime();
   const mode = tuningMode();
   const marathon = activeMarathon(state.channel, time, mode);
@@ -664,6 +774,16 @@ async function playQueue(generation, queue, startAt = null, played = false, broa
   };
   const next = (failure = false, reason = 'noChannelVideos') => {
     if (!current()) return;
+    if (isRecordings()) {
+      if (!failure && state.recording.series && canStepRecording(1)) {
+        stepRecording(1);
+        return;
+      }
+      clearPlayer();
+      if (failure) showNoSignal('recordingUnavailable');
+      else showScreen('recording-ready', 'recordingEnded', '', 'recordingEnded', 'recordings');
+      return;
+    }
     const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
     const hasFinished = played || !failure;
     if (!upcoming.length && hasFinished) {
@@ -947,7 +1067,7 @@ function updateFeedbackLinks() {
   const repository = state.catalog?.repository;
   if (!repository) return;
   const details = video ? t('reportDetails', {
-    title: video.title, url: watchUrl, channel: state.channel.name,
+    title: video.title, url: watchUrl, channel: currentStation()?.name,
   }) : t('reportEmpty');
   for (const [id, title, body] of [
     ['suggest', t('suggestTitle'), t('suggestBody')],
@@ -1020,6 +1140,7 @@ const commands = {
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
   'reload-picture': () => reloadPicture?.(),
+  recordings: openRecordings,
   menu: () => {
     setMenu(!state.menuOpen);
     if (state.menuOpen) menu.scrollIntoView({ block: 'nearest' });
@@ -1044,6 +1165,7 @@ const commands = {
 const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute', 'reload-picture']);
 window.retroTV = {
   readState: readRemoteState,
+  recordingUrl,
   subscribe(listener) {
     remoteListeners.add(listener);
     return () => remoteListeners.delete(listener);
@@ -1055,7 +1177,7 @@ window.retroTV = {
       const channel = state.channels.find(({ id }) => id === value);
       if (channel) selectChannel(channel);
     } else if (action === 'mode' && typeof value === 'string') {
-      const mode = state.catalog?.modes.find(({ id }) => id === value);
+      const mode = availableModes().find(({ id }) => id === value);
       if (mode) selectMode(mode);
     }
   },
@@ -1068,9 +1190,11 @@ for (const button of decadeButtons) {
   button.addEventListener('click', () => selectDecade(Number(button.dataset.decade)));
 }
 renderDecade();
+recordingsDialog.addEventListener('close', () => setMenu(false));
 screenAction.addEventListener('click', () => {
   $('.tv-power').focus({ preventScroll: true });
   if (screenAction.dataset.action === 'power') commands.power();
+  else if (screenAction.dataset.action === 'recordings') openRecordings();
   else if (state.catalog) tune();
   else void loadCatalog();
 });
@@ -1175,16 +1299,24 @@ function loadCatalog() {
     try {
       const catalog = await fetchCatalogue();
       state.catalog = catalog;
-      state.mode = catalog.modes.find(({ id }) => id === pageOptions.get('modo')) ?? catalog.modes[0];
+      recordings.setCatalogue(catalog);
+      state.mode = availableModes().find(({ id }) => id === pageOptions.get('modo')) ?? catalog.modes[0];
       state.channel = catalog.channels.find(({ id }) => id === pageOptions.get('canal')) ?? null;
       $('#cinema-mode').textContent = modeLabel(state.mode);
       renderModes();
       renderChannels();
+      showChannel();
       renderCredits();
       updateFeedbackLinks();
       $('#catalog-error').hidden = true;
-      if (state.power) tune();
+      if (isRecordings()) {
+        const recording = recordings.fromLink(pageOptions);
+        if (recording) selectRecording(recording, false);
+        else if (!$('#tv-pair-dialog').hasAttribute('open')) openRecordings();
+      }
+      if (state.power) void tune();
     } catch {
+      recordings.setCatalogue(null);
       state.catalog = null;
       state.mode = null;
       $('#catalog-error').textContent = t('catalogError');

@@ -55,7 +55,9 @@
 
   function render() {
     const { power, muted, volume, channel, mode, programme, status, needsPlayback, canReloadPicture, fullscreen, channels, modes } = snapshot;
-    $('#phone-channel').textContent = channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
+    const recordings = mode === 'gravacoes';
+    $('#phone-channel').textContent = recordings ? t('recordings')
+      : channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
     $('#phone-programme').textContent = programme || t(status);
     $('#phone-volume').textContent = muted ? t('muted') : t('volumeMeter', { level: String(volume).padStart(2, '0') });
     $('#phone-playback-help').hidden = !needsPlayback;
@@ -68,7 +70,19 @@
     const mute = $('[data-phone-action="mute"]');
     mute.setAttribute('aria-pressed', muted);
     mute.textContent = t(muted ? 'unmute' : 'mute');
-    for (const button of controls.querySelectorAll('[data-phone-action^="channel-"]')) button.disabled = !power || !channels.length;
+    const navigation = $('#phone-navigation');
+    navigation.dataset.i18nLabel = recordings ? 'recordingNavigation' : 'channelNavigation';
+    navigation.setAttribute('aria-label', t(navigation.dataset.i18nLabel));
+    $('#phone-navigation-label').textContent = recordings ? 'VHS' : t('channelMark');
+    for (const [action, label, canStep] of [
+      ['channel-down', recordings ? 'recordingPrevious' : 'previousChannel', snapshot.recordingPrevious],
+      ['channel-up', recordings ? 'recordingNext' : 'nextChannel', snapshot.recordingNext],
+    ]) {
+      const button = controls.querySelector(`[data-phone-action="${action}"]`);
+      button.dataset.i18nLabel = label;
+      button.setAttribute('aria-label', t(label));
+      button.disabled = !power || !(recordings ? canStep : channels.length);
+    }
     renderChoices('mode', modes, mode, (item) => (window.retroLocale.language === 'en' && item.labelEn) || item.label);
     renderChoices('channel', channels, channel, (item) => item.name);
   }
