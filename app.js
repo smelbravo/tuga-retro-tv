@@ -933,17 +933,14 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
       return;
     }
     syncScreen();
-    // Keep the TV's loading display up while the embedded player's startup controls fade.
+    // PLAYING can arrive before the first frame is ready. Wait for the playback clock to advance.
     const startTime = target.getCurrentTime();
-    const startedAt = performance.now();
-    const revealAfter = startedAt + 4_800;
-    const deadline = startedAt + 8_000;
+    const deadline = performance.now() + 8_000;
     const waitForPlayback = () => {
       if (!current() || state.menuOpen || state.needsPlayback) return;
-      const now = performance.now();
-      if (now >= revealAfter && target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
+      if (target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
         revealVideo();
-      } else if (now >= deadline) {
+      } else if (performance.now() >= deadline) {
         next(true);
       } else {
         state.timer = setTimeout(waitForPlayback, 100);

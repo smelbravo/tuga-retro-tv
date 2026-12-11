@@ -343,14 +343,15 @@ a { color: inherit; }
   pointer-events: none;
 }
 
+/* Leave room for the embedded player's top and bottom interface outside the CRT picture. */
 .player-slot iframe {
   position: absolute;
   top: 50%;
   left: 50%;
   translate: -50% -50%;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: min(100cqw, calc(100cqh * 4 / 3));
+  height: calc(100% + 132px);
   border: 0;
   pointer-events: none;
 }
@@ -358,9 +359,8 @@ a { color: inherit; }
 .player-slot iframe.has-pillarbox {
   --framed-width: calc(var(--picture-width) + (1 - var(--picture-width)) * .35);
   width: min(calc(100cqw / var(--framed-width)), calc(100cqh * 16 / 9));
-  height: auto;
-  aspect-ratio: 16 / 9;
 }
+.tv.is-expanded .player-slot iframe:not(.has-pillarbox) { width: 100%; height: 100%; }
 .tv.is-expanded .player-slot iframe.has-pillarbox { --framed-width: var(--picture-width); }
 
 .tv-panel { min-width: 0; display: grid; grid-template-rows: auto 1fr; align-self: stretch; gap: 10px; padding: 8px 0 7px; }
