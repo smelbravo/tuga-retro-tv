@@ -371,6 +371,9 @@ function syncScreen() {
 
 function setMenu(open, resume = true) {
   if (state.menuOpen === open) return;
+  if (!open && resume && state.resumeAfterMenu && state.video?.source !== 'archive' && screenText.type === 'player') {
+    setScreenType('loading');
+  }
   state.menuOpen = open;
   if (open) {
     state.resumeAfterMenu = state.playing;
@@ -847,12 +850,11 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
     stopWaiting();
     state.playing = false;
     state.needsPlayback = true;
-    if (screenText.type === 'loading') {
+    if (screenText.type === 'loading' || video.source !== 'archive') {
       screenText.status = '';
-      renderNoise('loading');
+      setScreenType('loading');
       renderScreenText();
-    }
-    syncScreen();
+    } else syncScreen();
   };
   const revealVideo = () => {
     stopWaiting();
@@ -882,6 +884,11 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
   }
   if (generation !== state.generation || state.video !== video) return;
   const iframe = document.createElement('iframe');
+  const pictureWidth = video.youtubePictureWidth;
+  if (Number.isFinite(pictureWidth) && pictureWidth > 0 && pictureWidth < 1) {
+    iframe.classList.add('has-pillarbox');
+    iframe.style.setProperty('--picture-width', pictureWidth);
+  }
   const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}`);
   embedUrl.search = new URLSearchParams({
     enablejsapi: 1, origin: location.origin, hl: 'pt-PT', playsinline: 1,
@@ -926,14 +933,17 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
       return;
     }
     syncScreen();
-    // PLAYING can arrive before the picture is ready. Wait for the playback clock to advance.
+    // Keep the TV's loading display up while the embedded player's startup controls fade.
     const startTime = target.getCurrentTime();
-    const deadline = performance.now() + 8_000;
+    const startedAt = performance.now();
+    const revealAfter = startedAt + 4_800;
+    const deadline = startedAt + 8_000;
     const waitForPlayback = () => {
       if (!current() || state.menuOpen || state.needsPlayback) return;
-      if (target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
+      const now = performance.now();
+      if (now >= revealAfter && target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
         revealVideo();
-      } else if (performance.now() >= deadline) {
+      } else if (now >= deadline) {
         next(true);
       } else {
         state.timer = setTimeout(waitForPlayback, 100);
@@ -969,6 +979,10 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
           next();
         } else if (data === api.PlayerState.PLAYING) {
           onPlaying(target);
+        } else if (data === api.PlayerState.BUFFERING && !state.menuOpen && screenText.type === 'player') {
+          setScreenType('loading');
+          stopWaiting();
+          state.timer = setTimeout(showPlaybackButton, 8_000);
         } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
           state.playing = false;
           if (data === api.PlayerState.PAUSED && !state.menuOpen) {

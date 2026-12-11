@@ -152,7 +152,7 @@
   .room.is-recordings .tv:not(.is-expanded) {
     --landscape-picture: clamp(112px, calc(100dvh - 213px), 230px);
     width: min(100%, max(308px, calc(var(--landscape-picture) * 4 / 3 + 54px)));
-    padding: 7px 9px 0;
+    padding: 7px 9px 8px;
   }
   .room.is-recordings .tv:not(.is-expanded) .player-watch-tv { top: -36px; min-height: 33px; }
   .room.is-recordings .tv:not(.is-expanded) .tv-inset {
@@ -166,7 +166,6 @@
   .room.is-recordings .tv:not(.is-expanded) .tv-controls { gap: 5px; padding-block: 2px 6px; }
   .room.is-recordings .tv-controls :is(.tv-power, .expand-button, [data-command^="volume-"]) { min-width: 30px; min-height: 32px; }
   .room.is-recordings .tv-controls .menu-button { min-width: 42px; min-height: 38px; }
-  .room.is-recordings .tv-switch { gap: 4px; }
   .room.with-remote.is-recordings .viewing-layout {
     max-width: 760px;
     grid-template-columns: minmax(0, 1fr) minmax(175px, 220px);
