@@ -2077,6 +2077,19 @@
           "category": "noticias",
           "publisher": { "name": "Ricardo Loureiro", "url": "https://www.youtube.com/@RicardoLoureiro-RL" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "archive:kubo-e-as-duas-cordas-2016-pt-pt/Kubo.And.The.Two.Strings.2016.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4",
+          "source": "archive",
+          "archiveItem": "kubo-e-as-duas-cordas-2016-pt-pt",
+          "archiveFile": "Kubo.And.The.Two.Strings.2016.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4",
+          "durationSeconds": 6096,
+          "title": "Kubo e as Duas Cordas",
+          "year": 2016,
+          "category": "desenhos",
+          "recordingType": "filme",
+          "publisher": {"name": "LAIKA / Kubo e as Duas Cordas", "url": "https://archive.org/details/kubo-e-as-duas-cordas-2016-pt-pt"},
+          "schedule": [{"days": ["sab", "dom"], "period": "tarde"}]
         }
       ]
     },
