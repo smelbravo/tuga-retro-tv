@@ -1703,6 +1703,11 @@
       "id": "sic",
       "number": 3,
       "name": "SIC",
+      "broadcasts": [
+        {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-24T09:00:00.000Z"},
+        {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-25T09:00:00.000Z"},
+        {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2027-01-01T09:00:00.000Z"}
+      ],
       "videos": [
         {
           "id": "Ydtl63MzAqs",
