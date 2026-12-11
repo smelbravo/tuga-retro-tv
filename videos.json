@@ -1706,12 +1706,15 @@
       "broadcasts": [
         {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-24T09:00:00.000Z"},
         {"videoId": "archive:ratatui-ratatouille-2007-pt-pt-720p/Ratatouille.2007.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-24T16:30:00.000Z"},
+        {"videoId": "archive:os-smurfs-2011-pt-pt-720p/The.Smurfs.2011.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2026-12-24T18:30:00.000Z"},
         {"videoId": "archive:bolt-2008-pt-pt-720p/Bolt.2008.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2026-12-24T21:15:00.000Z"},
         {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-25T09:00:00.000Z"},
         {"videoId": "archive:ratatui-ratatouille-2007-pt-pt-720p/Ratatouille.2007.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2026-12-25T16:30:00.000Z"},
+        {"videoId": "archive:os-smurfs-2011-pt-pt-720p/The.Smurfs.2011.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2026-12-25T18:30:00.000Z"},
         {"videoId": "archive:bolt-2008-pt-pt-720p/Bolt.2008.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2026-12-25T21:15:00.000Z"},
         {"videoId": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2027-01-01T09:00:00.000Z"},
         {"videoId": "archive:ratatui-ratatouille-2007-pt-pt-720p/Ratatouille.2007.PORTUGUESE.720p.BRRip.x264-nTHD.mp4", "startsAt": "2027-01-01T16:30:00.000Z"},
+        {"videoId": "archive:os-smurfs-2011-pt-pt-720p/The.Smurfs.2011.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2027-01-01T18:30:00.000Z"},
         {"videoId": "archive:bolt-2008-pt-pt-720p/Bolt.2008.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4", "startsAt": "2027-01-01T21:15:00.000Z"}
       ],
       "videos": [
@@ -1923,6 +1926,19 @@
           "category": "desenhos",
           "recordingType": "filme",
           "publisher": {"name": "Pixar Animation Studios / Ratatui", "url": "https://archive.org/details/ratatui-ratatouille-2007-pt-pt-720p"},
+          "schedule": [{"days": ["sab", "dom"], "period": "tarde"}]
+        },
+        {
+          "id": "archive:os-smurfs-2011-pt-pt-720p/The.Smurfs.2011.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4",
+          "source": "archive",
+          "archiveItem": "os-smurfs-2011-pt-pt-720p",
+          "archiveFile": "The.Smurfs.2011.PORTUGUESE.720p.BDRiP.x264-nTHD.mp4",
+          "durationSeconds": 6163,
+          "title": "Os Smurfs",
+          "year": 2011,
+          "category": "desenhos",
+          "recordingType": "filme",
+          "publisher": {"name": "Sony Pictures Animation / Os Smurfs", "url": "https://archive.org/details/os-smurfs-2011-pt-pt-720p"},
           "schedule": [{"days": ["sab", "dom"], "period": "tarde"}]
         }
       ]
