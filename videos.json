@@ -1874,6 +1874,19 @@
           "category": "noticias",
           "publisher": { "name": "TRAZ P'RÁ FRENTE", "url": "https://www.youtube.com/@TRAZPRAFRENTE" },
           "schedule": [{ "days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite" }]
+        },
+        {
+          "id": "archive:asterix-o-dominio-dos-deuses-2014-pt-pt-720p/Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4",
+          "source": "archive",
+          "archiveItem": "asterix-o-dominio-dos-deuses-2014-pt-pt-720p",
+          "archiveFile": "Asterix.Le.Domaine.Des.Dieux.2014.PORTUGUESE.720p.BRRip.x264-nTHD.mp4",
+          "durationSeconds": 5132,
+          "title": "Astérix: O Domínio dos Deuses",
+          "year": 2014,
+          "category": "desenhos",
+          "recordingType": "filme",
+          "publisher": {"name": "SND Films / Astérix", "url": "https://archive.org/details/asterix-o-dominio-dos-deuses-2014-pt-pt-720p"},
+          "schedule": [{"days": ["sab", "dom"], "period": "manha"}]
         }
       ]
     },
@@ -29308,6 +29321,26 @@
           "category": "infantil",
           "publisher": {"name": "Os Teus Filmes Tuga", "url": "https://archive.org/details/mega-med-versao-portuguesa-sic-kapa-2017"},
           "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
+        }
+      ]
+    },
+    {
+      "id": "filmes-animados",
+      "number": 12,
+      "name": "Filmes Animados",
+      "videos": [
+        {
+          "id": "archive:rango-2011-pt-pt-720p/Rango.2011.PORTUGUESE.720p.BRRip.x264.AAC-nTHD.mp4",
+          "source": "archive",
+          "archiveItem": "rango-2011-pt-pt-720p",
+          "archiveFile": "Rango.2011.PORTUGUESE.720p.BRRip.x264.AAC-nTHD.mp4",
+          "durationSeconds": 6727,
+          "title": "Rango",
+          "year": 2011,
+          "category": "desenhos",
+          "recordingType": "filme",
+          "publisher": {"name": "Paramount Pictures / Rango", "url": "https://archive.org/details/rango-2011-pt-pt-720p"},
+          "schedule": [{"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "manha"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "tarde"}, {"days": ["seg", "ter", "qua", "qui", "sex", "sab", "dom"], "period": "noite"}]
         }
       ]
     }

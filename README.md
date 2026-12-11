@@ -4,7 +4,7 @@
 
 # Tuga Retro TV
 
-Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. A CRT set with physical-style buttons and an on-screen menu lets viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. The catalogue includes RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel, Panda Biggs and Jim Jam, alongside themed channels for animation, youth series and Portuguese music inspired by MTV Portugal.
+Tuga Retro TV is a browser-based simulation of Portuguese television from the 1990s and 2000s. A CRT set with physical-style buttons and an on-screen menu lets viewers channel-surf through programmes, cartoons, adverts, title sequences and music videos in European Portuguese. The catalogue includes RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel, Panda Biggs and Jim Jam, alongside themed channels for cartoons, animated films, youth series and Portuguese music inspired by MTV Portugal.
 
 ### Features
 
@@ -112,7 +112,7 @@ Tuga Retro TV is an independent project. Videos play directly from YouTube and t
 
 # Tuga Retro TV
 
-A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT com botões na caixa e um menu no ecrã permite fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo inclui RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel, Panda Biggs e Jim Jam, além de canais temáticos de animação, séries juvenis e música portuguesa inspirada na MTV Portugal.
+A Tuga Retro TV é uma simulação da televisão portuguesa dos anos 90 e 2000 que funciona no navegador. Uma televisão CRT com botões na caixa e um menu no ecrã permite fazer zapping por programas, desenhos animados, anúncios, genéricos e videoclipes em português de Portugal. O catálogo inclui RTP1, RTP2, SIC, TVI, Canal Panda, Disney Channel, Panda Biggs e Jim Jam, além de canais temáticos de desenhos animados, filmes animados, séries juvenis e música portuguesa inspirada na MTV Portugal.
 
 ### Funcionalidades
 
