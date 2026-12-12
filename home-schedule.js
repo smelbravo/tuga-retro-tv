@@ -6,6 +6,7 @@
   const { lisbonTime, activeMarathon, broadcastWindow, matchingVideos, fetchCatalogue } = window.retroSchedule;
   const content = document.querySelector('#schedule-content');
   const message = document.querySelector('#schedule-message');
+  const retry = document.querySelector('#schedule-retry');
   const days = document.querySelector('#schedule-days');
   const times = document.querySelector('#schedule-slots');
   const dateHeading = document.querySelector('#schedule-date');
@@ -99,7 +100,7 @@
 
   function tuneLink(channel) {
     const link = element('a', 'schedule-tune', `${t('scheduleTune')} →`);
-    link.href = `./tv.html?${new URLSearchParams({ modo: liveMode.id, canal: channel.id })}`;
+    link.href = `./tv.html?${new URLSearchParams({ modo: liveMode.id, canal: channel.id, 'todas-decadas': '1' })}`;
     link.setAttribute('aria-label', t('scheduleTuneChannel', { channel: channel.name }));
     return link;
   }
@@ -164,6 +165,9 @@
   }
 
   async function start() {
+    retry.hidden = true;
+    message.dataset.i18n = 'loadingSchedule';
+    message.textContent = t('loadingSchedule');
     try {
       catalog = await fetchCatalogue();
       liveMode = catalog.modes.find(({ schedule }) => schedule);
@@ -186,6 +190,7 @@
     } catch {
       message.dataset.i18n = 'scheduleError';
       message.textContent = t('scheduleError');
+      retry.hidden = false;
       return;
     }
     locale.subscribe(renderControls);
@@ -205,5 +210,6 @@
     }, 15_000);
   }
 
+  retry.addEventListener('click', start);
   void start();
 })();

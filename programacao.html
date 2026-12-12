@@ -10,9 +10,9 @@
   <link rel="preload" href="./fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./home.css?v=9">
-  <script src="./i18n.js?v=14" defer></script>
-  <script src="./schedule.js?v=21" defer></script>
-  <script src="./home-schedule.js?v=7" defer></script>
+  <script src="./i18n.js?v=20" defer></script>
+  <script src="./schedule.js?v=22" defer></script>
+  <script src="./home-schedule.js?v=8" defer></script>
 </head>
 <body class="home">
   <header class="home-header">
@@ -40,6 +40,7 @@
         <a class="schedule-watch" href="./tv.html?modo=ao-vivo"><span data-i18n="watchLive">Ver em direto</span> <span aria-hidden="true">→</span></a>
       </header>
       <p id="schedule-message" role="status" data-i18n="loadingSchedule">A carregar a programação…</p>
+      <button id="schedule-retry" class="schedule-watch" type="button" data-i18n="retry" hidden>Tentar novamente</button>
       <div id="schedule-content" hidden>
         <div id="schedule-days" class="schedule-days" role="group" aria-label="Dia da programação" data-i18n-label="scheduleDays"></div>
         <h2 id="schedule-date" aria-live="polite"></h2>

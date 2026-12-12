@@ -18,6 +18,9 @@ const autoplayRetry = $('#autoplay-retry');
 const volumeDisplay = $('#volume-osd');
 const number = (value) => String(value).padStart(2, '0');
 const secondsPerDay = 86_400;
+const pictureTimeout = 12_000;
+const archivePictureTimeout = 18_000;
+const maxFailedVideos = 4;
 const preferenceKey = 'tuga-retro-tv';
 const decades = [1990, 2000];
 const decadeButtons = document.querySelectorAll('[data-decade]');
@@ -33,9 +36,10 @@ function readPreferences() {
 }
 
 const preferences = readPreferences();
+let savedDecade = decades.includes(preferences.decade) ? preferences.decade : null;
 const state = {
   catalog: null, mode: null, channels: [], channel: null, power: false, recording: null,
-  decade: decades.includes(preferences.decade) ? preferences.decade : null,
+  decade: pageOptions.get('todas-decadas') === '1' ? null : savedDecade,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
@@ -47,6 +51,7 @@ let volumeTimer = 0;
 let noiseTimer = 0;
 let menuPage = 'home';
 let reloadPicture;
+let startPlayback;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 const remoteListeners = new Set();
 let remoteUpdatePending = false;
@@ -96,9 +101,9 @@ function publishRemoteState() {
 }
 
 function rememberPreferences() {
-  const { volume, muted, retro, clock, decade } = state;
+  const { volume, muted, retro, clock } = state;
   try {
-    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock, decade }));
+    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock, decade: savedDecade }));
   } catch {
     // Os comandos continuam disponíveis quando o navegador bloqueia o armazenamento local.
   }
@@ -199,6 +204,7 @@ function openRecordings() {
 function selectRecording(recording, powerOn = true) {
   state.recording = recording;
   setMode(recordingsMode);
+  if (powerOn) $('#glass').scrollIntoView({ block: 'nearest' });
   if (powerOn && !state.power) setPower(true);
   else void tune();
 }
@@ -230,9 +236,10 @@ function renderDecade() {
 
 function selectDecade(decade) {
   state.decade = state.decade === decade ? null : decade;
+  savedDecade = state.decade;
   renderDecade();
   rememberPreferences();
-  if (!state.catalog) return;
+  if (!state.catalog || isRecordings()) return;
   if (state.power) prepareStaticSound();
   renderChannels();
   void tune();
@@ -371,13 +378,13 @@ function syncScreen() {
 
 function setMenu(open, resume = true) {
   if (state.menuOpen === open) return;
-  if (!open && resume && state.resumeAfterMenu && state.video?.source !== 'archive' && screenText.type === 'player') {
-    setScreenType('loading');
-  }
   state.menuOpen = open;
   if (open) {
-    state.resumeAfterMenu = state.playing;
-    state.player?.pauseVideo?.();
+    state.resumeAfterMenu = state.playerReady && !state.needsPlayback;
+    if (state.resumeAfterMenu) {
+      clearTimeout(state.timer);
+      state.player.pauseVideo();
+    }
   }
   menuButton.setAttribute('aria-expanded', open);
   remoteMenuButton.setAttribute('aria-expanded', open);
@@ -388,8 +395,9 @@ function setMenu(open, resume = true) {
     if (document.activeElement && menu.contains(document.activeElement)) {
       (tv.classList.contains('is-expanded') ? $('.cinema-close') : menuButton).focus({ preventScroll: true });
     }
-    if (resume && state.resumeAfterMenu) state.player?.playVideo?.();
+    const shouldPlay = resume && state.resumeAfterMenu;
     state.resumeAfterMenu = false;
+    if (shouldPlay) startPlayback?.();
   }
 }
 
@@ -606,7 +614,7 @@ function tick() {
     }
     countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
-  if (state.mode?.schedule) {
+  if (state.mode?.schedule && !state.menuOpen && !powerTimer) {
     const mode = tuningMode();
     const broadcasts = state.catalog.channels.map((channel) => activeBroadcast(channel, time, mode));
     const minute = `${time.date}T${time.display}:${broadcasts.map((broadcast) => broadcast?.start).join(',')}`;
@@ -693,13 +701,17 @@ function loadYouTube() {
 
 function clearPlayer() {
   clearTimeout(state.timer);
-  reloadPicture = undefined;
+  reloadPicture = startPlayback = undefined;
   const player = state.player;
   state.player = null;
   state.playerReady = false;
   state.playing = false;
   state.needsPlayback = false;
-  player?.destroy();
+  try {
+    player?.destroy();
+  } catch {
+    // O iframe pode já ter sido removido pelo leitor externo.
+  }
   slot.replaceChildren();
 }
 
@@ -708,7 +720,7 @@ async function tune(preferredVideo = null) {
   if (powerTimer) return;
   const generation = ++state.generation;
   const previous = state.video?.id;
-  setMenu(false, false);
+  if (!recordingsDialog.hasAttribute('open')) setMenu(false, false);
   clearPlayer();
   state.video = null;
   state.queuedVideo = null;
@@ -765,7 +777,10 @@ async function tune(preferredVideo = null) {
   }
 }
 
-async function playQueue(generation, queue, { startAt = null, played = false, broadcastStart, retried = false } = {}) {
+async function playQueue(generation, queue, {
+  startAt = null, played = false, broadcastStart, retried = false, failures = 0,
+} = {}) {
+  if (generation !== state.generation) return;
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
@@ -775,21 +790,26 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
     ? video.durationSeconds : null;
   const randomPosition = (seconds) => Math.floor(seconds * (.12 + Math.random() * .66));
   showScreen('loading', '', '', 'loading', '', true);
-  const bounds = slot.getBoundingClientRect();
+  const bounds = $('#glass').getBoundingClientRect();
   const visibleWidth = Math.max(0, Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0));
   const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
-  const autoplay = visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
+  const autoplay = isRecordings() || visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
   const start = startAt ?? (duration === null ? null : duration > 4 ? randomPosition(duration) : 0);
   const livePosition = () => broadcastStart === undefined ? start : Math.max(0, Math.floor((Date.now() - broadcastStart) / 1_000));
-  let player;
+  let player = null;
+  let showedPicture = false;
+  let deadline = 0;
   const current = () => generation === state.generation && state.player === player;
   reloadPicture = () => {
     if (!current() || state.menuOpen || screenText.type !== 'player') return;
     const position = player.getCurrentTime();
-    void playQueue(generation, queue, { startAt: Number.isFinite(position) ? Math.floor(position) : start, played });
+    void playQueue(generation, queue, {
+      startAt: Number.isFinite(position) ? Math.floor(position) : start, played: true, failures: 0,
+    });
   };
-  const next = (failure = false, reason = 'noChannelVideos', retryable = true) => {
+  const next = (reason, { retryable = true, skipYouTube = false } = {}) => {
     if (!current()) return;
+    const failure = Boolean(reason);
     if (isRecordings()) {
       if (failure && retryable && !retried) {
         const time = player?.getCurrentTime();
@@ -810,8 +830,21 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
       else showScreen('recording-ready', 'recordingEnded', '', 'recordingEnded', 'recordings');
       return;
     }
-    const upcoming = failure ? remaining.filter((item) => item.id !== video.id) : remaining;
-    const hasFinished = played || !failure;
+    const hasFinished = played || showedPicture || !failure;
+    const failedCount = failure ? (showedPicture ? 1 : failures + 1) : 0;
+    if (failedCount >= maxFailedVideos) {
+      clearPlayer();
+      showNoSignal(reason);
+      return;
+    }
+    let upcoming = remaining;
+    if (failure) {
+      upcoming = remaining.filter((item) => item.id !== video.id && (!skipYouTube || item.source === 'archive'));
+      if (!state.lastSchedule.startsWith('marathon:')) {
+        const alternative = upcoming.findIndex((item) => (item.source === 'archive') !== (video.source === 'archive'));
+        if (alternative > 0) upcoming.unshift(...upcoming.splice(alternative, 1));
+      }
+    }
     if (!upcoming.length && hasFinished) {
       const time = lisbonTime();
       if (state.lastSchedule.startsWith('broadcast:')) {
@@ -825,14 +858,17 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
         return;
       }
       if (activeMarathon(state.channel, time)) {
-        void tune();
+        if (failure) {
+          clearPlayer();
+          showNoSignal(reason);
+        } else void tune();
         return;
       }
       if (tuneNextChannel(time)) return;
     }
     clearPlayer();
     if (!upcoming.length) {
-      showNoSignal(hasFinished ? 'programmeEnded' : reason);
+      showNoSignal(failure ? reason : 'programmeEnded');
       return;
     }
     state.queuedVideo = upcoming[0];
@@ -840,24 +876,25 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
     state.timer = setTimeout(() => {
       if (generation === state.generation) {
         const nextStart = failure && startAt === null ? null : 0;
-        void playQueue(generation, upcoming, { startAt: nextStart, played: hasFinished });
+        void playQueue(generation, upcoming, { startAt: nextStart, played: hasFinished, failures: failedCount });
       }
     }, 350);
   };
-  const stopWaiting = () => clearTimeout(state.timer);
+  const stopWaiting = () => {
+    clearTimeout(state.timer);
+    deadline = 0;
+  };
   const showPlaybackButton = () => {
     if (!current()) return;
     stopWaiting();
     state.playing = false;
     state.needsPlayback = true;
-    if (screenText.type === 'loading' || video.source !== 'archive') {
-      screenText.status = '';
-      setScreenType('loading');
-      renderScreenText();
-    } else syncScreen();
+    state.resumeAfterMenu = false;
+    showScreen('loading', '', '', '', '', true);
   };
   const revealVideo = () => {
     stopWaiting();
+    showedPicture = true;
     state.playing = true;
     state.needsPlayback = false;
     screenText.video = video;
@@ -865,9 +902,41 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
     syncPlayerSound();
     renderScreenText();
   };
+  const waitForPicture = (isPlaying, reason = 'noChannelVideos', timeout = pictureTimeout) => {
+    if (deadline || state.needsPlayback || (state.menuOpen && state.playerReady)) return;
+    state.playing = false;
+    if (screenText.type !== 'loading') showScreen('loading', '', '', 'loading', '', true);
+    syncPlayerSound();
+    deadline = performance.now() + timeout;
+    let previousTime;
+    const check = () => {
+      if (!current()) return;
+      const time = state.playerReady ? player.getCurrentTime() : undefined;
+      if (!state.menuOpen && isPlaying() && time > previousTime + .04) {
+        revealVideo();
+        return;
+      }
+      if (performance.now() >= deadline) {
+        next(reason);
+        return;
+      }
+      // Keep the baseline until the clock advances enough to confirm a picture.
+      if (!Number.isFinite(previousTime) || time < previousTime) previousTime = time;
+      state.timer = setTimeout(check, 120);
+    };
+    state.timer = setTimeout(check, 120);
+  };
+  const requestPlayback = (play, watch) => {
+    if (!current() || !state.playerReady || state.menuOpen) return;
+    state.needsPlayback = false;
+    stopWaiting();
+    showScreen('loading', '', '', 'loading', '', true);
+    watch();
+    play();
+  };
   if (video.source === 'archive') {
     player = mountArchive(video, {
-      livePosition, randomPosition, autoplay, current, next, revealVideo, showPlaybackButton,
+      livePosition, randomPosition, autoplay, current, next, stopWaiting, waitForPicture, requestPlayback, showPlaybackButton,
     });
     state.player = player;
     return;
@@ -876,10 +945,7 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
   try {
     api = await loadYouTube();
   } catch {
-    if (generation === state.generation && state.video === video) {
-      player = state.player;
-      next(true, 'youtubeUnavailable');
-    }
+    next('youtubeUnavailable', { skipYouTube: true });
     return;
   }
   if (generation !== state.generation || state.video !== video) return;
@@ -899,6 +965,7 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
   if (position > 0) embedUrl.searchParams.set('start', position);
   iframe.title = `${video.title} — YouTube`;
   iframe.tabIndex = -1;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   iframe.src = embedUrl.href;
   slot.append(iframe);
@@ -906,20 +973,19 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
   let captionsConfigured = false;
   const setCaptionsDefault = (target) => {
     // The player can select a track from the viewer's preferences after it becomes ready.
-    if (captionsConfigured || !target.getOptions('captions')?.includes('track')) return;
+    if (captionsConfigured || !target.getOptions?.('captions')?.includes('track')) return;
     captionsConfigured = true;
     target.setOption('captions', 'track', {});
   };
+  const watch = () => waitForPicture(() => state.playerReady && player.getPlayerState() === api.PlayerState.PLAYING);
   const onPlaying = (target) => {
     if (state.menuOpen) {
-      state.resumeAfterMenu = true;
+      if (!state.needsPlayback) state.resumeAfterMenu = true;
+      stopWaiting();
       target.pauseVideo();
       return;
     }
-    state.playing = true;
-    state.needsPlayback = false;
     setCaptionsDefault(target);
-    stopWaiting();
     // Only videos without a catalogue duration need to seek after playback starts.
     if (seekPending) {
       const loadedDuration = target.getDuration();
@@ -928,103 +994,78 @@ async function playQueue(generation, queue, { startAt = null, played = false, br
         if (loadedDuration > 4) target.seekTo(randomPosition(loadedDuration), true);
       }
     }
-    if (screenText.type !== 'loading') {
-      revealVideo();
-      return;
-    }
-    syncScreen();
-    // PLAYING can arrive before the first frame is ready. Wait for the playback clock to advance.
-    const startTime = target.getCurrentTime();
-    const deadline = performance.now() + 8_000;
-    const waitForPlayback = () => {
-      if (!current() || state.menuOpen || state.needsPlayback) return;
-      if (target.getPlayerState() === api.PlayerState.PLAYING && target.getCurrentTime() > startTime + .04) {
-        revealVideo();
-      } else if (performance.now() >= deadline) {
-        next(true);
-      } else {
-        state.timer = setTimeout(waitForPlayback, 100);
-      }
-    };
-    state.timer = setTimeout(waitForPlayback, 100);
+    if (!state.playing) watch();
   };
-  player = new api.Player(iframe, {
-    events: {
-      onReady: ({ target }) => {
-        if (!current()) return;
-        stopWaiting();
-        state.playerReady = true;
-        syncPlayerSound();
-        setCaptionsDefault(target);
-        const playerState = target.getPlayerState();
-        if (playerState === api.PlayerState.PLAYING) {
-          onPlaying(target);
-        } else if (state.needsPlayback || !autoplay) {
-          showPlaybackButton();
-        } else {
-          state.timer = setTimeout(showPlaybackButton, 8_000);
-          if (state.menuOpen) state.resumeAfterMenu = true;
-          else if (playerState !== api.PlayerState.BUFFERING) target.playVideo();
-        }
-      },
-      onApiChange: ({ target }) => {
-        if (current()) setCaptionsDefault(target);
-      },
-      onStateChange: ({ data, target }) => {
-        if (!current()) return;
-        if (data === api.PlayerState.ENDED) {
-          next();
-        } else if (data === api.PlayerState.PLAYING) {
-          onPlaying(target);
-        } else if (data === api.PlayerState.BUFFERING && !state.menuOpen && screenText.type === 'player') {
-          setScreenType('loading');
-          stopWaiting();
-          state.timer = setTimeout(showPlaybackButton, 8_000);
-        } else if (data === api.PlayerState.PAUSED || data === api.PlayerState.CUED) {
-          state.playing = false;
-          if (data === api.PlayerState.PAUSED && !state.menuOpen) {
+  try {
+    player = new api.Player(iframe, {
+      events: {
+        onReady: ({ target }) => {
+          if (!current()) return;
+          state.playerReady = true;
+          syncPlayerSound();
+          setCaptionsDefault(target);
+          const playerState = target.getPlayerState();
+          if (state.needsPlayback || !autoplay) {
             showPlaybackButton();
+          } else if (state.menuOpen) {
+            stopWaiting();
+            state.resumeAfterMenu = true;
+            target.pauseVideo();
+          } else if (playerState === api.PlayerState.PLAYING) {
+            onPlaying(target);
+          } else if (playerState !== api.PlayerState.BUFFERING) {
+            target.playVideo();
           }
-        }
+        },
+        onApiChange: ({ target }) => {
+          if (current()) setCaptionsDefault(target);
+        },
+        onStateChange: ({ data, target }) => {
+          if (!current()) return;
+          if (data === api.PlayerState.ENDED) next();
+          else if (data === api.PlayerState.PLAYING) onPlaying(target);
+          else if (data === api.PlayerState.BUFFERING) watch();
+          else if (data === api.PlayerState.PAUSED && state.playing && !state.menuOpen
+            && target.getPlayerState() === api.PlayerState.PAUSED) showPlaybackButton();
+        },
+        onAutoplayBlocked: () => {
+          if (!state.playing) showPlaybackButton();
+        },
+        onError: ({ data }) => {
+          next(data === 153 ? 'youtubeReferrer' : 'noChannelVideos', { retryable: data === 5, skipYouTube: data === 153 });
+        },
       },
-      onAutoplayBlocked: () => {
-        showPlaybackButton();
-      },
-      onError: ({ data }) => {
-        if (!current()) return;
-        if (data === 153 && !isRecordings()) {
-          clearPlayer();
-          showNoSignal('youtubeReferrer');
-          return;
-        }
-        next(true, data === 153 ? 'youtubeReferrer' : 'noChannelVideos', false);
-      },
-    },
-  });
+    });
+  } catch {
+    next('youtubeUnavailable', { skipYouTube: true });
+    return;
+  }
   state.player = player;
-  state.timer = setTimeout(() => next(true), 18_000);
+  startPlayback = () => requestPlayback(() => player.playVideo(), watch);
+  watch();
 }
 
-function mountArchive(video, { livePosition, randomPosition, autoplay, current, next, revealVideo, showPlaybackButton }) {
+function mountArchive(video, {
+  livePosition, randomPosition, autoplay, current, next, stopWaiting, waitForPicture, requestPlayback, showPlaybackButton,
+}) {
   const media = document.createElement('video');
   media.playsInline = true;
   media.muted = true;
   media.preload = 'auto';
   media.setAttribute('aria-label', video.title);
-  const failed = () => next(true, 'archiveUnavailable');
-  const waitForPicture = () => {
-    clearTimeout(state.timer);
-    state.timer = setTimeout(failed, 18_000);
-  };
+  const failed = () => next('archiveUnavailable');
+  const watch = () => waitForPicture(
+    () => !media.paused && !media.seeking && media.readyState >= 2,
+    'archiveUnavailable', archivePictureTimeout,
+  );
   const playVideo = () => {
-    if (!current()) return;
-    waitForPicture();
-    media.play().catch((error) => {
+    media.play()?.catch((error) => {
       if (!current() || state.menuOpen || error.name === 'AbortError') return;
       if (error.name === 'NotAllowedError') showPlaybackButton();
       else failed();
     });
   };
+  startPlayback = () => requestPlayback(playVideo, watch);
   media.addEventListener('loadedmetadata', () => {
     if (!current()) return;
     state.playerReady = true;
@@ -1034,47 +1075,35 @@ function mountArchive(video, { livePosition, randomPosition, autoplay, current, 
     }
     if (!autoplay) showPlaybackButton();
     else if (state.menuOpen) {
-      clearTimeout(state.timer);
+      stopWaiting();
       state.resumeAfterMenu = true;
     } else playVideo();
   }, { once: true });
   media.addEventListener('playing', () => {
     if (!current()) return;
     if (state.menuOpen) {
-      state.resumeAfterMenu = true;
+      if (!state.needsPlayback) state.resumeAfterMenu = true;
+      stopWaiting();
       media.pause();
-    } else if (screenText.type !== 'player' || state.needsPlayback) revealVideo();
-    else {
-      state.playing = true;
-      clearTimeout(state.timer);
-    }
+    } else if (!state.playing) watch();
   });
   media.addEventListener('pause', () => {
-    if (!current()) return;
-    clearTimeout(state.timer);
-    state.playing = false;
-    if (!media.ended && !state.menuOpen) showPlaybackButton();
+    if (current() && media.paused && state.playing && !media.ended && !state.menuOpen) showPlaybackButton();
   });
   media.addEventListener('waiting', () => {
-    if (current() && !state.menuOpen && !media.paused) waitForPicture();
+    if (current() && !media.paused) watch();
   });
   media.addEventListener('ended', () => next());
   media.addEventListener('error', failed);
   slot.append(media);
   if (archiveId(video.archiveItem, video.archiveFile) === video.id) {
     media.src = archiveMediaUrl(video.archiveItem, video.archiveFile);
-    waitForPicture();
+    watch();
   } else {
     state.timer = setTimeout(failed, 0);
   }
   return {
-    playVideo,
-    pauseVideo: () => {
-      if (!media.paused) {
-        state.resumeAfterMenu = true;
-        media.pause();
-      }
-    },
+    pauseVideo: () => media.pause(),
     getCurrentTime: () => media.currentTime,
     mute: () => { media.muted = true; },
     unMute: () => { media.muted = false; },
@@ -1224,7 +1253,9 @@ for (const button of decadeButtons) {
   button.addEventListener('click', () => selectDecade(Number(button.dataset.decade)));
 }
 renderDecade();
-recordingsDialog.addEventListener('close', () => setMenu(false));
+recordingsDialog.addEventListener('close', () => {
+  if (!recordingsDialog.hasAttribute('open')) setMenu(false);
+});
 screenAction.addEventListener('click', () => {
   $('.tv-power').focus({ preventScroll: true });
   if (screenAction.dataset.action === 'power') commands.power();
@@ -1252,14 +1283,16 @@ for (const button of menu.querySelectorAll('[data-menu-target]')) {
   button.addEventListener('click', () => showMenuPage(button.dataset.menuTarget));
 }
 autoplayRetry.addEventListener('click', () => {
-  if (!state.playerReady || !state.needsPlayback) return;
-  state.player.playVideo();
+  if (state.needsPlayback) startPlayback?.();
 });
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
   trigger.addEventListener('click', () => {
     if (trigger.dataset.dialog === 'credits-dialog') renderCredits();
-    document.getElementById(trigger.dataset.dialog).showModal();
+    window.retroTVDialog.open(document.getElementById(trigger.dataset.dialog));
   });
+}
+for (const button of document.querySelectorAll('[data-dialog-close]')) {
+  button.addEventListener('click', () => window.retroTVDialog.close(button.closest('dialog')));
 }
 
 const shortcuts = {
@@ -1267,7 +1300,14 @@ const shortcuts = {
   ArrowRight: 'volume-up', m: 'mute', f: 'fullscreen', r: 'retro', i: 'view',
 };
 document.addEventListener('keydown', (event) => {
-  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]')) return;
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  const dialog = $('dialog[open]');
+  if (dialog) {
+    if (event.key === 'Escape' && !dialog.showModal && dialog.querySelector('[data-dialog-close]')) {
+      window.retroTVDialog.close(dialog);
+    }
+    return;
+  }
   if (event.key === 'Escape' && state.menuOpen) {
     event.preventDefault();
     setMenu(false);
@@ -1345,7 +1385,10 @@ function loadCatalog() {
       $('#catalog-error').hidden = true;
       if (isRecordings()) {
         const recording = recordings.fromLink(pageOptions);
-        if (recording) selectRecording(recording, false);
+        if (recording) {
+          selectRecording(recording, false);
+          return;
+        }
         else if (!$('#tv-pair-dialog').hasAttribute('open')) openRecordings();
       }
       if (state.power) void tune();

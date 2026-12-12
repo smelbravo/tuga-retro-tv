@@ -85,11 +85,17 @@
   }
 
   async function fetchCatalogue() {
-    const response = await fetch('./videos.json?v=21', { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const catalog = await response.json();
-    if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
-    return catalog;
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 12_000);
+    try {
+      const response = await fetch('./videos.json?v=21', { cache: 'no-cache', signal: request.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const catalog = await response.json();
+      if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');
+      return catalog;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   window.retroSchedule = { lisbonTime, activeMarathon, marathonTitle, activeBroadcast, broadcastWindow, matchingVideos, fetchCatalogue };
