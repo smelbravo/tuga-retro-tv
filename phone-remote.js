@@ -8,6 +8,7 @@
   const controls = $('#phone-controls');
   const retry = $('#phone-retry');
   const disconnect = $('#phone-disconnect');
+  const renderRecordingRemote = window.retroRecordingRemote.makeRemote($('#phone-recording-remote'), sendCommand);
   let stop;
   let code;
   let connection;
@@ -54,11 +55,12 @@
   }
 
   function render() {
-    const { power, muted, volume, channel, mode, programme, status, needsPlayback, canReloadPicture, fullscreen, channels, modes } = snapshot;
+    const { power, muted, volume, channel, mode, programme, status, needsPlayback, canReloadPicture, fullscreen,
+      channels, modes, recordingTransport } = snapshot;
     const recordings = mode === 'gravacoes';
     $('#phone-channel').textContent = recordings ? t('recordings')
       : channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
-    $('#phone-programme').textContent = programme || t(status);
+    $('#phone-programme').textContent = [programme || t(status), recordingTransport?.paused && t('recordingPaused')].filter(Boolean).join(' · ');
     $('#phone-volume').textContent = muted ? t('muted') : t('volumeMeter', { level: String(volume).padStart(2, '0') });
     const playbackHelp = $('#phone-playback-help');
     playbackHelp.hidden = !needsPlayback;
@@ -74,6 +76,8 @@
     mute.setAttribute('aria-pressed', muted);
     mute.textContent = t(muted ? 'unmute' : 'mute');
     const navigation = $('#phone-navigation');
+    navigation.hidden = Boolean(recordingTransport);
+    renderRecordingRemote(recordingTransport);
     navigation.dataset.i18nLabel = recordings ? 'recordingNavigation' : 'channelNavigation';
     navigation.setAttribute('aria-label', t(navigation.dataset.i18nLabel));
     $('#phone-navigation-label').textContent = recordings ? 'VHS' : t('channelMark');
@@ -142,10 +146,13 @@
     });
   }
 
+  function sendCommand(action, value) {
+    if (connection?.open && snapshot) connection.send({ type: 'command', action, value });
+  }
+
   controls.addEventListener('click', (event) => {
     const button = event.target.closest('[data-phone-action]');
-    if (!button || button.disabled || !connection?.open || !snapshot) return;
-    connection.send({ type: 'command', action: button.dataset.phoneAction, value: button.value });
+    if (button && !button.disabled) sendCommand(button.dataset.phoneAction, button.value);
   });
   retry.addEventListener('click', () => connect());
   disconnect.addEventListener('click', () => {

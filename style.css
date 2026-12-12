@@ -191,6 +191,7 @@ a { color: inherit; }
 }
 .glass {
   --tube-inset: 11px;
+  container: crt / inline-size;
   width: 100%;
   min-width: 0;
   aspect-ratio: 4 / 3;
@@ -664,6 +665,59 @@ dialog a { color: var(--green); }
 kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: var(--green); font: .75rem var(--mono); }
 .noscript { margin: 1rem; }
 
+@container crt (max-width: 460px) {
+  .with-remote .tv-menu { padding: clamp(7px, 3.2cqw, 16px); }
+  .with-remote .menu-head { margin-bottom: clamp(5px, 2cqw, 10px); }
+  .with-remote .menu-head h2 { font-size: clamp(1.22rem, 7.5cqw, 2rem); line-height: .95; }
+  .with-remote .menu-grid { gap: clamp(4px, 1.7cqw, 8px); grid-auto-rows: minmax(38px, 1fr); }
+  .with-remote .menu-grid button {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: clamp(4px, 2cqw, 10px);
+    min-width: 0;
+    padding: 4px clamp(4px, 2cqw, 10px);
+    text-align: left;
+    font-size: clamp(.98rem, 5cqw, 1.24rem);
+    line-height: 1;
+  }
+  .with-remote .menu-grid button span[aria-hidden] {
+    flex: 0 0 1.15em;
+    text-align: center;
+    font-size: clamp(1.15rem, 6cqw, 1.6rem);
+  }
+  .with-remote .menu-tile-label { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@container crt (max-width: 230px) {
+  .with-remote .tv-menu { padding: 6px; }
+  .with-remote .menu-head { grid-template-columns: 28px minmax(0, 1fr) 28px; }
+  .with-remote .menu-head button { min-height: 28px; }
+  .with-remote .menu-grid { grid-auto-rows: minmax(34px, 1fr); }
+  .with-remote .menu-grid button { min-height: 34px; justify-content: center; text-align: center; }
+  .with-remote .menu-grid button span[aria-hidden] { display: none; }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .room.with-remote { padding-inline: clamp(13px, 2.4vw, 22px); }
+  .room.with-remote .viewing-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(204px, 26vw, 230px);
+    gap: clamp(12px, 2.2vw, 22px);
+  }
+  .with-remote .remote-panel { padding: 10px; }
+  .with-remote .tv-controls { column-gap: clamp(8px, 1.7vw, 17px); }
+  .with-remote .remote-panel .channel { gap: 3px; padding-inline: 4px; font-size: clamp(.92rem, 1.85vw, 1rem); }
+  .with-remote .remote-panel .channel-led { display: none; }
+}
+
+@media (min-width: 761px) and (max-height: 730px) {
+  .room.with-remote { padding-block: 72px 26px; }
+  .with-remote .remote-panel {
+    max-height: max(280px, calc(100svh - 98px));
+    overflow-y: auto;
+    scrollbar-color: #68795d #222820;
+  }
+}
+
 @media (max-width: 760px) {
   .room.with-remote { padding-block: 77px 29px; align-items: start; }
   .room.with-remote .viewing-layout { max-width: 560px; grid-template-columns: minmax(0, 1fr); gap: 21px; }
@@ -672,6 +726,7 @@ kbd { padding: 1px 4px; border: 1px solid #7a8c71; border-radius: 3px; color: va
   .remote-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 13px; }
   .remote-header { grid-column: 1 / -1; margin-bottom: 0; }
   .remote { grid-row: 2 / 4; }
+  .room.is-recordings .remote { grid-row: 2; }
   .remote-modes, .remote-channels { margin-top: 0; }
 }
 

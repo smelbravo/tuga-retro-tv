@@ -26,6 +26,7 @@ const decades = [1990, 2000];
 const decadeButtons = document.querySelectorAll('[data-decade]');
 const recordingsMode = { id: 'gravacoes', label: 'Gravações', labelEn: 'Recordings' };
 const recordingsDialog = $('#recordings-dialog');
+const { jump: recordingJump, makeRemote: makeRecordingRemote } = window.retroRecordingRemote;
 
 function readPreferences() {
   try {
@@ -45,6 +46,7 @@ const state = {
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
   scheduleMinute: '',
   menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
+  recordingPaused: false,
 };
 let powerTimer = 0;
 let volumeTimer = 0;
@@ -52,10 +54,12 @@ let noiseTimer = 0;
 let menuPage = 'home';
 let reloadPicture;
 let startPlayback;
+let recordingSeek;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 const remoteListeners = new Set();
 let remoteUpdatePending = false;
 const recordings = window.retroRecordings.makeLibrary(recordingsDialog, selectRecording);
+const renderRecordingRemote = makeRecordingRemote($('#room-recording-remote'), (action) => window.retroTV.command(action));
 
 function isRecordings() {
   return state.mode === recordingsMode;
@@ -73,6 +77,51 @@ function canStepRecording(step) {
   return Boolean(state.power && state.recording?.items[state.recording.index + step]);
 }
 
+function readRecordingTransport() {
+  if (!isRecordings()) return null;
+  const active = state.power && !state.menuOpen;
+  const hasPicture = active && state.playerReady && screenText.type === 'player';
+  const duration = hasPicture ? state.player.getDuration() : 0;
+  return {
+    playing: hasPicture && state.playing,
+    paused: state.recordingPaused,
+    series: Boolean(state.recording?.series),
+    canToggle: hasPicture || (active && (state.playerReady && state.needsPlayback || screenText.status === 'recordingEnded')),
+    canSeek: Number.isFinite(duration) && duration > 0,
+    previous: canStepRecording(-1), next: canStepRecording(1),
+  };
+}
+
+function toggleRecordingPlayback() {
+  const transport = readRecordingTransport();
+  if (!transport?.canToggle) return;
+  if (transport.playing) {
+    state.recordingPaused = true;
+    state.playing = false;
+    state.player.pauseVideo();
+    syncScreen();
+    renderScreenText();
+  } else if (screenText.status === 'recordingEnded') {
+    void tune();
+  } else {
+    startPlayback?.();
+  }
+}
+
+function seekRecording(offset = null) {
+  if (!readRecordingTransport()?.canSeek) return;
+  const { player } = state;
+  const now = performance.now();
+  const current = player.getCurrentTime();
+  // The iframe can report its previous position briefly after a jump.
+  const base = recordingSeek && now < recordingSeek.until && Math.abs(current - recordingSeek.position) > 1
+    ? recordingSeek.position : current;
+  const position = offset === null ? 0 : Math.max(0, Math.min(base + offset, player.getDuration() - .25));
+  if (!Number.isFinite(position)) return;
+  recordingSeek = { position, until: now + 850 };
+  player.seekTo(position, true);
+}
+
 function availableModes() {
   return state.catalog ? [...state.catalog.modes, recordingsMode] : [];
 }
@@ -83,7 +132,8 @@ function readRemoteState() {
     channel: currentStation()?.id, mode: state.mode?.id,
     programme: screenText.video?.title, status: screenText.status, needsPlayback: state.needsPlayback,
     recordingPrevious: isRecordings() && canStepRecording(-1), recordingNext: isRecordings() && canStepRecording(1),
-    canReloadPicture: screenText.type === 'player' && !state.menuOpen && !state.needsPlayback,
+    recordingTransport: readRecordingTransport(),
+    canReloadPicture: screenText.type === 'player' && !state.menuOpen && !state.needsPlayback && !state.recordingPaused,
     fullscreen: tv.classList.contains('is-expanded'),
     channels: state.channels.map(({ id, number, name }) => ({ id, number, name })),
     modes: availableModes().map(({ id, label, labelEn }) => ({ id, label, labelEn })),
@@ -298,6 +348,7 @@ function renderTapeControls() {
   const position = active && selectedRecording() ? state.recording.index + 1 : 0;
   tv.classList.toggle('is-recordings', active);
   room.classList.toggle('is-recordings', active);
+  renderRecordingRemote(readRecordingTransport());
   $('#tuner-label').textContent = active ? 'VHS' : 'CH';
   $('#tuner-number').textContent = active ? (position > 99 ? '▶' : position ? number(position) : '––')
     : state.channel ? number(state.channel.number) : '––';
@@ -372,7 +423,8 @@ function syncScreen() {
   slot.hidden = !showPlayer;
   $('#screen-art').hidden = state.menuOpen || type === 'player';
   autoplayRetry.hidden = !showPlayer || !state.needsPlayback;
-  $('#reload-picture').hidden = !showPlayer || type !== 'player' || state.needsPlayback;
+  $('#reload-picture').hidden = !showPlayer || type !== 'player' || state.needsPlayback || state.recordingPaused;
+  renderRecordingRemote(readRecordingTransport());
   publishRemoteState();
 }
 
@@ -380,7 +432,7 @@ function setMenu(open, resume = true) {
   if (state.menuOpen === open) return;
   state.menuOpen = open;
   if (open) {
-    state.resumeAfterMenu = state.playerReady && !state.needsPlayback;
+    state.resumeAfterMenu = state.playerReady && !state.needsPlayback && !state.recordingPaused;
     if (state.resumeAfterMenu) {
       clearTimeout(state.timer);
       state.player.pauseVideo();
@@ -462,7 +514,7 @@ function renderScreenText() {
   } else {
     recordingSource.removeAttribute('href');
   }
-  const statusText = video ? `${video.title} (${video.year})`
+  const statusText = video ? [`${video.title} (${video.year})`, state.recordingPaused && t('recordingPaused')].filter(Boolean).join(' · ')
     : unavailable ? `${unavailable.title} · ${t(status)}` : t(status);
   $('#screen-status').textContent = [withChannel && station?.name, statusText].filter(Boolean).join(' · ');
   publishRemoteState();
@@ -707,6 +759,8 @@ function clearPlayer() {
   state.playerReady = false;
   state.playing = false;
   state.needsPlayback = false;
+  state.recordingPaused = false;
+  recordingSeek = undefined;
   try {
     player?.destroy();
   } catch {
@@ -801,7 +855,7 @@ async function playQueue(generation, queue, {
   let deadline = 0;
   const current = () => generation === state.generation && state.player === player;
   reloadPicture = () => {
-    if (!current() || state.menuOpen || screenText.type !== 'player') return;
+    if (!current() || state.menuOpen || screenText.type !== 'player' || state.recordingPaused) return;
     const position = player.getCurrentTime();
     void playQueue(generation, queue, {
       startAt: Number.isFinite(position) ? Math.floor(position) : start, played: true, failures: 0,
@@ -885,7 +939,7 @@ async function playQueue(generation, queue, {
     deadline = 0;
   };
   const showPlaybackButton = () => {
-    if (!current()) return;
+    if (!current() || state.recordingPaused) return;
     stopWaiting();
     state.playing = false;
     state.needsPlayback = true;
@@ -903,7 +957,7 @@ async function playQueue(generation, queue, {
     renderScreenText();
   };
   const waitForPicture = (isPlaying, reason = 'noChannelVideos', timeout = pictureTimeout) => {
-    if (deadline || state.needsPlayback || (state.menuOpen && state.playerReady)) return;
+    if (deadline || state.needsPlayback || state.recordingPaused || (state.menuOpen && state.playerReady)) return;
     state.playing = false;
     if (screenText.type !== 'loading') showScreen('loading', '', '', 'loading', '', true);
     syncPlayerSound();
@@ -929,6 +983,7 @@ async function playQueue(generation, queue, {
   const requestPlayback = (play, watch) => {
     if (!current() || !state.playerReady || state.menuOpen) return;
     state.needsPlayback = false;
+    state.recordingPaused = false;
     stopWaiting();
     showScreen('loading', '', '', 'loading', '', true);
     watch();
@@ -979,8 +1034,8 @@ async function playQueue(generation, queue, {
   };
   const watch = () => waitForPicture(() => state.playerReady && player.getPlayerState() === api.PlayerState.PLAYING);
   const onPlaying = (target) => {
-    if (state.menuOpen) {
-      if (!state.needsPlayback) state.resumeAfterMenu = true;
+    if (state.menuOpen || state.recordingPaused) {
+      if (state.menuOpen && !state.needsPlayback && !state.recordingPaused) state.resumeAfterMenu = true;
       stopWaiting();
       target.pauseVideo();
       return;
@@ -1081,8 +1136,8 @@ function mountArchive(video, {
   }, { once: true });
   media.addEventListener('playing', () => {
     if (!current()) return;
-    if (state.menuOpen) {
-      if (!state.needsPlayback) state.resumeAfterMenu = true;
+    if (state.menuOpen || state.recordingPaused) {
+      if (state.menuOpen && !state.needsPlayback && !state.recordingPaused) state.resumeAfterMenu = true;
       stopWaiting();
       media.pause();
     } else if (!state.playing) watch();
@@ -1105,6 +1160,8 @@ function mountArchive(video, {
   return {
     pauseVideo: () => media.pause(),
     getCurrentTime: () => media.currentTime,
+    getDuration: () => media.duration,
+    seekTo: (position) => { media.currentTime = position; },
     mute: () => { media.muted = true; },
     unMute: () => { media.muted = false; },
     setVolume: (volume) => { media.volume = volume / 100; },
@@ -1226,6 +1283,14 @@ const commands = {
 };
 
 const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute', 'reload-picture']);
+const recordingCommands = new Map([
+  ['recording-toggle', toggleRecordingPlayback],
+  ['recording-back', () => seekRecording(-recordingJump)],
+  ['recording-forward', () => seekRecording(recordingJump)],
+  ['recording-restart', () => seekRecording()],
+  ['recording-previous', () => stepRecording(-1)],
+  ['recording-next', () => stepRecording(1)],
+]);
 window.retroTV = {
   readState: readRemoteState,
   recordingUrl,
@@ -1236,6 +1301,7 @@ window.retroTV = {
   command(action, value) {
     if (action === 'fullscreen') void toggleFullscreen({ native: false });
     else if (remoteCommands.has(action)) commands[action]();
+    else if (isRecordings() && recordingCommands.has(action)) recordingCommands.get(action)();
     else if (action === 'channel' && typeof value === 'string') {
       const channel = state.channels.find(({ id }) => id === value);
       if (channel) selectChannel(channel);

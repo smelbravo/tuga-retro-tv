@@ -78,6 +78,43 @@
 .phone-choices .channel-number { min-width: 1.5em; }
 .phone-remote-panel h2 { margin: 13px 0 6px; color: #cadab7; font: 1.25rem/1 var(--crt); }
 
+.is-recordings .remote [data-tv-navigation] { display: none; }
+.is-recordings .remote .remote-keys, .remote-keys:has(> #phone-navigation[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.recording-remote {
+  margin-top: 9px;
+  padding: 8px;
+  border: 1px solid #625136;
+  border-radius: 5px;
+  background: #241e15;
+}
+.recording-remote :is(h2, h3) {
+  margin: 0 0 7px;
+  color: #f0c987;
+  font: 400 1.12rem/1 var(--crt);
+}
+.recording-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.remote .recording-keys button {
+  min-width: 0;
+  padding-inline: 1px;
+  border-color: #827456;
+  background: linear-gradient(#484031, #342c20);
+  color: #ffedc8;
+  font: 600 .85rem/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.remote .recording-keys button[data-recording-action='recording-toggle'] {
+  border-color: #c99552;
+  background: linear-gradient(#785a34, #503a24);
+  font-size: 1.05rem;
+}
+.remote .recording-keys button:hover:not(:disabled) { background: #655036; }
+.remote .recording-keys button:disabled { opacity: .46; cursor: default; }
+.phone-remote-panel .recording-keys button { font-size: 1rem; }
+
+@media (pointer: coarse) {
+  .recording-keys button { min-height: 44px; touch-action: manipulation; }
+}
+
 @media (max-width: 560px) {
   .home-nav .watch-tv-trigger { min-height: 38px; padding-inline: 6px; font-size: 1.02rem; }
   .tv.is-expanded .player-watch-tv .cast-icon { display: none; }
