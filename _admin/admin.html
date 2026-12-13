@@ -13,7 +13,8 @@
   <script src="./schedule.js?v=21" defer></script>
   <script src="./video-source.js?v=1" defer></script>
   <script src="./admin-catalogue.js" defer></script>
-  <script src="./admin.js?v=2" defer></script>
+  <script src="./admin-checks.js" defer></script>
+  <script src="./admin.js?v=3" defer></script>
 </head>
 <body class="admin">
   <header class="admin-header">
@@ -39,6 +40,7 @@
       <nav class="admin-tabs" aria-label="Secções do painel">
         <button type="button" data-tab="catalogue" aria-controls="catalogue" aria-current="true">Catálogo</button>
         <button type="button" data-tab="broadcasts" aria-controls="broadcasts">Programação</button>
+        <button type="button" data-tab="checks" aria-controls="checks">Verificação</button>
         <button type="button" data-tab="publish" aria-controls="publish">Publicação</button>
       </nav>
       <section id="catalogue" class="catalogue-layout" aria-label="Catálogo">
@@ -88,6 +90,31 @@
         <p class="panel-note">Para repetir um vídeo todas as semanas, edita-o no catálogo e escolhe os dias em “Grelha semanal”.</p>
         <h3 id="marathons-heading">Maratonas semanais</h3>
         <ul class="record-list" id="marathon-records" aria-labelledby="marathons-heading"></ul>
+      </section>
+      <section id="checks" class="admin-panel" aria-labelledby="checks-heading" hidden>
+        <div class="panel-heading">
+          <div>
+            <h2 id="checks-heading">Verificar vídeos</h2>
+            <p>Consulta as referências do YouTube e os ficheiros públicos do Internet Archive no catálogo aberto.</p>
+          </div>
+        </div>
+        <div class="broadcast-filters">
+          <label>Canal<select data-check-channel></select></label>
+          <label>Origem<select data-check-source>
+            <option value="">Todas as origens</option>
+            <option value="youtube">YouTube</option>
+            <option value="archive">Internet Archive</option>
+          </select></label>
+        </div>
+        <div class="actions check-actions">
+          <button type="button" class="button primary" data-check-start>Verificar vídeos</button>
+          <button type="button" class="button" data-check-cancel hidden>Cancelar verificação</button>
+        </div>
+        <progress data-check-progress aria-label="Progresso da verificação" hidden></progress>
+        <p class="panel-note" data-check-summary role="status">Escolhe o que queres verificar.</p>
+        <p class="panel-note" data-check-stale hidden>O catálogo foi alterado desde esta verificação. Volta a verificar para atualizar o relatório.</p>
+        <ul class="record-list" data-check-results aria-label="Vídeos a rever"></ul>
+        <p class="panel-note">As referências encontradas podem ter restrições de reprodução. Usa a TV para confirmar que o vídeo toca.</p>
       </section>
       <section id="publish" class="publish-layout" aria-label="Publicação" hidden>
         <form id="publish-form" class="admin-panel">

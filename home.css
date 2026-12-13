@@ -35,6 +35,7 @@
   gap: 8px clamp(12px, 3vw, 30px);
 }
 .home-nav-main > .language-select { order: 1; }
+.home-nav-main nav { gap: 8px clamp(9px, 2.2vw, 22px); }
 .guide-link, .schedule-link { color: #d7d9c0; font: 1.12rem var(--crt); text-decoration: none; white-space: nowrap; }
 .schedule-link { color: #b8ef8c; }
 .guide-link:hover, .schedule-link:hover, .home-footer a:hover { color: var(--green); }
@@ -316,6 +317,24 @@
 .guide-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(15px, 3vw, 29px); }
 .guide-details h3 { margin: 0 0 6px; color: #b4e58f; font: 1.52rem/1 var(--crt); }
 .guide-details p { margin: 0; color: #d4d9c5; font: 1.08rem/1.18 var(--crt); }
+.home-updates { margin-top: 15px; }
+.home-updates:target { border-color: #9dc27a; }
+.updates-list, .updates-features { padding: 0; margin: 0; list-style: none; }
+.update-entry {
+  display: grid;
+  grid-template-columns: minmax(140px, .34fr) minmax(0, 1fr);
+  gap: 6px 20px;
+  padding: 12px 0;
+  border-top: 1px solid #334837;
+}
+.update-entry:last-child { padding-bottom: 0; }
+.update-entry h3 { margin: 0; color: #b4e58f; font: 1.21rem/1.15 var(--crt); }
+.update-entry:first-child h3 { color: #f0c987; }
+.update-entry p { margin: 0; color: #d4d9c5; font: .9rem/1.5 system-ui, sans-serif; }
+.updates-features { display: grid; gap: 7px; }
+.updates-features :is(a, strong) { color: #e2edca; font: 1.24rem/1.1 var(--crt); }
+.updates-features a { text-underline-offset: .15em; }
+.updates-features a:hover { color: var(--green); }
 .home-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; padding-block: 13px 16px; color: #bdbba7; font: 1.04rem var(--crt); }
 .home-footer a { text-decoration: none; }
 
@@ -350,6 +369,7 @@
     font-size: 1.07rem;
   }
   .home-nav-main .schedule-link { border: 1px solid #526f45; border-radius: 5px; background: #18291d; }
+  .home-nav-main .updates-link { grid-column: 1 / -1; }
   .home-hero { padding-block: 23px 24px; }
   .hero-copy { margin-bottom: 20px; }
   .hero-era { margin-bottom: 9px; font-size: 1.06rem; letter-spacing: .12em; }
@@ -364,6 +384,7 @@
   .home-tv-dials b { width: 3px; height: 3px; }
   .guide-details { grid-template-columns: 1fr; }
   .guide-details > div + div { padding-top: 12px; border-top: 1px solid #334837; }
+  .update-entry { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .home-nav { min-height: 59px; gap: 8px; }

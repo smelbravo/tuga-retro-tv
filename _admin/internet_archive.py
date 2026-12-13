@@ -3,12 +3,17 @@
 import json
 import math
 import re
+from urllib.error import HTTPError
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 
 ORIGIN = "https://archive.org"
 ITEM = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
+
+
+class ArchiveRateLimit(OSError):
+    pass
 
 
 def archive_id(item, file):
@@ -66,17 +71,29 @@ def item_metadata(item):
     try:
         with urlopen(request, timeout=12) as response:
             data = json.loads(response.read(16_000_001))
+    except HTTPError as error:
+        error.close()
+        if error.code == 429:
+            raise ArchiveRateLimit("O Internet Archive limitou as consultas. Tenta novamente mais tarde.") from error
+        if error.code == 404:
+            raise ValueError("O Internet Archive não encontrou este item.") from error
+        raise OSError("Não foi possível consultar o Internet Archive. Tenta novamente.") from error
     except (OSError, ValueError) as error:
         raise OSError("Não foi possível consultar o Internet Archive. Tenta novamente.") from error
-    if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
+    if data == {}:
         raise ValueError("O Internet Archive não encontrou este item.")
+    if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
+        raise OSError("O Internet Archive devolveu uma resposta inesperada.")
     metadata = data["metadata"]
     if any(str(value).lower() in ("true", "1", "yes") for value in
            (data.get("is_dark"), metadata.get("access-restricted-item"))):
         raise ValueError("O item tem acesso restrito no Internet Archive.")
+    raw_files = data.get("files", [])
+    if not isinstance(raw_files, list):
+        raise OSError("O Internet Archive devolveu uma lista de ficheiros inválida.")
     files = [
         {"name": file["name"], "durationSeconds": duration_seconds(file.get("length"))}
-        for file in data.get("files", [])
+        for file in raw_files
         if isinstance(file, dict) and archive_id(item, file.get("name"))
         and str(file.get("private")).lower() not in ("true", "1", "yes")
     ]

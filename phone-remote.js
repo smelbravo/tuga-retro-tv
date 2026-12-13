@@ -9,6 +9,7 @@
   const retry = $('#phone-retry');
   const disconnect = $('#phone-disconnect');
   const renderRecordingRemote = window.retroRecordingRemote.makeRemote($('#phone-recording-remote'), sendCommand);
+  const renderLiveLineup = window.retroLiveLineup($('#phone-live-lineup'));
   let stop;
   let code;
   let connection;
@@ -56,11 +57,14 @@
 
   function render() {
     const { power, muted, volume, channel, mode, programme, status, needsPlayback, canReloadPicture, fullscreen,
-      channels, modes, recordingTransport } = snapshot;
+      channels, modes, recordingTransport, retroSession, liveLineup } = snapshot;
     const recordings = mode === 'gravacoes';
     $('#phone-channel').textContent = recordings ? t('recordings')
-      : channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
-    $('#phone-programme').textContent = [programme || t(status), recordingTransport?.paused && t('recordingPaused')].filter(Boolean).join(' · ');
+      : retroSession ? t('retroSession') : channels.find(({ id }) => id === channel)?.name ?? 'Tuga Retro TV';
+    $('#phone-programme').textContent = [retroSession?.part && t(retroSession.part), programme || t(status),
+      recordingTransport?.paused && t('recordingPaused')].filter(Boolean).join(' · ');
+    $('#phone-programme').hidden = Boolean(liveLineup);
+    renderLiveLineup(liveLineup);
     $('#phone-volume').textContent = muted ? t('muted') : t('volumeMeter', { level: String(volume).padStart(2, '0') });
     const playbackHelp = $('#phone-playback-help');
     playbackHelp.hidden = !needsPlayback;
@@ -78,17 +82,19 @@
     const navigation = $('#phone-navigation');
     navigation.hidden = Boolean(recordingTransport);
     renderRecordingRemote(recordingTransport);
-    navigation.dataset.i18nLabel = recordings ? 'recordingNavigation' : 'channelNavigation';
+    $('[data-phone-action="retro-session"]').hidden = !retroSession;
+    navigation.dataset.i18nLabel = recordings ? 'recordingNavigation' : retroSession ? 'retroSessionNavigation' : 'channelNavigation';
     navigation.setAttribute('aria-label', t(navigation.dataset.i18nLabel));
-    $('#phone-navigation-label').textContent = recordings ? 'VHS' : t('channelMark');
-    for (const [action, label, canStep] of [
-      ['channel-down', recordings ? 'recordingPrevious' : 'previousChannel', snapshot.recordingPrevious],
-      ['channel-up', recordings ? 'recordingNext' : 'nextChannel', snapshot.recordingNext],
+    $('#phone-navigation-label').textContent = recordings ? 'VHS' : t(retroSession ? 'retroSession' : 'channelMark');
+    for (const [action, channelLabel, recordingLabel, sessionLabel, canStepRecording, canStepSession] of [
+      ['channel-down', 'previousChannel', 'recordingPrevious', 'retroSessionPrevious', snapshot.recordingPrevious, retroSession?.previous],
+      ['channel-up', 'nextChannel', 'recordingNext', 'retroSessionNext', snapshot.recordingNext, retroSession?.next],
     ]) {
       const button = controls.querySelector(`[data-phone-action="${action}"]`);
+      const label = recordings ? recordingLabel : retroSession ? sessionLabel : channelLabel;
       button.dataset.i18nLabel = label;
       button.setAttribute('aria-label', t(label));
-      button.disabled = !power || !(recordings ? canStep : channels.length);
+      button.disabled = !power || !(recordings ? canStepRecording : retroSession ? canStepSession : channels.length);
     }
     renderChoices('mode', modes, mode, (item) => (window.retroLocale.language === 'en' && item.labelEn) || item.label);
     renderChoices('channel', channels, channel, (item) => item.name);

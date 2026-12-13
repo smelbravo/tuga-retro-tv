@@ -131,6 +131,7 @@ a { color: inherit; }
 }
 .remote-panel .channel:hover { background: #34543a; }
 .remote-panel .channel[aria-pressed='true'] { border-color: #b4e58f; background: #456342; }
+.is-retro-session :is(.remote-channels, [data-menu-target='channels']) { display: none; }
 
 .tv {
   width: min(100%, 754px);
@@ -593,6 +594,20 @@ a { color: inherit; }
 .tv-menu :is(button, a):hover, .mode-options label:hover span { background: #34543a; }
 .menu-body { min-width: 0; }
 .menu-status { margin-bottom: 8px; color: #c9deb4; font-size: 1rem; }
+.channel-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin-bottom: 5px; }
+.channel-section-heading :is(.menu-status, h3) { margin: 0; }
+.favorite-star, .menu-body button.favorite-star {
+  flex: 0 0 auto;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 3px 6px;
+  border: 1px solid #82724a;
+  border-radius: 4px;
+  background: #2b261b;
+  color: #ffda95;
+  font: 1.15rem/1 system-ui, sans-serif;
+}
+.favorite-star:hover, .favorite-star[aria-pressed='true'] { background: #46371e; border-color: #b39455; }
 .channel-list, .mode-options, .options, .about-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .channel-list .channel { justify-content: start; gap: 6px; text-align: left; }
 .channel-number { min-width: 2ch; color: #b6d6a2; font-size: .8em; }

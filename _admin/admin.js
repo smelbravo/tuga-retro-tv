@@ -28,6 +28,14 @@
   let selectedChannel;
   let page = 1;
   let focusBeforeEditor;
+  const renderChecks = window.retroAdminChecks($('#checks'), {
+    channelOption, record, button,
+    onEdit(channelId, videoId) {
+      const channel = getChannel(catalogue, channelId);
+      const video = channel?.videos.find(({ id }) => id === videoId);
+      if (video) editVideo(channel, video);
+    },
+  });
 
   function node(tag, className = '', label = '') {
     const element = document.createElement(tag);
@@ -208,6 +216,7 @@
     updateChannels();
     renderVideos();
     renderBroadcasts();
+    renderChecks(catalogue);
   }
 
   function showEditor(template, title) {

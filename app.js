@@ -2,7 +2,8 @@
 
 const $ = (selector) => document.querySelector(selector);
 const { t } = window.retroLocale;
-const { lisbonTime, activeMarathon: scheduledMarathon, activeBroadcast, matchingVideos: programmeVideos, fetchCatalogue } = window.retroSchedule;
+const { lisbonTime, activeMarathon: scheduledMarathon, activeBroadcast, upcomingBroadcast,
+  matchingVideos: programmeVideos, fetchCatalogue } = window.retroSchedule;
 const pageOptions = new URLSearchParams(location.search);
 const room = $('.room');
 const tv = $('#tv');
@@ -25,6 +26,7 @@ const preferenceKey = 'tuga-retro-tv';
 const decades = [1990, 2000];
 const decadeButtons = document.querySelectorAll('[data-decade]');
 const recordingsMode = { id: 'gravacoes', label: 'Gravações', labelEn: 'Recordings' };
+const retroSessionMode = { id: 'sessao-retro', label: 'Sessão retro', labelEn: 'Retro session' };
 const recordingsDialog = $('#recordings-dialog');
 const { jump: recordingJump, makeRemote: makeRecordingRemote } = window.retroRecordingRemote;
 
@@ -39,11 +41,12 @@ function readPreferences() {
 const preferences = readPreferences();
 let savedDecade = decades.includes(preferences.decade) ? preferences.decade : null;
 const state = {
-  catalog: null, mode: null, channels: [], channel: null, power: false, recording: null,
+  catalog: null, mode: null, channels: [], channel: null, power: false, recording: null, session: null,
   decade: pageOptions.get('todas-decadas') === '1' ? null : savedDecade,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
+  liveNext: null, liveBroadcastEnd: undefined,
   scheduleMinute: '',
   menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
   recordingPaused: false,
@@ -55,14 +58,28 @@ let menuPage = 'home';
 let reloadPicture;
 let startPlayback;
 let recordingSeek;
+let saveRecordingProgress;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
 const remoteListeners = new Set();
 let remoteUpdatePending = false;
-const recordings = window.retroRecordings.makeLibrary(recordingsDialog, selectRecording);
+let lastLiveLineup;
+const { describe, makeLibrary, writeProgress, setWatched } = window.retroRecordings;
+const favorites = window.retroFavorites;
+const channelStars = document.querySelectorAll('[data-favorite-current]');
+const recordings = makeLibrary(recordingsDialog, { onPick: selectRecording, onTune: tuneFavoriteChannel });
 const renderRecordingRemote = makeRecordingRemote($('#room-recording-remote'), (action) => window.retroTV.command(action));
+const renderLiveLineup = window.retroLiveLineup($('#remote-live-lineup'));
 
 function isRecordings() {
   return state.mode === recordingsMode;
+}
+
+function isRetroSession() {
+  return state.mode === retroSessionMode;
+}
+
+function currentSessionPart() {
+  return state.session?.parts[state.session.index];
 }
 
 function selectedRecording() {
@@ -70,7 +87,12 @@ function selectedRecording() {
 }
 
 function currentStation() {
-  return isRecordings() ? selectedRecording()?.channel : state.channel;
+  if (isRecordings()) return selectedRecording()?.channel;
+  if (isRetroSession()) {
+    const part = currentSessionPart();
+    return part?.entries[part.choice].channel;
+  }
+  return state.channel;
 }
 
 function canStepRecording(step) {
@@ -123,7 +145,37 @@ function seekRecording(offset = null) {
 }
 
 function availableModes() {
-  return state.catalog ? [...state.catalog.modes, recordingsMode] : [];
+  return state.catalog ? [...state.catalog.modes, retroSessionMode, recordingsMode] : [];
+}
+
+function readLiveLineup(time = lisbonTime()) {
+  if (!state.mode?.schedule || !state.power) return null;
+  const now = screenText.type === 'loading' || screenText.type === 'player' ? state.video : state.queuedVideo;
+  let next = state.liveNext;
+  let nextAt;
+  if (state.channel?.broadcasts?.length) {
+    let until = state.liveBroadcastEnd;
+    if (until === undefined && state.playerReady) {
+      const position = state.player.getCurrentTime();
+      const duration = state.player.getDuration();
+      if (Number.isFinite(position) && duration > position) until = time.timestamp + (duration - position) * 1_000;
+    }
+    const broadcast = upcomingBroadcast(state.channel, time, tuningMode(), until);
+    if (broadcast) {
+      next = broadcast.video;
+      nextAt = lisbonTime(new Date(broadcast.start)).display;
+    }
+  }
+  return { now: now?.title, status: screenText.status, next: next?.title, nextAt };
+}
+
+function updateLiveLineup(time) {
+  const lineup = readLiveLineup(time);
+  const signature = JSON.stringify(lineup);
+  if (signature === lastLiveLineup) return;
+  lastLiveLineup = signature;
+  renderLiveLineup(lineup);
+  publishRemoteState();
 }
 
 function readRemoteState() {
@@ -133,6 +185,11 @@ function readRemoteState() {
     programme: screenText.video?.title, status: screenText.status, needsPlayback: state.needsPlayback,
     recordingPrevious: isRecordings() && canStepRecording(-1), recordingNext: isRecordings() && canStepRecording(1),
     recordingTransport: readRecordingTransport(),
+    liveLineup: readLiveLineup(),
+    retroSession: isRetroSession() ? {
+      part: !state.session?.ended && currentSessionPart()?.label,
+      previous: canStepSession(-1), next: canStepSession(1),
+    } : null,
     canReloadPicture: screenText.type === 'player' && !state.menuOpen && !state.needsPlayback && !state.recordingPaused,
     fullscreen: tv.classList.contains('is-expanded'),
     channels: state.channels.map(({ id, number, name }) => ({ id, number, name })),
@@ -203,9 +260,92 @@ function shuffled(items) {
   return result;
 }
 
+function sessionOptions(entries, preferred) {
+  const ids = new Set();
+  const ranked = shuffled(entries).sort((a, b) => Number(preferred(b)) - Number(preferred(a))).filter(({ video }) => {
+    if (ids.has(video.id)) return false;
+    ids.add(video.id);
+    return true;
+  });
+  const first = ranked[0];
+  const otherSource = ranked.find((entry) => entry.video.source !== first.video.source);
+  const choices = otherSource ? [first, otherSource, ...ranked.filter((entry) => entry !== first && entry !== otherSource)] : ranked;
+  return choices.slice(0, 3);
+}
+
+function buildRetroSession() {
+  const lastEpisode = state.session?.parts[1].entries[0].video.id;
+  const choices = state.decade ? [state.decade] : shuffled(decades);
+  for (const decade of choices) {
+    const catalogue = state.catalog.channels.flatMap((channel) => channel.videos
+      .filter(({ year }) => year >= decade && year < decade + 10).map((video) => ({ channel, video })));
+    const openings = catalogue.filter(({ video }) => video.category === 'generico');
+    const adverts = catalogue.filter(({ video }) => video.category === 'anuncio');
+    const episodes = catalogue.filter(({ channel, video }) => {
+      if (!['desenhos', 'infantil', 'programa'].includes(video.category)) return false;
+      const { seriesName, episode: [season, number] } = describe(video, channel);
+      return seriesName && season !== 0 && Number.isFinite(number);
+    });
+    if (!episodes.length || !adverts.length || !openings.length) continue;
+    const episodeOptions = sessionOptions(episodes, ({ video }) => video.id !== lastEpisode);
+    const episode = episodeOptions[0];
+    const show = episode.video.title.split(' — ', 1)[0];
+    const matchingOpenings = openings.filter(({ video }) => video.title.split(' — ', 1)[0] === show);
+    const parts = [
+      ['retroSessionOpening', sessionOptions(matchingOpenings.length ? matchingOpenings : openings, ({ channel }) => channel === episode.channel)],
+      ['retroSessionEpisode', episodeOptions],
+      ['retroSessionBreak', sessionOptions(adverts, ({ video }) => /\bintervalo\b/i.test(video.title))],
+    ].map(([label, entries]) => ({ label, entries, choice: 0 }));
+    return { decade, parts, index: 0, ended: false, played: false };
+  }
+  return null;
+}
+
+function startRetroSession() {
+  if (!state.catalog) return;
+  state.session = buildRetroSession();
+  setMode(retroSessionMode);
+  if (state.power) void tune();
+  else setPower(true);
+}
+
+function canStepSession(step) {
+  return Boolean(state.power && state.session?.parts[state.session.index + step]);
+}
+
+function stepSession(step) {
+  if (!canStepSession(step)) return;
+  state.session.index += step;
+  state.session.ended = false;
+  void tune();
+}
+
+function finishSessionPart(reason, skipYouTube) {
+  const session = state.session;
+  const part = currentSessionPart();
+  if (reason) {
+    const alternative = part.entries.findIndex(({ video }, index) => index > part.choice
+      && (!skipYouTube || video.source === 'archive'));
+    if (alternative !== -1) {
+      part.choice = alternative;
+      void tune();
+      return;
+    }
+  }
+  if (canStepSession(1)) {
+    stepSession(1);
+    return;
+  }
+  session.ended = true;
+  clearPlayer();
+  showChannel();
+  if (session.played) showScreen('recording-ready', 'retroSessionEnded', '', 'retroSessionEnded', 'session');
+  else showScreen('no-signal', 'noSignal', 'retroSessionUnavailable', 'noSignal', 'session');
+}
+
 function renderModes() {
   for (const container of document.querySelectorAll('[data-modes]')) {
-    const modes = container.id === 'remote-modes' ? state.catalog.modes : availableModes();
+    const modes = container.id === 'remote-modes' ? [...state.catalog.modes, retroSessionMode] : availableModes();
     container.replaceChildren(...modes.map((mode) => {
       const label = document.createElement('label');
       const radio = document.createElement('input');
@@ -238,6 +378,10 @@ function setMode(mode) {
 }
 
 function selectMode(mode) {
+  if (mode === retroSessionMode) {
+    if (!isRetroSession()) startRetroSession();
+    return;
+  }
   if (mode !== state.mode) {
     setMode(mode);
     void tune();
@@ -245,10 +389,11 @@ function selectMode(mode) {
   if (isRecordings() && !selectedRecording()) openRecordings();
 }
 
-function openRecordings() {
+function openRecordings({ showFavorites = false } = {}) {
   if (recordingsDialog.hasAttribute('open')) return;
+  saveRecordingProgress?.(true);
   setMenu(true);
-  recordings.open();
+  recordings.open(showFavorites);
 }
 
 function selectRecording(recording, powerOn = true) {
@@ -290,6 +435,7 @@ function selectDecade(decade) {
   renderDecade();
   rememberPreferences();
   if (!state.catalog || isRecordings()) return;
+  if (isRetroSession()) state.session = buildRetroSession();
   if (state.power) prepareStaticSound();
   renderChannels();
   void tune();
@@ -297,8 +443,9 @@ function selectDecade(decade) {
 
 function renderChannels(time = lisbonTime()) {
   const mode = tuningMode();
-  const channels = isRecordings() ? [] : state.catalog.channels.filter((channel) => matchingVideos(channel, time, mode).length);
-  if (!isRecordings() && !channels.includes(state.channel)) state.channel = channels[0] ?? null;
+  const hasChannels = !isRecordings() && !isRetroSession();
+  const channels = hasChannels ? state.catalog.channels.filter((channel) => matchingVideos(channel, time, mode).length) : [];
+  if (hasChannels && !channels.includes(state.channel)) state.channel = channels[0] ?? null;
   if (channels.length === state.channels.length && channels.every((channel, index) => channel === state.channels[index])) return;
   state.channels = channels;
   $('#channel-count').textContent = t('availableChannels', { count: number(state.channels.length) });
@@ -335,8 +482,29 @@ function selectChannel(channel) {
   tune();
 }
 
+function tuneFavoriteChannel(channel) {
+  const classic = state.catalog.modes.find(({ id }) => id === 'classico') ?? state.catalog.modes[0];
+  if (state.decade && !matchingVideos(channel, lisbonTime(), { ...classic, decade: state.decade }).length) {
+    state.decade = null;
+    renderDecade();
+  }
+  state.channel = channel;
+  setMode(classic);
+  if (state.power) void tune();
+  else setPower(true);
+}
+
+function updateChannelStars() {
+  const channel = !isRecordings() && !isRetroSession() ? state.channel : null;
+  for (const button of channelStars) {
+    button.hidden = !channel;
+    if (channel) favorites.setStar(button, channel.name, favorites.snapshot().channels.includes(channel.id));
+  }
+}
+
 function showChannel() {
   renderTapeControls();
+  updateChannelStars();
   for (const button of document.querySelectorAll('[data-channel]')) {
     button.setAttribute('aria-pressed', button.dataset.channel === state.channel?.id);
   }
@@ -345,14 +513,16 @@ function showChannel() {
 
 function renderTapeControls() {
   const active = isRecordings();
+  const session = isRetroSession();
   const position = active && selectedRecording() ? state.recording.index + 1 : 0;
   tv.classList.toggle('is-recordings', active);
   room.classList.toggle('is-recordings', active);
+  room.classList.toggle('is-retro-session', session);
   renderRecordingRemote(readRecordingTransport());
   $('#tuner-label').textContent = active ? 'VHS' : 'CH';
   $('#tuner-number').textContent = active ? (position > 99 ? '▶' : position ? number(position) : '––')
-    : state.channel ? number(state.channel.number) : '––';
-  $('.tuner').dataset.i18nTitle = active ? 'recordings' : 'selectedChannel';
+    : currentStation() ? number(currentStation().number) : '––';
+  $('.tuner').dataset.i18nTitle = active ? 'recordings' : session ? 'retroSession' : 'selectedChannel';
   $('.tuner').title = t($('.tuner').dataset.i18nTitle);
   $('#tape-transport').hidden = !active;
   $('#tape-position').textContent = position
@@ -360,18 +530,19 @@ function renderTapeControls() {
   autoplayRetry.dataset.i18n = active ? 'recordingPlay' : 'startBroadcast';
   autoplayRetry.textContent = t(autoplayRetry.dataset.i18n);
   for (const indicator of document.querySelectorAll('[data-channel-indicator]')) {
-    indicator.dataset.i18n = active ? 'tapeMark' : 'channelMark';
+    indicator.dataset.i18n = active ? 'tapeMark' : session ? 'retroSession' : 'channelMark';
     indicator.textContent = t(indicator.dataset.i18n);
   }
   for (const navigation of document.querySelectorAll('[data-tv-navigation]')) {
-    navigation.dataset.i18nLabel = active ? 'recordingNavigation' : 'channelNavigation';
+    navigation.dataset.i18nLabel = active ? 'recordingNavigation' : session ? 'retroSessionNavigation' : 'channelNavigation';
     navigation.setAttribute('aria-label', t(navigation.dataset.i18nLabel));
   }
   for (const [command, label, direction] of [['channel-down', 'previous', -1], ['channel-up', 'next', 1]]) {
     for (const button of document.querySelectorAll(`[data-command="${command}"]`)) {
-      button.dataset.i18nLabel = active ? (direction === -1 ? 'recordingPrevious' : 'recordingNext') : `${label}Channel`;
+      button.dataset.i18nLabel = active ? (direction === -1 ? 'recordingPrevious' : 'recordingNext')
+        : session ? (direction === -1 ? 'retroSessionPrevious' : 'retroSessionNext') : `${label}Channel`;
       button.setAttribute('aria-label', t(button.dataset.i18nLabel));
-      button.disabled = active && !canStepRecording(direction);
+      button.disabled = active ? !canStepRecording(direction) : session && !canStepSession(direction);
     }
   }
 }
@@ -493,12 +664,14 @@ function showScreen(type, title, copy, status, action = '', withChannel = false)
 function renderScreenText() {
   const { type, title, copy, status, action, withChannel, video } = screenText;
   const station = currentStation();
-  $('#screen-kicker').textContent = type === 'off' ? t('tvEra') : (station?.name ?? 'TUGA RETRO TV');
+  const session = isRetroSession() ? state.session : null;
+  $('#screen-kicker').textContent = type === 'off' ? t('tvEra') : (isRetroSession() ? t('retroSession') : station?.name ?? 'TUGA RETRO TV');
   $('#screen-title').textContent = t(title);
   $('#screen-copy').textContent = t(copy);
   screenAction.hidden = !action;
   if (action) {
-    const label = t(action === 'power' ? 'powerOn' : action === 'recordings' ? 'recordingChoose' : 'retry');
+    const labels = { power: 'powerOn', recordings: 'recordingChoose', session: 'retroSessionNew', retry: 'retry' };
+    const label = t(labels[action]);
     $('#screen-action-icon').hidden = action !== 'power';
     $('#screen-action-label').textContent = label;
     screenAction.setAttribute('aria-label', label);
@@ -516,7 +689,12 @@ function renderScreenText() {
   }
   const statusText = video ? [`${video.title} (${video.year})`, state.recordingPaused && t('recordingPaused')].filter(Boolean).join(' · ')
     : unavailable ? `${unavailable.title} · ${t(status)}` : t(status);
-  $('#screen-status').textContent = [withChannel && station?.name, statusText].filter(Boolean).join(' · ');
+  const context = session && !session.ended && withChannel
+    ? [t(session.decade === 1990 ? 'decade90' : 'decade2000'), t(currentSessionPart().label),
+      t('recordingPosition', { current: session.index + 1, total: session.parts.length })]
+    : [withChannel && station?.name];
+  $('#screen-status').textContent = [...context, statusText].filter(Boolean).join(' · ');
+  updateLiveLineup();
   publishRemoteState();
 }
 
@@ -569,6 +747,10 @@ function changeChannel(step) {
   if (!state.power || !state.mode || powerTimer) return;
   if (isRecordings()) {
     stepRecording(step);
+    return;
+  }
+  if (isRetroSession()) {
+    stepSession(step);
     return;
   }
   const time = lisbonTime();
@@ -652,6 +834,7 @@ function setSleep(minutes) {
 }
 
 function tick() {
+  saveRecordingProgress?.();
   const time = lisbonTime();
   $('#clock').textContent = time.display;
   $('#clock').dateTime = time.display;
@@ -666,6 +849,7 @@ function tick() {
     }
     countdown.textContent = t('sleepCountdown', { time: `${number(Math.floor(seconds / 60))}:${number(seconds % 60)}` });
   }
+  updateLiveLineup(time);
   if (state.mode?.schedule && !state.menuOpen && !powerTimer) {
     const mode = tuningMode();
     const broadcasts = state.catalog.channels.map((channel) => activeBroadcast(channel, time, mode));
@@ -752,10 +936,14 @@ function loadYouTube() {
 }
 
 function clearPlayer() {
+  saveRecordingProgress?.(true);
+  saveRecordingProgress = undefined;
   clearTimeout(state.timer);
   reloadPicture = startPlayback = undefined;
   const player = state.player;
   state.player = null;
+  state.liveNext = null;
+  state.liveBroadcastEnd = undefined;
   state.playerReady = false;
   state.playing = false;
   state.needsPlayback = false;
@@ -790,10 +978,20 @@ async function tune(preferredVideo = null) {
   if (isRecordings()) {
     const entry = selectedRecording();
     if (entry) {
-      void playQueue(generation, [entry.video], { startAt: 0 });
+      const startAt = state.recording.resumeAt;
+      state.recording.resumeAt = 0;
+      void playQueue(generation, [entry.video], { startAt });
     } else {
       showScreen('recording-ready', 'recordings', 'recordingStandby', 'recordings', 'recordings');
     }
+    return;
+  }
+  if (isRetroSession()) {
+    if (!state.session || state.session.ended) state.session = buildRetroSession();
+    const part = currentSessionPart();
+    showChannel();
+    if (part) void playQueue(generation, [part.entries[part.choice].video], { startAt: 0 });
+    else showNoSignal('retroSessionEmpty', false);
     return;
   }
   const time = lisbonTime();
@@ -821,24 +1019,28 @@ async function tune(preferredVideo = null) {
     else if (queue.length > 1 && queue[0].id === previous) queue.push(queue.shift());
   }
   state.queuedVideo = queue[0];
+  state.liveNext = mode.schedule ? queue[1] : null;
+  state.liveBroadcastEnd = broadcast?.end;
   showScreen('tuning', 'tuning', '', 'tuning', '', true);
   playStatic();
   if (queue[0].source !== 'archive') void loadYouTube().catch(() => {});
   await new Promise((resolve) => setTimeout(resolve, 350));
   if (generation === state.generation) {
     if (broadcast && Date.now() >= broadcast.end) void tune();
-    else void playQueue(generation, queue, { startAt: offset, broadcastStart: broadcast?.start });
+    else void playQueue(generation, queue, { startAt: offset, broadcastStart: broadcast?.start, broadcastEnd: broadcast?.end });
   }
 }
 
 async function playQueue(generation, queue, {
-  startAt = null, played = false, broadcastStart, retried = false, failures = 0,
+  startAt = null, played = false, broadcastStart, broadcastEnd, retried = false, failures = 0,
 } = {}) {
   if (generation !== state.generation) return;
   clearPlayer();
   const [video, ...remaining] = queue;
   state.video = video;
   state.queuedVideo = null;
+  state.liveNext = state.mode?.schedule ? remaining[0] : null;
+  state.liveBroadcastEnd = broadcastEnd;
   updateFeedbackLinks();
   const duration = Number.isInteger(video.durationSeconds) && video.durationSeconds > 0
     ? video.durationSeconds : null;
@@ -847,24 +1049,47 @@ async function playQueue(generation, queue, {
   const bounds = $('#glass').getBoundingClientRect();
   const visibleWidth = Math.max(0, Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0));
   const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
-  const autoplay = isRecordings() || visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
+  const autoplay = isRecordings() || isRetroSession() || visibleWidth * visibleHeight > bounds.width * bounds.height / 2;
   const start = startAt ?? (duration === null ? null : duration > 4 ? randomPosition(duration) : 0);
   const livePosition = () => broadcastStart === undefined ? start : Math.max(0, Math.floor((Date.now() - broadcastStart) / 1_000));
+  const recording = isRecordings() ? selectedRecording() : null;
+  const session = isRetroSession() ? state.session : null;
   let player = null;
   let showedPicture = false;
   let deadline = 0;
+  if (recording) {
+    let savedAt = startAt ?? 0;
+    saveRecordingProgress = (flush = false) => {
+      if (!showedPicture || (!flush && !state.playing)) return;
+      const seconds = Math.floor(player.getCurrentTime());
+      const length = player.getDuration();
+      const ending = Number.isFinite(length) && length > 0 && seconds >= length - 1;
+      if (!Number.isSafeInteger(seconds) || seconds < 5 || ending || seconds === savedAt
+        || (!flush && Math.abs(seconds - savedAt) < 5)) return;
+      savedAt = seconds;
+      writeProgress(recording, seconds);
+    };
+  }
   const current = () => generation === state.generation && state.player === player;
   reloadPicture = () => {
     if (!current() || state.menuOpen || screenText.type !== 'player' || state.recordingPaused) return;
     const position = player.getCurrentTime();
     void playQueue(generation, queue, {
-      startAt: Number.isFinite(position) ? Math.floor(position) : start, played: true, failures: 0,
+      startAt: Number.isFinite(position) ? Math.floor(position) : start, played: true, broadcastEnd,
     });
   };
   const next = (reason, { retryable = true, skipYouTube = false } = {}) => {
     if (!current()) return;
+    if (session) {
+      finishSessionPart(reason, skipYouTube);
+      return;
+    }
     const failure = Boolean(reason);
-    if (isRecordings()) {
+    if (recording) {
+      if (!failure) {
+        saveRecordingProgress = undefined;
+        setWatched(recording, true);
+      }
       if (failure && retryable && !retried) {
         const time = player?.getCurrentTime();
         const resumeAt = Number.isFinite(time) ? Math.max(startAt ?? 0, Math.floor(time)) : startAt;
@@ -926,6 +1151,7 @@ async function playQueue(generation, queue, {
       return;
     }
     state.queuedVideo = upcoming[0];
+    state.liveNext = state.mode?.schedule ? upcoming[1] : null;
     showScreen('tuning', 'tuning', '', 'nextVideo', '', true);
     state.timer = setTimeout(() => {
       if (generation === state.generation) {
@@ -949,6 +1175,7 @@ async function playQueue(generation, queue, {
   const revealVideo = () => {
     stopWaiting();
     showedPicture = true;
+    if (session) session.played = true;
     state.playing = true;
     state.needsPlayback = false;
     screenText.video = video;
@@ -1260,6 +1487,7 @@ const commands = {
   'volume-up': () => changeVolume(5),
   'volume-down': () => changeVolume(-5),
   'reload-picture': () => reloadPicture?.(),
+  'retro-session': startRetroSession,
   recordings: openRecordings,
   menu: () => {
     setMenu(!state.menuOpen);
@@ -1282,7 +1510,7 @@ const commands = {
   },
 };
 
-const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute', 'reload-picture']);
+const remoteCommands = new Set(['power', 'channel-up', 'channel-down', 'volume-up', 'volume-down', 'mute', 'reload-picture', 'retro-session']);
 const recordingCommands = new Map([
   ['recording-toggle', toggleRecordingPlayback],
   ['recording-back', () => seekRecording(-recordingJump)],
@@ -1318,6 +1546,12 @@ for (const button of document.querySelectorAll('[data-command]')) {
 for (const button of decadeButtons) {
   button.addEventListener('click', () => selectDecade(Number(button.dataset.decade)));
 }
+for (const button of channelStars) {
+  button.addEventListener('click', () => {
+    if (state.channel && !isRecordings() && !isRetroSession()) favorites.toggleChannel(state.channel.id);
+  });
+}
+favorites.subscribe(updateChannelStars);
 renderDecade();
 recordingsDialog.addEventListener('close', () => {
   if (!recordingsDialog.hasAttribute('open')) setMenu(false);
@@ -1326,6 +1560,7 @@ screenAction.addEventListener('click', () => {
   $('.tv-power').focus({ preventScroll: true });
   if (screenAction.dataset.action === 'power') commands.power();
   else if (screenAction.dataset.action === 'recordings') openRecordings();
+  else if (screenAction.dataset.action === 'session') startRetroSession();
   else if (state.catalog) tune();
   else void loadCatalog();
 });
@@ -1455,7 +1690,7 @@ function loadCatalog() {
           selectRecording(recording, false);
           return;
         }
-        else if (!$('#tv-pair-dialog').hasAttribute('open')) openRecordings();
+        else if (!$('#tv-pair-dialog').hasAttribute('open')) openRecordings({ showFavorites: pageOptions.get('estante') === '1' });
       }
       if (state.power) void tune();
     } catch {
@@ -1478,8 +1713,10 @@ function refreshLanguage() {
   $('#fullscreen-label').textContent = t(tv.classList.contains('is-expanded') ? 'exitFullscreen' : 'fullscreen');
   $('#catalog-error').textContent = t('catalogError');
   renderScreenText();
+  renderLiveLineup(readLiveLineup());
   renderPowerControls();
   renderSoundControls();
+  updateChannelStars();
   if (state.catalog) {
     $('#cinema-mode').textContent = modeLabel(state.mode);
     renderModes();
@@ -1501,4 +1738,8 @@ updateOptions();
 refreshLanguage();
 window.retroLocale.subscribe(refreshLanguage);
 setInterval(tick, 1_000);
+window.addEventListener('pagehide', () => saveRecordingProgress?.(true));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveRecordingProgress?.(true);
+});
 void loadCatalog();

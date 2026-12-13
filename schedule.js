@@ -62,6 +62,18 @@
     return null;
   }
 
+  function upcomingBroadcast(channel, time, mode, until) {
+    if (!mode?.schedule || !Number.isFinite(until) || until <= time.timestamp) return null;
+    let next = null;
+    for (const broadcast of channel?.broadcasts ?? []) {
+      const start = Date.parse(broadcast.startsAt);
+      if (!(start > time.timestamp && start <= until) || (next && start >= next.start)) continue;
+      const window = broadcastWindow(channel, broadcast);
+      if (window && matchesMode(window.video, mode)) next = window;
+    }
+    return next;
+  }
+
   function matchingVideos(channel, time, mode, periods, marathon) {
     if (!channel) return [];
     const broadcast = activeBroadcast(channel, time, mode);
@@ -98,5 +110,6 @@
     }
   }
 
-  window.retroSchedule = { lisbonTime, activeMarathon, marathonTitle, activeBroadcast, broadcastWindow, matchingVideos, fetchCatalogue };
+  window.retroSchedule = { lisbonTime, activeMarathon, marathonTitle, activeBroadcast, upcomingBroadcast,
+    broadcastWindow, matchingVideos, fetchCatalogue };
 })();

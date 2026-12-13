@@ -10,8 +10,9 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
 from catalogo import Catalogue, CatalogueConflict, GitError, version
-from desktop_catalogue import validate
-from internet_archive import item_metadata
+from desktop_catalogue import YOUTUBE_ID, validate
+from internet_archive import ArchiveRateLimit, item_metadata
+from youtube import check_video
 
 
 ADMIN = Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ HOST = "127.0.0.1"
 PORT = 8123
 PANEL_FILES = {
     name: ADMIN / name
-    for name in ("admin.html", "admin.css", "admin.js", "admin-catalogue.js")
+    for name in ("admin.html", "admin.css", "admin.js", "admin-catalogue.js", "admin-checks.js")
 }
 PANEL_FILES.update({
     name: SITE / name
@@ -55,8 +56,16 @@ class AdminHandler(SimpleHTTPRequestHandler):
                 self.respond_json(200, item_metadata(item))
             except ValueError as error:
                 self.respond_json(400, {"error": str(error)})
+            except ArchiveRateLimit as error:
+                self.respond_json(429, {"error": str(error)})
             except OSError as error:
                 self.respond_json(502, {"error": str(error)})
+        elif route == "youtube-check":
+            video_id = parse_qs(urlsplit(self.path).query).get("id", [""])[0]
+            if YOUTUBE_ID.fullmatch(video_id):
+                self.respond_json(200, check_video(video_id))
+            else:
+                self.respond_json(400, {"error": "O identificador do YouTube é inválido."})
         elif route in PANEL_FILES:
             return super().send_head()
         else:
@@ -88,14 +97,17 @@ class AdminHandler(SimpleHTTPRequestHandler):
             self.respond_json(502, {"error": str(error)})
 
     def respond(self, status, data, etag=None):
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        if etag:
-            self.send_header("ETag", etag)
-        self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(data)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            if etag:
+                self.send_header("ETag", etag)
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            self.close_connection = True
 
     def respond_json(self, status, payload):
         self.respond(status, json.dumps(payload, ensure_ascii=False).encode("utf-8"))

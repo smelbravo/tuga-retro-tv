@@ -142,8 +142,14 @@
   async function getArchiveMetadata(item, signal) {
     const response = await fetch(`./archive-metadata?${new URLSearchParams({ item })}`, { signal });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error ?? `HTTP ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(result.error ?? `HTTP ${response.status}`), { status: response.status });
     return result;
+  }
+
+  async function getYouTubeStatus(id, signal) {
+    const response = await fetch(`./youtube-check?${new URLSearchParams({ id })}`, { signal });
+    if (!response.ok) throw new Error(`O painel respondeu com HTTP ${response.status}.`);
+    return response.json();
   }
 
   async function publishCatalogue(baseVersion, catalogue) {
@@ -162,5 +168,5 @@
   }
 
   window.retroAdmin = { weekdays, parseYouTube, lisbonInput, fromLisbon, validateCatalogue,
-    catalogueVersion, getPublishedCatalogue, getArchiveMetadata, publishCatalogue, serializeCatalogue };
+    catalogueVersion, getPublishedCatalogue, getArchiveMetadata, getYouTubeStatus, publishCatalogue, serializeCatalogue };
 })();

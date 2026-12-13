@@ -51,6 +51,8 @@ For the Windows desktop app, double-click **Abrir app.cmd** in the same folder. 
 
 Select a channel to add a YouTube or Internet Archive video. In either admin panel, paste an Internet Archive item or MP4 link and select **Consultar Internet Archive**. Choose the file and review the title, year, duration and creator filled in when the item provides them. The menu builds its credits from the published catalogue and uses the original video link when no credit has been entered. **Programação** lets you set up a one-off broadcast on a channel. Enter the start time in mainland Portugal time and set the video's duration in the catalogue. The programme takes precedence over the channel’s rotation and marathons while it runs.
 
+In the browser admin panel, open **Verificação** to check YouTube and Internet Archive references in the open catalogue or draft. Filter by channel or source to narrow the check. The report flags references to review and queries the panel could not complete. Open a result's source or edit its catalogue entry from the report.
+
 The panel loads the catalogue from `main` in [the main repository](https://github.com/tugaretrotv/tugaretrotv.github.io) and saves drafts in the current browser. In **Publicação**, export `videos.json` or publish using your existing Git sign-in with write access to both repositories. The panel checks the source version and pushes the same commit to both `main` branches. It runs Git in a temporary checkout. Pull from the main repository to bring a local copy up to date.
 
 ### Edit the catalogue manually
@@ -158,6 +160,8 @@ No Windows, abre **Abrir painel.cmd** na pasta `_admin` com um duplo clique. Tam
 Para usar a aplicação de secretária no Windows, abre **Abrir app.cmd** na mesma pasta. Abre numa janela própria e usa Python 3.11 ou superior com Tkinter, além do Git. A aplicação e o painel no navegador leem o mesmo catálogo publicado e guardam os rascunhos em separado. Podes usar a exportação e a importação de JSON para passar um rascunho entre os dois.
 
 Escolhe um canal para adicionar um vídeo do YouTube ou do Internet Archive. Em qualquer um dos painéis, cola a ligação do item ou do MP4 e carrega em **Consultar Internet Archive**. Escolhe o ficheiro e revê o título, o ano, a duração e o autor quando vierem nos metadados. O menu gera os créditos a partir do catálogo publicado e usa a ligação original do vídeo quando ainda não foi indicado um crédito. Em **Programação**, podes marcar uma emissão pontual. Indica a hora de início em Portugal continental e preenche a duração do vídeo no catálogo. A emissão tem prioridade sobre a rotação e as maratonas enquanto estiver no ar.
+
+No painel do navegador, abre **Verificação** para consultar as referências do YouTube e do Internet Archive no catálogo ou rascunho aberto. Podes limitar a verificação por canal ou origem. O relatório indica as entradas a rever e as consultas inconclusivas, com acesso à origem e ao editor da entrada.
 
 O painel carrega o catálogo da `main` do [repositório principal](https://github.com/tugaretrotv/tugaretrotv.github.io) e guarda os rascunhos no navegador atual. Em **Publicação**, podes exportar o `videos.json` ou publicar com a tua sessão Git, desde que tenha acesso de escrita aos dois repositórios. O painel confirma a versão do catálogo e envia o mesmo commit para as duas branches `main`. As operações Git correm numa cópia temporária. Para atualizares a tua cópia local, faz pull a partir do principal.
 

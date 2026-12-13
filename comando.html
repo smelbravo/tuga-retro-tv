@@ -8,11 +8,12 @@
   <title data-i18n="phoneRemote">Comando no telemóvel</title>
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="stylesheet" href="./style.css?v=6">
-  <link rel="stylesheet" href="./tv-remote.css?v=4">
-  <script src="./i18n.js?v=21" defer></script>
+  <link rel="stylesheet" href="./tv-remote.css?v=6">
+  <script src="./i18n.js?v=26" defer></script>
   <script src="./tv-link.js?v=1" defer></script>
   <script src="./recording-remote.js?v=1" defer></script>
-  <script src="./phone-remote.js?v=6" defer></script>
+  <script src="./live-lineup.js?v=1" defer></script>
+  <script src="./phone-remote.js?v=8" defer></script>
 </head>
 <body class="phone-remote-page">
   <main class="phone-remote-shell">
@@ -29,6 +30,10 @@
         <div class="phone-display">
           <p class="phone-display-channel" id="phone-channel"></p>
           <p class="phone-display-programme" id="phone-programme"></p>
+          <dl class="live-lineup" id="phone-live-lineup" aria-label="Programação em direto" data-i18n-label="liveLineup" hidden>
+            <div><dt data-i18n="liveNow">Agora</dt><dd data-live-now></dd></div>
+            <div hidden><dt data-i18n="liveNext">A seguir</dt><dd data-live-next></dd></div>
+          </dl>
           <p class="phone-display-volume" id="phone-volume"></p>
           <p class="phone-playback-help" id="phone-playback-help" data-i18n="remoteStartOnTV" hidden>Carrega em «Iniciar emissão» no ecrã da TV.</p>
         </div>
@@ -58,6 +63,7 @@
             <div class="recording-keys"></div>
           </section>
         </div>
+        <button type="button" class="tv-link-button secondary phone-new-session" data-phone-action="retro-session" data-i18n="retroSessionNew" hidden>Nova sessão</button>
         <section aria-labelledby="phone-modes-heading" id="phone-modes-section" hidden>
           <h2 id="phone-modes-heading" data-i18n="modes">Modos de emissão</h2>
           <div class="phone-choices" id="phone-modes"></div>

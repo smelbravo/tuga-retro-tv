@@ -9,9 +9,9 @@
   <link rel="icon" href="./favicon.png" type="image/png">
   <link rel="preload" href="./fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=6">
-  <link rel="stylesheet" href="./home.css?v=9">
+  <link rel="stylesheet" href="./home.css?v=10">
   <link rel="stylesheet" href="./tv-remote.css?v=2">
-  <script src="./i18n.js?v=17" defer></script>
+  <script src="./i18n.js?v=27" defer></script>
   <script src="./watch-tv.js?v=2" defer></script>
   <script>if (location.hash === '#programacao') location.replace('./programacao.html');</script>
 </head>
@@ -31,6 +31,7 @@
         <a class="guide-link" href="#como-funciona" data-i18n="help">Como funciona</a>
         <a class="watch-tv-trigger" href="./tv/" data-watch-tv><span class="cast-icon" aria-hidden="true"></span><span data-i18n="watchOnTV">Ver na TV</span></a>
         <a class="support-button" href="https://buymeacoffee.com/smel_111" target="_blank" rel="noopener"><span aria-hidden="true">🍺</span><span class="support-label" data-i18n="support">Paga-me uma Imperial ou um Fino</span><span class="support-compact" data-i18n="supportCompact">Apoiar</span><span class="support-arrow" aria-hidden="true">↗</span></a>
+        <a class="schedule-link updates-link" href="#novidades" data-i18n="homeUpdates">Novidades</a>
       </nav>
     </div>
   </header>
@@ -98,6 +99,64 @@
           <p data-i18n="guideView">Carrega em I ou abre Menu → Imagem e som para mostrar o comando ou voltar à vista Só TV.</p>
         </div>
       </div>
+    </section>
+    <section class="home-guide home-updates" id="novidades" aria-labelledby="updates-title">
+      <h2 id="updates-title" data-i18n="homeUpdates">Novidades</h2>
+      <ol class="updates-list">
+        <li class="update-entry">
+          <h3 data-i18n="updatesCurrent">Nesta versão</h3>
+          <ul class="updates-features">
+            <li>
+              <a href="./tv.html?modo=sessao-retro" data-i18n="retroSession">Sessão retro</a>
+              <p data-i18n="updatesRetroSession">Vê um genérico, um episódio e um intervalo de anúncios da mesma década.</p>
+            </li>
+            <li>
+              <a href="./tv.html?modo=gravacoes" data-i18n="updatesSeries">Séries por temporada</a>
+              <p data-i18n="updatesSeriesDescription">Abre a ficha de uma série e escolhe a temporada e o episódio nas Gravações.</p>
+            </li>
+            <li>
+              <strong data-i18n="recordingContinue">Continuar a ver</strong>
+              <p data-i18n="updatesContinueDescription">Retoma as gravações onde ficaste no mesmo navegador.</p>
+            </li>
+            <li>
+              <a href="./tv.html?modo=gravacoes" data-i18n="updatesWatched">Episódios vistos</a>
+              <p data-i18n="updatesWatchedDescription">Vê quais os episódios que já acabaste em cada temporada e corrige a marcação quando precisares.</p>
+            </li>
+            <li>
+              <a href="./tv.html?modo=gravacoes&amp;estante=1" data-i18n="favoriteShelf">A minha estante</a>
+              <p data-i18n="updatesFavoritesDescription">Guarda séries completas, gravações ou canais favoritos e volta a encontrá-los na mesma estante.</p>
+            </li>
+            <li>
+              <a href="./tv.html?modo=ao-vivo&amp;vista=comando" data-i18n="updatesLiveLineup">Agora e a seguir</a>
+              <p data-i18n="updatesLiveLineupDescription">No modo Em direto, vê no comando o programa atual e o próximo quando já estiver definido.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-12-12" data-i18n-date>12 de dezembro de 2026</time></h3>
+          <p data-i18n="updatesDec12">Controlos VHS no comando lateral e no telemóvel, layout mais compacto e melhorias ao mudar de canal e a recuperar de falhas de reprodução.</p>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-12-11" data-i18n-date>11 de dezembro de 2026</time></h3>
+          <p data-i18n="updatesDec11">Novo canal de filmes de animação, estreias na SIC e na TVI e emissões especiais agendadas para as festas.</p>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-12-10" data-i18n-date>10 de dezembro de 2026</time></h3>
+          <p data-i18n="updatesDec10">Biblioteca de Gravações com pesquisa, filtros e navegação entre episódios.</p>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-12-03" data-i18n-date>3 de dezembro de 2026</time></h3>
+          <p data-i18n="updatesDec03">Reprodução do Internet Archive, filtros por década e chegada do canal Jim Jam.</p>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-11-29" data-i18n-date>29 de novembro de 2026</time></h3>
+          <p data-i18n="updatesNov29">Grelha semanal, modo para ver na TV e comando emparelhado no telemóvel.</p>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-11-28" data-i18n-date>28 de novembro de 2026</time></h3>
+          <p data-i18n="updatesNov28">Primeira versão da Tuga Retro TV com a televisão retro e os primeiros canais.</p>
+        </li>
+      </ol>
     </section>
   </main>
 

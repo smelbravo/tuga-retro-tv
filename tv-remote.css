@@ -77,6 +77,12 @@
 .phone-choices button[aria-pressed='true'] { border-color: #b4e58f; background: #415c39; color: #eaffd6; }
 .phone-choices .channel-number { min-width: 1.5em; }
 .phone-remote-panel h2 { margin: 13px 0 6px; color: #cadab7; font: 1.25rem/1 var(--crt); }
+.phone-new-session { width: 100%; margin-top: 8px; }
+.live-lineup { margin: 8px 0; padding: 6px 8px; border: 1px solid #536e47; border-radius: 4px; background: #19271a; }
+.live-lineup > div + div { margin-top: 5px; padding-top: 5px; border-top: 1px solid #344936; }
+.live-lineup dt { color: #b6e695; font: 1.05rem/1 var(--crt); }
+.live-lineup dd { margin: 2px 0 0; color: #e3edda; font: .78rem/1.26 system-ui, sans-serif; overflow-wrap: anywhere; }
+.phone-display .live-lineup { margin-bottom: 0; }
 
 .is-recordings .remote [data-tv-navigation] { display: none; }
 .is-recordings .remote .remote-keys, .remote-keys:has(> #phone-navigation[hidden]) { grid-template-columns: minmax(0, 1fr); }

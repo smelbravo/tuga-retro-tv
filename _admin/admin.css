@@ -132,6 +132,8 @@
 .pagination { justify-content: center; flex-wrap: wrap; padding-top: 13px; border-top: 1px solid var(--line); font-size: .875rem; }
 
 .broadcast-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 12px; }
+.check-actions { margin-top: 14px; }
+#checks progress { display: block; width: min(100%, 492px); height: 12px; margin-top: 14px; accent-color: var(--green); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .admin label { display: grid; gap: 4px; font-size: .9rem; font-weight: 650; }
 .form-grid .full { grid-column: 1 / -1; }
