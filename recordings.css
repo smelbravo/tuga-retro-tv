@@ -78,8 +78,9 @@
   color: #ffe4ab;
 }
 .recordings-head button { width: 40px; font-size: 1.4rem; }
-.recording-views { display: flex; gap: 6px; margin-top: 9px; }
-.recording-views button {
+.recording-views, .recording-backup-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.recording-views { margin-top: 9px; }
+:is(.recording-views, .recording-backup-actions) button {
   min-height: 36px;
   padding: 4px 9px;
   border: 1px solid #75674c;
@@ -89,6 +90,10 @@
   font: 1.12rem/1 var(--crt);
 }
 .recording-views button[aria-pressed='true'] { border-color: #c0a266; background: #433623; color: #ffda95; }
+.recording-backup { margin-top: 12px; }
+.recording-backup p { margin: 5px 0 0; color: #d3ba8e; font-size: .82rem; }
+.recording-backup [role='status'] { color: #ffda95; }
+.recording-backup [role='status']:empty { margin: 0; }
 .recordings-filters { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; padding-top: 16px; }
 .recordings-dialog :is(.recordings-filters, .recording-series-heading) label { display: grid; gap: 4px; min-width: 0; color: #e3c88f; font: 1.12rem/1.1 var(--crt); }
 .recordings-dialog :is(.recordings-filters, .recording-series-heading) :is(input, select) {
@@ -176,7 +181,7 @@
   .recordings-dialog [data-recordings-close],
   .is-recordings :is(.tv-controls, .remote, .cinema-channels) button[data-command^="channel-"] { min-width: 44px; }
   .favorite-star, .recording-card-actions :is(.favorite-star, .recording-watch-toggle),
-  .recording-views button { min-width: 44px; min-height: 44px; }
+  :is(.recording-views, .recording-backup-actions) button { min-width: 44px; min-height: 44px; }
 
   .recordings-dialog.recordings-compact {
     position: fixed;

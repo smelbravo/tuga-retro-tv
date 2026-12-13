@@ -2,18 +2,16 @@
 
 (() => {
   const { t, subscribe } = window.retroLocale;
-  const favorites = window.retroFavorites;
+  const library = window.retroLibrary;
+  const { favorites } = library;
   const typeNames = {
     anuncio: 'recordingAdverts', juvenil: 'recordingYouth', desenhos: 'recordingAnimation',
     filme: 'recordingFilms', programa: 'recordingShows', generico: 'recordingOpenings',
     excerto: 'recordingClips', musica: 'recordingMusic', noticias: 'recordingNews', infantil: 'recordingChildren',
   };
   const pageSize = 24;
+  const backupSizeLimit = 5 * 1024 * 1024;
   const progressKey = 'tuga-retro-tv-recording-progress';
-  const watchedKey = 'tuga-retro-tv-recording-watched';
-  const watchedListeners = new Set();
-  let canStoreWatched = true;
-  let watched = readWatched() ?? new Set();
   const natural = new Intl.Collator('pt-PT', { numeric: true, sensitivity: 'base' });
   const normalise = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -41,46 +39,10 @@
     }
   }
 
-  function readWatched() {
-    if (!canStoreWatched) return null;
-    try {
-      const saved = JSON.parse(localStorage.getItem(watchedKey));
-      return new Set(Array.isArray(saved) ? saved.filter((id) => typeof id === 'string') : []);
-    } catch (error) {
-      if (error instanceof SyntaxError) return new Set();
-      canStoreWatched = false;
-      return null;
-    }
-  }
-
-  function refreshWatched() {
-    for (const listener of watchedListeners) listener();
-  }
-
   function setWatched(entry, seen) {
-    watched = readWatched() ?? watched;
-    const { id } = entry.video;
-    if (seen) {
-      watched.add(id);
-      writeProgress(entry);
-    } else watched.delete(id);
-    if (canStoreWatched) {
-      try {
-        localStorage.setItem(watchedKey, JSON.stringify([...watched]));
-      } catch {
-        canStoreWatched = false;
-      }
-    }
-    refreshWatched();
+    if (seen) writeProgress(entry);
+    library.setWatched(entry.video.id, seen);
   }
-
-  window.addEventListener('storage', (event) => {
-    if (event.key !== watchedKey && event.key !== null) return;
-    const saved = readWatched();
-    if (!saved) return;
-    watched = saved;
-    refreshWatched();
-  });
 
   function formatPosition(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -149,6 +111,11 @@
     const continueList = dialog.querySelector('#recording-continue-list');
     const catalogueView = dialog.querySelector('#recording-catalogue-view');
     const favoritesView = dialog.querySelector('#recording-favorites-view');
+    const backup = dialog.querySelector('#recording-backup');
+    const exportBackup = dialog.querySelector('#recording-backup-export');
+    const importBackup = dialog.querySelector('#recording-backup-import');
+    const backupFile = dialog.querySelector('#recording-backup-file');
+    const backupStatus = dialog.querySelector('#recording-backup-status');
     const filters = dialog.querySelector('.recordings-filters');
     const favoriteChannels = dialog.querySelector('#recording-favorite-channels');
     const favoriteChannelList = dialog.querySelector('#favorite-channel-list');
@@ -175,6 +142,50 @@
     let showingFavorites = false;
     let limit = pageSize;
     let error = false;
+    let backupMessage = '';
+
+    function showBackupMessage(message) {
+      backupMessage = message;
+      backupStatus.textContent = t(message);
+    }
+
+    exportBackup.addEventListener('click', () => {
+      const file = new Blob([library.exportBackup()], { type: 'application/json' });
+      const url = URL.createObjectURL(file);
+      const download = document.createElement('a');
+      download.href = url;
+      download.download = 'tuga-retro-tv-estante.json';
+      download.hidden = true;
+      backup.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1_000);
+      showBackupMessage('favoriteBackupExported');
+    });
+
+    importBackup.addEventListener('click', () => backupFile.click());
+    backupFile.addEventListener('change', async () => {
+      const [file] = backupFile.files;
+      backupFile.value = '';
+      if (!file) return;
+      if (file.size > backupSizeLimit) {
+        showBackupMessage('favoriteBackupTooLarge');
+        return;
+      }
+      const messages = {
+        invalid: 'favoriteBackupInvalid', storage: 'favoriteBackupStorage', merged: 'favoriteBackupMerged', unchanged: 'favoriteBackupUnchanged',
+      };
+      const restoreFocus = document.activeElement === importBackup;
+      importBackup.disabled = true;
+      try {
+        showBackupMessage(messages[library.importBackup(await file.text())]);
+      } catch {
+        showBackupMessage('favoriteBackupReadError');
+      } finally {
+        importBackup.disabled = false;
+        if (restoreFocus && dialog.open && !backup.hidden && document.activeElement === document.body) importBackup.focus();
+      }
+    });
 
     function fitDialog() {
       if (!dialog.open || !touch.matches) return;
@@ -227,7 +238,7 @@
 
     function updateWatched(button) {
       const { watchedId, watchedTitle } = button.dataset;
-      const seen = watched.has(watchedId);
+      const seen = library.hasWatched(watchedId);
       button.textContent = seen ? '✓' : '○';
       button.setAttribute('aria-pressed', seen);
       button.setAttribute('aria-label', t('recordingWatchedTitle', { title: watchedTitle }));
@@ -273,7 +284,7 @@
           toggle.type = 'button';
           toggle.className = 'recording-watch-toggle';
           Object.assign(toggle.dataset, { watchedId: entry.video.id, watchedTitle: entry.video.title });
-          toggle.addEventListener('click', () => setWatched(entry, !watched.has(entry.video.id)));
+          toggle.addEventListener('click', () => setWatched(entry, !library.hasWatched(entry.video.id)));
           actions.append(toggle);
           updateWatched(toggle);
         }
@@ -338,7 +349,7 @@
     }
 
     function renderSeasonCount() {
-      const seen = rows.filter(({ video }) => watched.has(video.id)).length;
+      const seen = rows.filter(({ video }) => library.hasWatched(video.id)).length;
       const format = new Intl.NumberFormat(window.retroLocale.language);
       status.textContent = `${episodeCount(rows.length)} · ${t('recordingWatchedCount', {
         count: format.format(seen), total: format.format(rows.length),
@@ -407,6 +418,7 @@
     function render() {
       results = filteredEntries();
       filters.hidden = showingFavorites;
+      backup.hidden = !showingFavorites || Boolean(shelf);
       catalogueView.setAttribute('aria-pressed', !showingFavorites);
       favoritesView.setAttribute('aria-pressed', showingFavorites);
       favoriteChannels.hidden = true;
@@ -467,7 +479,7 @@
       }
     });
 
-    watchedListeners.add(() => {
+    library.subscribeWatched(() => {
       const active = document.activeElement;
       const continueCard = active?.closest('#recording-continue-list > li');
       const index = Array.prototype.indexOf.call(continueList.children, continueCard);
@@ -531,7 +543,7 @@
         next.focus();
       }
     });
-    subscribe(() => { fillFilters(); render(); });
+    subscribe(() => { fillFilters(); render(); showBackupMessage(backupMessage); });
     fillFilters();
 
     return {

@@ -11,15 +11,15 @@
   <link rel="preload" href="./fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=26">
   <link rel="stylesheet" href="./tv-remote.css?v=6">
-  <link rel="stylesheet" href="./recordings.css?v=8">
-  <script src="./i18n.js?v=27" defer></script>
+  <link rel="stylesheet" href="./recordings.css?v=9">
+  <script src="./i18n.js?v=28" defer></script>
   <script src="./schedule.js?v=23" defer></script>
   <script src="./video-source.js?v=1" defer></script>
-  <script src="./favorites.js?v=2" defer></script>
-  <script src="./recordings.js?v=7" defer></script>
+  <script src="./library-storage.js?v=1" defer></script>
+  <script src="./recordings.js?v=8" defer></script>
   <script src="./recording-remote.js?v=1" defer></script>
   <script src="./live-lineup.js?v=1" defer></script>
-  <script src="./app.js?v=31" defer></script>
+  <script src="./app.js?v=32" defer></script>
   <script src="./watch-tv.js?v=3" defer></script>
   <script src="./tv-link.js?v=1" defer></script>
   <script src="./tv-pairing.js?v=3" defer></script>
@@ -172,6 +172,15 @@
           <div class="recording-views" role="group" aria-label="Biblioteca de gravações" data-i18n-label="recordings">
             <button type="button" id="recording-catalogue-view" aria-pressed="true" data-i18n="favoriteCatalogue">Catálogo</button>
             <button type="button" id="recording-favorites-view" aria-pressed="false" data-i18n="favoriteShelf">A minha estante</button>
+          </div>
+          <div class="recording-backup" id="recording-backup" hidden>
+            <div class="recording-backup-actions">
+              <button type="button" id="recording-backup-export" data-i18n="favoriteBackupExport">Exportar estante</button>
+              <button type="button" id="recording-backup-import" data-i18n="favoriteBackupImport">Importar estante</button>
+              <input id="recording-backup-file" type="file" accept=".json,application/json" hidden>
+            </div>
+            <p data-i18n="favoriteBackupHelp">Leva os favoritos e os vistos para outro navegador num ficheiro.</p>
+            <p id="recording-backup-status" role="status"></p>
           </div>
           <div class="recordings-filters">
             <label class="recordings-search"><span data-i18n="recordingSearch">Pesquisar por título</span><input id="recording-search" type="search" autofocus autocomplete="off" enterkeyhint="search"></label>

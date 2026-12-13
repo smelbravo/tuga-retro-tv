@@ -64,7 +64,7 @@ const remoteListeners = new Set();
 let remoteUpdatePending = false;
 let lastLiveLineup;
 const { describe, makeLibrary, writeProgress, setWatched } = window.retroRecordings;
-const favorites = window.retroFavorites;
+const { favorites } = window.retroLibrary;
 const channelStars = document.querySelectorAll('[data-favorite-current]');
 const recordings = makeLibrary(recordingsDialog, { onPick: selectRecording, onTune: tuneFavoriteChannel });
 const renderRecordingRemote = makeRecordingRemote($('#room-recording-remote'), (action) => window.retroTV.command(action));
