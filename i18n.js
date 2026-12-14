@@ -2,6 +2,7 @@
 
 (() => {
   const messages = {
+    androidTVMode: ['Modo Android TV', 'Android TV mode'],
     recordings: ['Gravações', 'Recordings'],
     recordingSearch: ['Pesquisar por título', 'Search by title'],
     recordingType: ['Tipo', 'Type'],

@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./home.css?v=10">
   <link rel="stylesheet" href="./tv-remote.css?v=2">
-  <script src="./i18n.js?v=28" defer></script>
+  <link rel="stylesheet" href="./living-room.css?v=1">
+  <script src="./living-room.js?v=1"></script>
+  <script src="./i18n.js?v=29" defer></script>
   <script src="./watch-tv.js?v=2" defer></script>
   <script>if (location.hash === '#programacao') location.replace('./programacao.html');</script>
 </head>
@@ -43,6 +45,7 @@
         <h1 id="home-title"><span data-i18n="heroLead">A televisão portuguesa</span> <em data-i18n="heroEnd">de outros tempos.</em></h1>
         <p class="hero-summary" data-i18n="heroSummary">Faz zapping por programas, desenhos animados, anúncios e música que passaram na televisão portuguesa.</p>
       </div>
+      <a class="tv-link-button android-tv-entry" href="./tv.html?tv-layout=1" data-i18n="androidTVMode">Modo Android TV</a>
       <div class="entry-options" aria-label="Escolher a vista da televisão" data-i18n-label="chooseView">
         <a class="entry-link" href="./tv.html">
           <div class="home-scene" aria-hidden="true">

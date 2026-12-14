@@ -583,9 +583,11 @@
       open(showFavorites = false) {
         if (showFavorites) switchView(true);
         render();
-        search.autofocus = !touch.matches && !showingFavorites;
-        close.autofocus = touch.matches || showingFavorites;
+        const livingRoom = document.documentElement.classList.contains('living-room');
+        search.autofocus = !livingRoom && !touch.matches && !showingFavorites;
+        close.autofocus = livingRoom || touch.matches || showingFavorites;
         window.retroTVDialog.open(dialog);
+        if (livingRoom) close.focus({ preventScroll: true });
         fitDialog();
       },
     };

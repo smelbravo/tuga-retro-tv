@@ -43,6 +43,8 @@ HTML, CSS, vanilla JavaScript and a JSON catalogue. The TV uses the official You
 2. Start a local HTTP server with `python -m http.server 8000 --bind 127.0.0.1`. If your Python command is `python3` or `py`, use that in place of `python`.
 3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for playback.
 
+**Android TV test:** run `python -m http.server 8000 --bind 0.0.0.0` on a trusted local network. On the TV, open `http://<computer-local-IP>:8000/tv/`. Use the arrow buttons to move focus, OK to select and Back to leave a menu if the browser forwards it. A browser that does not identify itself as a TV can use **Android TV mode** on the home page. The phone remote is optional. Do not expose the test server to the Internet; stop it with Ctrl+C.
+
 ### Manage the catalogue on your computer
 
 On Windows, double-click **Abrir painel.cmd** in the `_admin` folder. You can also run `python _admin/abrir.py` from the project directory. The launcher opens the panel using a private link for this session. Close the launcher window to end that session. GitHub Pages excludes the panel from the public site.
@@ -152,6 +154,8 @@ HTML, CSS, JavaScript simples e um catálogo JSON. A TV usa a API oficial YouTub
 1. Abre a pasta do projeto num terminal. Para obteres uma cópia a partir do GitHub, corre `git clone https://github.com/tugaretrotv/tugaretrotv.github.io.git tuga-retro-tv` e depois `cd tuga-retro-tv`.
 2. Inicia um servidor HTTP local com `python -m http.server 8000 --bind 127.0.0.1`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
 3. Abre [http://localhost:8000](http://localhost:8000). A reprodução de vídeos precisa de uma ligação à Internet.
+
+**Teste em Android TV:** numa rede local de confiança, corre `python -m http.server 8000 --bind 0.0.0.0` no computador. Na box abre `http://<IP-local-do-PC>:8000/tv/`. Usa as setas para mudar o foco, OK para escolher e Voltar para fechar menus se o navegador enviar essa tecla ao site. Se o navegador não se identificar como TV, usa **Modo Android TV** na página inicial. O comando no telemóvel é opcional. Não exponhas o servidor à Internet e termina-o com Ctrl+C.
 
 ### Gerir o catálogo no teu computador
 

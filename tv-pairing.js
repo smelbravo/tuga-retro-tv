@@ -181,5 +181,9 @@
     if (!event.persisted) session?.close();
   });
   window.retroTVPairing = { open, get active() { return active; } };
-  if (new URLSearchParams(location.search).get('modo-tv') === '1') open();
+  if (document.documentElement.classList.contains('living-room')) {
+    const trigger = document.querySelector('[data-watch-tv-label]');
+    trigger.dataset.i18n = 'phoneRemote';
+    trigger.textContent = t('phoneRemote');
+  } else if (new URLSearchParams(location.search).get('modo-tv') === '1') open();
 })();

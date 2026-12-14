@@ -79,7 +79,9 @@
     trigger.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (window.retroTVPairing?.active) window.retroTVPairing.open();
+      if (window.retroTVPairing && (window.retroTVPairing.active || document.documentElement.classList.contains('living-room'))) {
+        window.retroTVPairing.open();
+      }
       else {
         const recording = window.retroTV?.recordingUrl?.();
         const shortcut = dialog.querySelector('[data-recording-on-tv]');
