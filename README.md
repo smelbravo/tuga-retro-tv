@@ -43,7 +43,7 @@ HTML, CSS, vanilla JavaScript and a JSON catalogue. The TV uses the official You
 2. Start a local HTTP server with `python -m http.server 8000 --bind 127.0.0.1`. If your Python command is `python3` or `py`, use that in place of `python`.
 3. Open [http://localhost:8000](http://localhost:8000). An internet connection is required for playback.
 
-**Android TV test:** run `python -m http.server 8000 --bind 0.0.0.0` on a trusted local network. On the TV, open `http://<computer-local-IP>:8000/tv/`. Use the arrow buttons to move focus, OK to select and Back to leave a menu if the browser forwards it. A browser that does not identify itself as a TV can use **Android TV mode** on the home page. The phone remote is optional. Do not expose the test server to the Internet; stop it with Ctrl+C.
+**Android TV test (this branch):** If you don't already have `fix/android-tv-layout` checked out, use `git clone --depth 1 --branch fix/android-tv-layout https://github.com/smelbravo/tuga-retro-tv.git tuga-retro-tv-box-test` instead of the clone command above, then `cd tuga-retro-tv-box-test`. Run `python -m http.server 8000 --bind 0.0.0.0` on a trusted local network. On the TV, open `http://<computer-local-IP>:8000/tv/`. The redirect should include `tv-layout=1`. Use the arrow buttons to move focus, OK to select and Back to leave a menu if the browser forwards it. A browser that does not identify itself as a TV can use **Android TV mode** on the home page. The phone remote is optional. Do not expose the test server to the Internet; stop it with Ctrl+C.
 
 ### Manage the catalogue on your computer
 
@@ -155,7 +155,7 @@ HTML, CSS, JavaScript simples e um catálogo JSON. A TV usa a API oficial YouTub
 2. Inicia um servidor HTTP local com `python -m http.server 8000 --bind 127.0.0.1`. Se o teu comando do Python for `python3` ou `py`, usa-o no lugar de `python`.
 3. Abre [http://localhost:8000](http://localhost:8000). A reprodução de vídeos precisa de uma ligação à Internet.
 
-**Teste em Android TV:** numa rede local de confiança, corre `python -m http.server 8000 --bind 0.0.0.0` no computador. Na box abre `http://<IP-local-do-PC>:8000/tv/`. Usa as setas para mudar o foco, OK para escolher e Voltar para fechar menus se o navegador enviar essa tecla ao site. Se o navegador não se identificar como TV, usa **Modo Android TV** na página inicial. O comando no telemóvel é opcional. Não exponhas o servidor à Internet e termina-o com Ctrl+C.
+**Teste em Android TV (nesta branch):** Se ainda não tens a branch `fix/android-tv-layout` selecionada, usa `git clone --depth 1 --branch fix/android-tv-layout https://github.com/smelbravo/tuga-retro-tv.git tuga-retro-tv-box-test` em vez do comando de clone acima e depois `cd tuga-retro-tv-box-test`. Numa rede local de confiança, corre `python -m http.server 8000 --bind 0.0.0.0` no computador. Na box abre `http://<IP-local-do-PC>:8000/tv/`. O redirecionamento deve incluir `tv-layout=1`. Usa as setas para mudar o foco, OK para escolher e Voltar para fechar menus se o navegador enviar essa tecla ao site. Se o navegador não se identificar como TV, usa **Modo Android TV** na página inicial. O comando no telemóvel é opcional. Não exponhas o servidor à Internet e termina-o com Ctrl+C.
 
 ### Gerir o catálogo no teu computador
 
