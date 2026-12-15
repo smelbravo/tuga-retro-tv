@@ -119,11 +119,15 @@
 
 @media (pointer: coarse) {
   .recording-keys button { min-height: 44px; touch-action: manipulation; }
+  .tv.is-expanded .cinema-close { width: 44px; height: 44px; }
+  .tv.is-expanded .player-watch-tv { min-height: 40px; margin-right: 50px; }
 }
 
 @media (max-width: 560px) {
   .home-nav .watch-tv-trigger { min-height: 38px; padding-inline: 6px; font-size: 1.02rem; }
   .tv.is-expanded .player-watch-tv .cast-icon { display: none; }
+  .tv.is-expanded .cinema-heading { padding-right: 120px; }
+  .tv.is-expanded .cinema-heading strong { font-size: .88rem; letter-spacing: .06em; }
   .tv.is-expanded .cinema-heading #cinema-mode { display: none; }
 }
 @media (max-width: 390px) {

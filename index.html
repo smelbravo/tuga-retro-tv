@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./home.css?v=10">
   <link rel="stylesheet" href="./tv-remote.css?v=2">
-  <script src="./i18n.js?v=28" defer></script>
+  <script src="./i18n.js?v=30" defer></script>
   <script src="./watch-tv.js?v=2" defer></script>
   <script>if (location.hash === '#programacao') location.replace('./programacao.html');</script>
 </head>
@@ -105,6 +105,19 @@
       <ol class="updates-list">
         <li class="update-entry">
           <h3 data-i18n="updatesCurrent">Nesta versão</h3>
+          <ul class="updates-features">
+            <li>
+              <a href="./tv.html" data-i18n="updatesFullscreen">Ecrã inteiro e modo Só imagem</a>
+              <p data-i18n="updatesFullscreenDescription">O vídeo aproveita toda a área disponível. Em Menu → Imagem e som, ativa Só imagem em ecrã inteiro para ocultar os controlos.</p>
+            </li>
+            <li>
+              <a href="./tv.html?vista=comando" data-i18n="updatesMobile">Correções no telemóvel</a>
+              <p data-i18n="updatesMobileDescription">O ícone de ligar está visível na TV e nos comandos. O menu e a vista com comando adaptam-se melhor a ecrãs estreitos.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="update-entry">
+          <h3><time datetime="2026-12-13" data-i18n-date>13 de dezembro de 2026</time></h3>
           <ul class="updates-features">
             <li>
               <a href="./tv.html?modo=gravacoes&amp;estante=1" data-i18n="updatesBackup">Cópia da estante</a>

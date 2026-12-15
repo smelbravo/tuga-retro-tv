@@ -45,6 +45,7 @@ const state = {
   decade: pageOptions.get('todas-decadas') === '1' ? null : savedDecade,
   volume: Number.isFinite(preferences.volume) ? Math.min(100, Math.max(0, preferences.volume)) : 65,
   muted: preferences.muted === true, retro: preferences.retro !== false, clock: preferences.clock !== false,
+  pictureOnly: preferences.pictureOnly === true,
   sleepUntil: 0, generation: 0, video: null, queuedVideo: null, player: null, timer: 0, lastSchedule: '',
   liveNext: null, liveBroadcastEnd: undefined,
   scheduleMinute: '',
@@ -208,9 +209,9 @@ function publishRemoteState() {
 }
 
 function rememberPreferences() {
-  const { volume, muted, retro, clock } = state;
+  const { volume, muted, retro, clock, pictureOnly } = state;
   try {
-    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock, decade: savedDecade }));
+    localStorage.setItem(preferenceKey, JSON.stringify({ volume, muted, retro, clock, pictureOnly, decade: savedDecade }));
   } catch {
     // Os comandos continuam disponíveis quando o navegador bloqueia o armazenamento local.
   }
@@ -821,7 +822,9 @@ function changeVolume(step) {
 
 function updateOptions() {
   tv.classList.toggle('retro-off', !state.retro);
+  tv.classList.toggle('is-picture-only', state.pictureOnly);
   $('#retro').setAttribute('aria-pressed', state.retro);
+  $('#fullscreen-picture-only').setAttribute('aria-pressed', state.pictureOnly);
   $('#clock-toggle').setAttribute('aria-pressed', state.clock);
   $('#clock').hidden = !state.clock;
   renderNoise($('#glass').dataset.state);
@@ -1447,6 +1450,16 @@ function renderCredits() {
 }
 
 const exitButton = $('.cinema-close');
+let fullscreenOrigin;
+let fullscreenExitTimer;
+let fullscreenTransition = false;
+
+function revealFullscreenExit() {
+  if (!state.pictureOnly || !tv.classList.contains('is-expanded')) return;
+  tv.classList.add('show-fullscreen-exit');
+  clearTimeout(fullscreenExitTimer);
+  fullscreenExitTimer = setTimeout(() => tv.classList.remove('show-fullscreen-exit'), 2500);
+}
 
 function syncFullscreen() {
   const active = document.fullscreenElement === tv || tv.classList.contains('is-fullscreen');
@@ -1454,28 +1467,43 @@ function syncFullscreen() {
   tv.classList.toggle('is-expanded', active);
   $('#fullscreen-label').textContent = t(active ? 'exitFullscreen' : 'fullscreen');
   document.body.classList.toggle('expanded', active);
-  if (active !== wasActive) (active ? exitButton : $('#expand-button')).focus({ preventScroll: true });
+  if (active && !wasActive) {
+    revealFullscreenExit();
+    exitButton.focus({ preventScroll: true });
+  } else if (!active && wasActive) {
+    clearTimeout(fullscreenExitTimer);
+    tv.classList.remove('show-fullscreen-exit');
+    const { focus, x, y } = fullscreenOrigin ?? {};
+    fullscreenOrigin = undefined;
+    (focus?.getClientRects().length ? focus : $('#expand-button')).focus({ preventScroll: true });
+    if (x !== undefined) window.scrollTo({ left: x, top: y, behavior: 'instant' });
+  }
   publishRemoteState();
 }
 
 async function toggleFullscreen({ native = true } = {}) {
+  if (fullscreenTransition) return;
+  if (!tv.classList.contains('is-expanded')) {
+    fullscreenOrigin = { focus: document.activeElement, x: window.scrollX, y: window.scrollY };
+  }
   setMenu(false);
-  if (document.fullscreenElement === tv) {
-    await document.exitFullscreen();
-    syncFullscreen();
-  } else if (tv.classList.contains('is-fullscreen')) {
-    tv.classList.remove('is-fullscreen');
-    syncFullscreen();
-  } else if (native && tv.requestFullscreen) {
-    try {
-      await tv.requestFullscreen();
-      syncFullscreen();
-    } catch {
+  fullscreenTransition = true;
+  try {
+    if (document.fullscreenElement === tv) {
+      await document.exitFullscreen();
+    } else if (tv.classList.contains('is-fullscreen')) {
+      tv.classList.remove('is-fullscreen');
+    } else if (native && document.fullscreenEnabled && tv.requestFullscreen) {
+      try {
+        await tv.requestFullscreen();
+      } catch {
+        tv.classList.add('is-fullscreen');
+      }
+    } else {
       tv.classList.add('is-fullscreen');
-      syncFullscreen();
     }
-  } else {
-    tv.classList.add('is-fullscreen');
+  } finally {
+    fullscreenTransition = false;
     syncFullscreen();
   }
 }
@@ -1572,8 +1600,18 @@ $('#clock-toggle').addEventListener('click', () => {
 });
 $('#sleep').addEventListener('change', (event) => setSleep(Number(event.target.value)));
 $('#fullscreen').addEventListener('click', toggleFullscreen);
+$('#fullscreen-picture-only').addEventListener('click', () => {
+  state.pictureOnly = !state.pictureOnly;
+  updateOptions();
+  rememberPreferences();
+  revealFullscreenExit();
+});
 $('#expand-button').addEventListener('click', toggleFullscreen);
 exitButton.addEventListener('click', toggleFullscreen);
+$('#glass').addEventListener('click', revealFullscreenExit);
+tv.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'mouse') revealFullscreenExit();
+});
 document.addEventListener('fullscreenchange', () => {
   if (document.fullscreenElement === tv || tv.classList.contains('is-expanded')) syncFullscreen();
 });
