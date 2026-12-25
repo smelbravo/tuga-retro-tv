@@ -100,7 +100,7 @@
     const request = new AbortController();
     const timeout = setTimeout(() => request.abort(), 12_000);
     try {
-      const response = await fetch('./videos.json?v=21', { cache: 'no-cache', signal: request.signal });
+      const response = await fetch('./videos.json?v=22', { cache: 'no-cache', signal: request.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const catalog = await response.json();
       if (!catalog.modes?.length || !Array.isArray(catalog.channels) || !catalog.periods) throw new Error('Catálogo inválido.');

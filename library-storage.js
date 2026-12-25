@@ -12,6 +12,12 @@
   const isRecording = (item) => isId(item?.id) && isId(item.channel);
   let canStore = true;
 
+  // Archive identifiers changed when these two series were uploaded again.
+  function currentVideoId(id) {
+    return id.replace(/^archive:Megamanntwarriorportuguese\//, 'archive:megaman-nt-warrior-2002-temporada-1-pt-pt/')
+      .replace(/^archive:conan-o-rapaz-do-futuro-1978-pt-pt\/(.+?)(?:_1)?\.mp4$/, 'archive:conan-o-rapaz-do-futuro-1978-pt-pt_202612/$1.mp4');
+  }
+
   function readJson(storageKey) {
     try {
       return JSON.parse(localStorage.getItem(storageKey));
@@ -23,7 +29,7 @@
 
   function normalizeFavorites(saved) {
     return {
-      recordings: Array.isArray(saved?.recordings) ? saved.recordings.filter(isRecording).map(({ id, channel }) => ({ id, channel })) : [],
+      recordings: Array.isArray(saved?.recordings) ? saved.recordings.filter(isRecording).map(({ id, channel }) => ({ id: currentVideoId(id), channel })) : [],
       channels: Array.isArray(saved?.channels) ? saved.channels.filter(isId) : [],
       series: Array.isArray(saved?.series) ? saved.series.filter(isId) : [],
     };
@@ -36,7 +42,7 @@
       const watched = saved ? saved.watched : readJson(legacyWatchedKey);
       return {
         favorites: normalizeFavorites(saved ? saved.favorites : readJson(legacyFavoritesKey)),
-        watched: Array.isArray(watched) ? watched.filter(isId) : [],
+        watched: Array.isArray(watched) ? watched.filter(isId).map(currentVideoId) : [],
       };
     } catch {
       canStore = false;
@@ -103,7 +109,7 @@
 
     const latest = read() ?? current;
     const recordingsById = new Map(latest.favorites.recordings.map((item) => [item.id, item]));
-    for (const { id, channel } of recordings) {
+    for (const { id, channel } of normalizeFavorites(favorites).recordings) {
       if (!recordingsById.has(id)) recordingsById.set(id, { id, channel });
     }
     const next = {
@@ -112,7 +118,7 @@
         channels: [...new Set([...latest.favorites.channels, ...channels])],
         series: [...new Set([...latest.favorites.series, ...series])],
       },
-      watched: [...new Set([...latest.watched, ...watched])],
+      watched: [...new Set([...latest.watched, ...watched.map(currentVideoId)])],
     };
     if (!store(next)) return 'storage';
     apply(next);
@@ -134,6 +140,7 @@
   });
 
   window.retroLibrary = {
+    currentVideoId,
     favorites: {
       snapshot: () => current.favorites,
       subscribe: (listener) => favoriteListeners.add(listener),

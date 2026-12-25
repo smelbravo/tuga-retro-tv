@@ -369,6 +369,26 @@ a { color: inherit; }
 .tv.is-expanded .player-slot iframe:not(.has-pillarbox) { width: 100%; }
 .tv.is-expanded .player-slot iframe.has-pillarbox { --framed-width: var(--picture-width); }
 
+#playback-buffer {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto max(8%, 12px) 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #10150ddd;
+  color: #e4f0de;
+  font: 1.05rem/1.1 var(--crt);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: show-playback-buffer .15s .45s both;
+}
+@keyframes show-playback-buffer { from { opacity: 0; } to { opacity: 1; } }
+.tv.is-expanded #playback-buffer { bottom: max(125px, calc(env(safe-area-inset-bottom) + 108px)); }
+.tv.is-expanded.is-picture-only #playback-buffer,
+.tv.is-expanded.is-picture-only .glass:is([data-state='loading'], [data-state='tuning']) .static-noise { display: none; }
+.tv.is-expanded.is-picture-only .glass[data-state='tuning'] .screen-art { background: #000; }
+
 .tv-panel { min-width: 0; display: grid; grid-template-rows: auto 1fr; align-self: stretch; gap: 10px; padding: 8px 0 7px; }
 .tuner {
   display: flex;

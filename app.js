@@ -50,7 +50,7 @@ const state = {
   liveNext: null, liveBroadcastEnd: undefined,
   scheduleMinute: '',
   menuOpen: false, resumeAfterMenu: false, playerReady: false, playing: false, needsPlayback: false,
-  recordingPaused: false,
+  recordingPaused: false, buffering: false,
 };
 let powerTimer = 0;
 let volumeTimer = 0;
@@ -58,6 +58,8 @@ let noiseTimer = 0;
 let menuPage = 'home';
 let reloadPicture;
 let startPlayback;
+let watchAfterSeek;
+let stopWatchingPicture;
 let recordingSeek;
 let saveRecordingProgress;
 let screenText = { type: 'off', title: 'standby', copy: '', status: 'standby', action: 'power' };
@@ -121,6 +123,7 @@ function toggleRecordingPlayback() {
   if (transport.playing) {
     state.recordingPaused = true;
     state.playing = false;
+    stopWatchingPicture?.();
     state.player.pauseVideo();
     syncScreen();
     renderScreenText();
@@ -137,12 +140,14 @@ function seekRecording(offset = null) {
   const now = performance.now();
   const current = player.getCurrentTime();
   // The iframe can report its previous position briefly after a jump.
-  const base = recordingSeek && now < recordingSeek.until && Math.abs(current - recordingSeek.position) > 1
+  const base = recordingSeek && (state.buffering || now < recordingSeek.until)
+    && Math.abs(current - recordingSeek.position) > 1
     ? recordingSeek.position : current;
   const position = offset === null ? 0 : Math.max(0, Math.min(base + offset, player.getDuration() - .25));
   if (!Number.isFinite(position)) return;
-  recordingSeek = { position, until: now + 850 };
+  recordingSeek = { position, from: current, until: now + 850 };
   player.seekTo(position, true);
+  if (state.playing) watchAfterSeek?.();
 }
 
 function availableModes() {
@@ -600,13 +605,18 @@ function syncScreen() {
   publishRemoteState();
 }
 
+function setBuffering(buffering) {
+  state.buffering = buffering;
+  $('#playback-buffer').hidden = !buffering;
+}
+
 function setMenu(open, resume = true) {
   if (state.menuOpen === open) return;
   state.menuOpen = open;
   if (open) {
     state.resumeAfterMenu = state.playerReady && !state.needsPlayback && !state.recordingPaused;
     if (state.resumeAfterMenu) {
-      clearTimeout(state.timer);
+      stopWatchingPicture?.();
       state.player.pauseVideo();
     }
   }
@@ -628,6 +638,7 @@ function setMenu(open, resume = true) {
 function renderNoise(type) {
   clearInterval(noiseTimer);
   if (!state.retro || !['tuning', 'loading', 'no-signal'].includes(type)) return;
+  if (type !== 'no-signal' && state.pictureOnly && tv.classList.contains('is-expanded')) return;
   const canvas = $('#static-noise');
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -942,7 +953,8 @@ function clearPlayer() {
   saveRecordingProgress?.(true);
   saveRecordingProgress = undefined;
   clearTimeout(state.timer);
-  reloadPicture = startPlayback = undefined;
+  reloadPicture = startPlayback = watchAfterSeek = stopWatchingPicture = undefined;
+  setBuffering(false);
   const player = state.player;
   state.player = null;
   state.liveNext = null;
@@ -1063,7 +1075,7 @@ async function playQueue(generation, queue, {
   if (recording) {
     let savedAt = startAt ?? 0;
     saveRecordingProgress = (flush = false) => {
-      if (!showedPicture || (!flush && !state.playing)) return;
+      if (!showedPicture || state.buffering || (!flush && !state.playing)) return;
       const seconds = Math.floor(player.getCurrentTime());
       const length = player.getDuration();
       const ending = Number.isFinite(length) && length > 0 && seconds >= length - 1;
@@ -1095,7 +1107,8 @@ async function playQueue(generation, queue, {
       }
       if (failure && retryable && !retried) {
         const time = player?.getCurrentTime();
-        const resumeAt = Number.isFinite(time) ? Math.max(startAt ?? 0, Math.floor(time)) : startAt;
+        const lastPosition = Number.isFinite(time) ? Math.floor(time) : startAt;
+        const resumeAt = recordingSeek?.position ?? (showedPicture ? lastPosition : Math.max(startAt ?? 0, lastPosition ?? 0));
         clearPlayer();
         showScreen('loading', '', '', 'recordingRetry', '', true);
         state.timer = setTimeout(() => {
@@ -1166,18 +1179,22 @@ async function playQueue(generation, queue, {
   const stopWaiting = () => {
     clearTimeout(state.timer);
     deadline = 0;
+    setBuffering(false);
   };
+  stopWatchingPicture = stopWaiting;
   const showPlaybackButton = () => {
     if (!current() || state.recordingPaused) return;
     stopWaiting();
     state.playing = false;
     state.needsPlayback = true;
     state.resumeAfterMenu = false;
-    showScreen('loading', '', '', '', '', true);
+    if (showedPicture) syncScreen();
+    else showScreen('loading', '', '', '', '', true);
   };
   const revealVideo = () => {
     stopWaiting();
     showedPicture = true;
+    recordingSeek = undefined;
     if (session) session.played = true;
     state.playing = true;
     state.needsPlayback = false;
@@ -1188,24 +1205,34 @@ async function playQueue(generation, queue, {
   };
   const waitForPicture = (isPlaying, reason = 'noChannelVideos', timeout = pictureTimeout) => {
     if (deadline || state.needsPlayback || state.recordingPaused || (state.menuOpen && state.playerReady)) return;
-    state.playing = false;
-    if (screenText.type !== 'loading') showScreen('loading', '', '', 'loading', '', true);
-    syncPlayerSound();
+    if (showedPicture) {
+      setBuffering(true);
+    } else {
+      state.playing = false;
+      syncPlayerSound();
+    }
     deadline = performance.now() + timeout;
     let previousTime;
     const check = () => {
       if (!current()) return;
       const time = state.playerReady ? player.getCurrentTime() : undefined;
-      if (!state.menuOpen && isPlaying() && time > previousTime + .04) {
-        revealVideo();
-        return;
+      const now = performance.now();
+      // Some players briefly report the old position while processing a seek.
+      const seek = recordingSeek;
+      const oldPosition = seek && now < seek.until && Math.abs(time - seek.from) < 1.5 && Math.abs(time - seek.position) > 1;
+      if (!state.menuOpen && isPlaying() && Number.isFinite(time) && !oldPosition) {
+        if (time > previousTime + .04) {
+          revealVideo();
+          return;
+        }
+        if (!Number.isFinite(previousTime) || time < previousTime) previousTime = time;
+      } else {
+        previousTime = undefined;
       }
-      if (performance.now() >= deadline) {
+      if (now >= deadline) {
         next(reason);
         return;
       }
-      // Keep the baseline until the clock advances enough to confirm a picture.
-      if (!Number.isFinite(previousTime) || time < previousTime) previousTime = time;
       state.timer = setTimeout(check, 120);
     };
     state.timer = setTimeout(check, 120);
@@ -1215,7 +1242,8 @@ async function playQueue(generation, queue, {
     state.needsPlayback = false;
     state.recordingPaused = false;
     stopWaiting();
-    showScreen('loading', '', '', 'loading', '', true);
+    if (showedPicture) syncScreen();
+    else showScreen('loading', '', '', 'loading', '', true);
     watch();
     play();
   };
@@ -1263,6 +1291,7 @@ async function playQueue(generation, queue, {
     target.setOption('captions', 'track', {});
   };
   const watch = () => waitForPicture(() => state.playerReady && player.getPlayerState() === api.PlayerState.PLAYING);
+  watchAfterSeek = () => { stopWaiting(); watch(); };
   const onPlaying = (target) => {
     if (state.menuOpen || state.recordingPaused) {
       if (state.menuOpen && !state.needsPlayback && !state.recordingPaused) state.resumeAfterMenu = true;
@@ -1310,11 +1339,11 @@ async function playQueue(generation, queue, {
           if (data === api.PlayerState.ENDED) next();
           else if (data === api.PlayerState.PLAYING) onPlaying(target);
           else if (data === api.PlayerState.BUFFERING) watch();
-          else if (data === api.PlayerState.PAUSED && state.playing && !state.menuOpen
+          else if (data === api.PlayerState.PAUSED && state.playing && !state.menuOpen && !recordingSeek
             && target.getPlayerState() === api.PlayerState.PAUSED) showPlaybackButton();
         },
         onAutoplayBlocked: () => {
-          if (!state.playing) showPlaybackButton();
+          if (!state.playing || state.buffering) showPlaybackButton();
         },
         onError: ({ data }) => {
           next(data === 153 ? 'youtubeReferrer' : 'noChannelVideos', { retryable: data === 5, skipYouTube: data === 153 });
@@ -1343,6 +1372,7 @@ function mountArchive(video, {
     () => !media.paused && !media.seeking && media.readyState >= 2,
     'archiveUnavailable', archivePictureTimeout,
   );
+  watchAfterSeek = () => { stopWaiting(); watch(); };
   const playVideo = () => {
     media.play()?.catch((error) => {
       if (!current() || state.menuOpen || error.name === 'AbortError') return;
@@ -1373,7 +1403,7 @@ function mountArchive(video, {
     } else if (!state.playing) watch();
   });
   media.addEventListener('pause', () => {
-    if (current() && media.paused && state.playing && !media.ended && !state.menuOpen) showPlaybackButton();
+    if (current() && media.paused && state.playing && !media.ended && !state.menuOpen && !recordingSeek) showPlaybackButton();
   });
   media.addEventListener('waiting', () => {
     if (current() && !media.paused) watch();
@@ -1467,6 +1497,7 @@ function syncFullscreen() {
   tv.classList.toggle('is-expanded', active);
   $('#fullscreen-label').textContent = t(active ? 'exitFullscreen' : 'fullscreen');
   document.body.classList.toggle('expanded', active);
+  if (active !== wasActive) renderNoise(screenText.type);
   if (active && !wasActive) {
     revealFullscreenExit();
     exitButton.focus({ preventScroll: true });

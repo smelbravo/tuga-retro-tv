@@ -20,7 +20,8 @@
     try {
       const saved = JSON.parse(localStorage.getItem(progressKey));
       return Array.isArray(saved) ? saved.filter((entry) => typeof entry?.id === 'string'
-        && typeof entry.channel === 'string' && Number.isSafeInteger(entry.seconds) && entry.seconds >= 5) : [];
+        && typeof entry.channel === 'string' && Number.isSafeInteger(entry.seconds) && entry.seconds >= 5)
+        .map((entry) => ({ ...entry, id: library.currentVideoId(entry.id) })) : [];
     } catch {
       return [];
     }
@@ -575,7 +576,7 @@
         type.value = params.get('tipo-gravacao') ?? '';
         channel.value = params.get('filtro-canal') ?? '';
         resetLibrary();
-        const id = params.get('gravacao');
+        const id = library.currentVideoId(params.get('gravacao') ?? '');
         const station = params.get('canal');
         const entry = entries.find((item) => item.video.id === id && (!station || item.channel.id === station));
         return entry ? selection(entry) : null;
